@@ -14,11 +14,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Validate source and offline regressions
         run: |
           python3 -m unittest discover -s tests -v
           node tests/check-js.cjs
           node tests/test-sw.cjs
+          node tests/test-push.cjs
+          node tests/test-location.cjs
       - name: Fetch official sources
         id: feeds
         continue-on-error: true

@@ -36,3 +36,11 @@ Ausgangsstand: d8d21736e83a3ff89528570ea2d1f8ef12db50b3 (main). Vor Änderung al
 | Sicherheit / Datenschutz | Cache-/Link-/Koordinaten-/Fehlerprüfungen ergänzt. Keine vollständige Penetrationsprüfung; Push-Abmeldung/Backend-Aufbewahrung und Datenschutzangaben noch prüfen. |
 
 Keine lückenlose externe Abdeckung und keine vollständige Fertigstellung behauptet. Weitere Reparaturen im bestehenden Auftrag fortsetzen. Keine zusätzliche Fortschrittsbenachrichtigung.
+
+## Nachweis nach Veröffentlichung, 02.12.2026 ca. 17:14–17:18 Uhr
+
+Die bestehenden GitHub-Actions `Amtliche Warnungen aktualisieren` (Run 46923590090) und `Polizei und Verkehrsmeldungen aktualisieren` (46923590316) sind erfolgreich durchgelaufen. Im Warnungsjob sind die automatisierten Regressionsprüfungen, der tatsächliche Quellenabruf und das Veröffentlichen jeweils erfolgreich. Pages-Run 46923684885 ist erfolgreich (Datenfolgecommit 75fff18804b5c64a3ae801470644e689905d01d5).
+
+CISA konnte im GitHub-Runner tatsächlich erfolgreich abgerufen werden (17:14:11 Europe/Berlin; Katalogquellenzeit 30.11.2026 19:44:39Z). Der vorherige HTTP403 betraf diesen lokalen Prüfpfad, nicht einen nachgewiesenen dauerhaften Anbieterfehler. Der Produktionsstatus und der KEV-Inhalt wurden unabhängig gelesen, das CISA-Panel im Browser zeigt 30 neueste Katalogeinträge. Kein lokaler Angriff daraus abgeleitet.
+
+Live-PWA im Desktop-Browser: Quellenstatus für NINA, DWD, GDACS, AA und CISA sichtbar; DWD 419 Warnungen, GDACS 78 veröffentlichte Ereignisse mit weiterhin notwendiger Prüfung der individuellen Gültigkeit. Peru-Suche findet den Original-Reisehinweis. Karlsruhe-Auswahl, Hybridkarte und Zoom wurden bedient, Satellitenkacheln und Ortsbeschriftungen visuell sichtbar. Demonstrationsdaten fehlen weiterhin ausdrücklich. Keine Hardware-GPS-, Mobile-Installation-, echte Offline- oder Hintergrund-Push-Abnahme vorgenommen. Browser-Erweiterungs-Logfehler stammen von chrome-extension://, kein Nachweis eines App-Fehlers. Nicht alle Abnahmepunkte erfüllt.

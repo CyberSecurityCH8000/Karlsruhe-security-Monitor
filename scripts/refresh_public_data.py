@@ -39,9 +39,16 @@ def travel():
     items=root.findall('./channel/item')
     if not items: raise ValueError('RSS has no items')
     save('travel-updates.json',dict(source=url,type='recent_updates_not_complete_warnings',updates=[dict(title=i.findtext('title'),url=i.findtext('link'),published=i.findtext('pubDate')) for i in items]))
+def nina():
+    url='https://warnung.bund.de/api31/dashboard/082120000000.json'
+    rows=json.loads(fetch(url))
+    if not isinstance(rows,list) or any(not isinstance(x,dict) for x in rows):
+        raise ValueError('Unexpected NINA dashboard schema')
+    save('warnings.json',dict(source=url,warnings=rows))
+
 if __name__=='__main__':
     failed=[]
-    for job in (dwd,gdacs,travel):
+    for job in (nina,dwd,gdacs,travel):
         try: job()
         except Exception as e:
             failed.append(job.__name__)

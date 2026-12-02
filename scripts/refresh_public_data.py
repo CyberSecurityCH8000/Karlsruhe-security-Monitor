@@ -1,56 +1,96 @@
-import json, urllib.request, datetime, re, pathlib
+"""Validated official snapshots. Source failures preserve the last successful file."""
+import concurrent.futures, datetime as dt, json, math, pathlib, sys, urllib.request
 from xml.etree import ElementTree as ET
-ROOT=pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+URLS = {
+ 'nina': ('warnings.json', 'https://warnung.bund.de/api31/dashboard/082120000000.json'),
+ 'dwd': ('germany.json', 'https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json'),
+ 'gdacs': ('global-disasters.json', 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH'),
+ 'travel': ('travel-updates.json', 'https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml'),
+ 'cyber': ('cyber-warnings.json', 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'),
+}
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 def fetch(url):
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'KarlsruheSecurityMonitor/1.0'}),timeout=45) as r:
-        return r.read()
-def save(name,data):
-    data['updated_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    p=ROOT/name
-    tmp=p.with_suffix('.tmp')
-    tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
-    tmp.replace(p)
-def dwd():
-    url='https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json'
-    raw=fetch(url).decode('utf-8').strip()
-    if raw.startswith('warnWetter.loadWarnings('): raw=raw[len('warnWetter.loadWarnings('):].rstrip(';').rstrip(')')
-    d=json.loads(raw)
-    rows=[]
-    for district,items in d['warnings'].items():
-        for w in items:
-            rows.append(dict(district=district,title=w.get('headline',w.get('event','')),region=w.get('regionName',''),level=w.get('level'),start=w.get('start'),end=w.get('end'),description=w.get('description','')))
-    save('germany.json',dict(source=url,scope='Deutschland; DWD-Landkreise',warnings=rows))
-def gdacs():
-    url='https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH'
-    d=json.loads(fetch(url))
-    rows=[]
-    for f in d['features']:
-        p=f['properties']; g=f.get('geometry') or {}
-        if g.get('type')!='Point': continue
-        lon,lat=g['coordinates'][:2]
-        link=p.get('url') or {}
-        if isinstance(link,dict): link=link.get('report')
-        if not isinstance(link,str) or not link.startswith('https://www.gdacs.org/'): link='https://www.gdacs.org/'
-        rows.append(dict(id=str(p.get('eventid','')),type=p.get('eventtype',''),title=p.get('name') or p.get('eventname') or p.get('description') or 'GDACS',level=p.get('alertlevel',''),lat=lat,lon=lon,url=link))
-    save('global-disasters.json',dict(source=url,events=rows))
-def travel():
-    url='https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml'
-    root=ET.fromstring(fetch(url))
-    items=root.findall('./channel/item')
-    if not items: raise ValueError('RSS has no items')
-    save('travel-updates.json',dict(source=url,type='recent_updates_not_complete_warnings',updates=[dict(title=i.findtext('title'),url=i.findtext('link'),published=i.findtext('pubDate')) for i in items]))
-def nina():
-    url='https://warnung.bund.de/api31/dashboard/082120000000.json'
-    rows=json.loads(fetch(url))
-    if not isinstance(rows,list) or any(not isinstance(x,dict) for x in rows):
-        raise ValueError('Unexpected NINA dashboard schema')
-    save('warnings.json',dict(source=url,warnings=rows))
+ req=urllib.request.Request(url,headers={'User-Agent':'KarlsruheSecurityMonitor/1.1 (+public-information-dashboard)','Cache-Control':'no-cache'})
+ with urllib.request.urlopen(req,timeout=35) as res:
+  raw=res.read(16_000_001)
+  if len(raw)>16_000_000: raise ValueError('Response exceeds limit')
+  return raw
 
-if __name__=='__main__':
-    failed=[]
-    for job in (nina,dwd,gdacs,travel):
-        try: job()
-        except Exception as e:
-            failed.append(job.__name__)
-            print(job.__name__,str(e))
-    if failed: raise SystemExit(1)
+def atomic(name, data):
+ p=ROOT/name; tmp=p.with_suffix(p.suffix+'.tmp')
+ tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8');tmp.replace(p)
+
+def parse(kind, raw):
+ source_time=None
+ if kind=='travel':
+  root=ET.fromstring(raw); rows=[]
+  for item in root.findall('./channel/item'):
+   title=(item.findtext('title') or '').strip();url=(item.findtext('link') or '').strip()
+   if title and url.startswith('https://www.auswaertiges-amt.de/'):
+    rows.append(dict(title=title,url=url,published=item.findtext('pubDate')))
+  if not rows: raise ValueError('No valid official travel items')
+  return dict(updates=rows[:120],type='recent_updates_not_complete_warnings',sourceTime=root.findtext('./channel/lastBuildDate'))
+ text=raw.decode('utf-8-sig').strip()
+ if kind=='dwd' and text.startswith('warnWetter.loadWarnings('):
+  if not text.endswith((');',')')): raise ValueError('Invalid DWD wrapper')
+  text=text[len('warnWetter.loadWarnings('):].removesuffix(';').removesuffix(')')
+ d=json.loads(text)
+ if kind=='nina':
+  if not isinstance(d,list) or any(not isinstance(x,dict) or not x.get('id') for x in d):raise ValueError('Invalid NINA dashboard')
+  return dict(warnings=d,sourceTime=None,scope='Karlsruhe (ARS 082120000000), keine bundesweite NINA-Abdeckung')
+ if kind=='dwd':
+  if not isinstance(d,dict) or not isinstance(d.get('warnings'),dict):raise ValueError('Invalid DWD schema')
+  source_time=d.get('time'); rows=[]
+  for district,items in d['warnings'].items():
+   if not isinstance(items,list):raise ValueError('Invalid DWD district')
+   for w in items:
+    if not isinstance(w,dict):raise ValueError('Invalid DWD warning')
+    rows.append(dict(district=str(district),title=str(w.get('headline') or w.get('event') or 'Wetterwarnung'),region=w.get('regionName',''),level=w.get('level'),start=w.get('start'),end=w.get('end'),description=w.get('description','')))
+  if isinstance(source_time,(float,int)):
+   age=(dt.datetime.now(dt.timezone.utc).timestamp()*1000-source_time)/1000
+   if not -300<=age<=7200:raise ValueError('DWD source timestamp outside freshness window')
+  return dict(warnings=rows,sourceTime=source_time,scope='Deutschland; DWD-Warnregionen, keine exakten Warnpolygone')
+ if kind=='gdacs':
+  if not isinstance(d,dict) or not isinstance(d.get('features'),list):raise ValueError('Invalid GDACS schema')
+  rows=[]
+  for f in d['features']:
+   p=f.get('properties') or {};g=f.get('geometry') or {};c=g.get('coordinates')
+   if g.get('type')!='Point' or not isinstance(c,list) or len(c)<2:continue
+   try:lon,lat=float(c[0]),float(c[1])
+   except (TypeError,ValueError):continue
+   if not all(map(math.isfinite,(lon,lat))) or not (-180<=lon<=180 and -90<=lat<=90):continue
+   link=p.get('url') or {};link=link.get('report') or link.get('details') if isinstance(link,dict) else link
+   if not isinstance(link,str) or not link.startswith('https://www.gdacs.org/'):link='https://www.gdacs.org/'
+   rows.append(dict(id=str(p.get('eventid') or f.get('id') or ''),type=p.get('eventtype',''),title=p.get('name') or p.get('eventname') or p.get('description') or 'GDACS',level=p.get('alertlevel','unknown'),lat=lat,lon=lon,url=link,sourceTime=p.get('datemodified'),startsAt=p.get('fromdate'),endsAt=p.get('todate')))
+  return dict(events=rows[:500],sourceTime=None,scope='GDACS veröffentlichte weltweite Ereignisse; keine lückenlose lokale Gefahrenabdeckung')
+ if kind=='cyber':
+  if not isinstance(d,dict) or not isinstance(d.get('vulnerabilities'),list) or not d.get('dateReleased'):raise ValueError('Invalid CISA KEV schema')
+  rows=[x for x in d['vulnerabilities'] if isinstance(x,dict) and str(x.get('cveID','')).startswith('CVE-')]
+  if not rows:raise ValueError('Empty CISA KEV catalog')
+  return dict(vulnerabilities=rows,sourceTime=d['dateReleased'],dateReleased=d['dateReleased'],scope='CISA Known Exploited Vulnerabilities, keine Feststellung lokaler Vorfälle')
+ raise ValueError('Unknown source')
+
+def refresh_one(kind):
+ name,url=URLS[kind];checked=now()
+ try:
+  data=parse(kind,fetch(url));retrieved=now()
+  data.update(updated_at=retrieved,retrievedAt=retrieved,source=url)
+  atomic(name,data)
+  return kind,dict(ok=True,checkedAt=retrieved,lastSuccessfulAt=retrieved,source=url,sourceTime=data.get('sourceTime'),file=name)
+ except Exception as exc:
+  p=ROOT/name;last=None
+  try:last=json.loads(p.read_text()).get('updated_at')
+  except (OSError,ValueError):pass
+  return kind,dict(ok=False,checkedAt=checked,lastSuccessfulAt=last,source=url,file=name,error=f'{type(exc).__name__}: {exc}',retained=p.exists())
+
+def main(kinds=None):
+ kinds=kinds or list(URLS)
+ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:results=dict(pool.map(refresh_one,kinds))
+ p=ROOT/'source-status.json'
+ try:old=json.loads(p.read_text()).get('sources',{})
+ except (ValueError,OSError):old={}
+ old.update(results);atomic('source-status.json',dict(checkedAt=now(),sources=old))
+ for kind,result in results.items():print(kind,'OK' if result['ok'] else result['error'])
+ return 0 if all(x['ok'] for x in results.values()) else 1
+if __name__=='__main__':sys.exit(main(sys.argv[1:] or None))

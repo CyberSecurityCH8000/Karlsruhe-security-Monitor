@@ -19,32 +19,21 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Warnungen laden und validieren
+      - name: Validate source and offline regressions
         run: |
-          python3 - <<'PY'
-          import json, urllib.request, datetime, pathlib
-          url = "https://warnung.bund.de/api31/dashboard/082120000000.json"
-          req = urllib.request.Request(url, headers={"User-Agent":"KarlsruheSecurityMonitor/1.0", "Accept":"application/json"})
-          with urllib.request.urlopen(req, timeout=25) as response:
-              data = json.load(response)
-          if not isinstance(data, list):
-              raise ValueError("Unexpected warning payload")
-          output = {"updated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(), "source":url, "warnings":data}
-          pathlib.Path("warnings.json").write_text(json.dumps(output,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
-          print(f"Validated {len(data)} warnings")
-          PY
-      - name: Bundesweite DWD-Warnungen laden
-        run: python3 scripts/update_germany.py
-      - name: Weltweite GDACS-Katastrophenmeldungen laden
-        run: python3 scripts/update_global.py || echo 'GDACS aktuell nicht erreichbar; letzte geprüfte Daten bleiben bestehen'
-      - name: Offizielle Reisehinweis-Aktualisierungen laden
-        run: python3 scripts/update_travel.py || echo 'Reisehinweis-Feed aktuell nicht erreichbar; letzte geprüfte Daten bleiben bestehen'
+          python3 -m unittest discover -s tests -v
+          node tests/check-js.cjs
+          node tests/test-sw.cjs
+      - name: Warnungen laden und validieren
+        id: feeds
+        continue-on-error: true
+        run: python3 scripts/refresh_public_data.py
       - name: Geprüfte Daten veröffentlichen
         run: |
-          if ! git diff --quiet -- warnings.json germany.json global-disasters.json travel-updates.json || [ -n "$(git ls-files --others --exclude-standard warnings.json germany.json global-disasters.json travel-updates.json)" ]; then
+          if ! git diff --quiet -- warnings.json germany.json global-disasters.json travel-updates.json source-status.json cyber-warnings.json || [ -n "$(git ls-files --others --exclude-standard warnings.json germany.json global-disasters.json travel-updates.json source-status.json cyber-warnings.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add warnings.json germany.json global-disasters.json travel-updates.json
+            git add -- "*.json"
             git commit -m "Update amtliche Warnungen"
             for attempt in 1 2 3 4 5; do
               git pull --rebase origin main
@@ -56,3 +45,6 @@ jobs:
             echo "Veröffentlichung nach fünf Versuchen fehlgeschlagen" >&2
             exit 1
           fi
+      - name: Quellenfehler sichtbar melden
+        if: steps.feeds.outcome == 'failure'
+        run: exit 1

@@ -1,3 +1,42 @@
-const CACHE='ka-monitor-v5';const STATIC=['./manifest.webmanifest','./icon.svg'];self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting()))});self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('ka-monitor-')&&key!==CACHE).map(key=>caches.delete(key)))),self.clients.claim()]))});self.addEventListener('fetch',event=>{const request=event.request;if(request.method!=='GET')return;const url=new URL(request.url);if(url.origin!==self.location.origin)return;const dynamic=/\.(?:json|html)$/i.test(url.pathname)||url.pathname.endsWith('/');if(dynamic){event.respondWith((async()=>{try{const response=await fetch(new Request(request,{cache:'no-store'}));return response}catch(e){if(request.mode==='navigate'){return new Response('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Offline</title><h1>Keine Internetverbindung</h1><p>Aktuelle Warnungen sind nicht verfügbar. Keine Entwarnung.</p><button onclick="location.reload()">Erneut versuchen</button></html>',{headers:{'Content-Type':'text/html; charset=utf-8'}})}return new Response(JSON.stringify({error:'offline',updated_at:null}),{status:503,headers:{'Content-Type':'application/json'}})}})());return}event.respondWith(fetch(request).catch(()=>caches.match(request)))});
-self.addEventListener('push',event=>{let data={};try{data=event.data?.json()||{}}catch(e){}if(data.kind==='julia-news'&&/^2026-12-(05|15|20)$/.test(data.edition)){event.waitUntil(self.registration.showNotification('Karlsruhe Security News',{body:'Julias neue Nachrichtenausgabe ist jetzt online.',tag:'julia-news-'+data.edition,icon:'./icon.svg',data:{url:'./lage.html#security-news-video'}}));return}event.waitUntil(self.registration.showNotification(String(data.title||'Sicherheitsmonitor').slice(0,100),{body:String(data.body||'Neue amtliche Warnung').slice(0,250),icon:'./icon.svg',tag:'official-dwd-'+String(data.body||'warning').slice(0,80),data:{url:'./lage.html'}}))});
-self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(self.clients.openWindow(event.notification.data?.url||'./lage.html'))});
+/* Only public, same-origin app assets are archived. No GPS, subscriptions or API bodies. */
+const CACHE='ka-monitor-v6';
+const SHELL=['./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./monitor-status.js','./vendor/leaflet.js','./vendor/leaflet.css'];
+const PUBLIC_JSON=['warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
+self.addEventListener('fetch',event=>{
+ const req=event.request,u=new URL(req.url),base=new URL('./',self.registration.scope);
+ if(req.method!=='GET'||u.origin!==base.origin)return;
+ const relative=u.pathname.startsWith(base.pathname)?u.pathname.slice(base.pathname.length):null;
+ const isJson=PUBLIC_JSON.includes(relative),isShell=SHELL.includes('./'+relative)||relative==='';
+ if(!isJson&&!isShell)return;
+ const key=new URL(relative===''?'./lage.html':'./'+relative,base).href;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  try{
+   const response=await fetch(new Request(req,{cache:'no-store'}));
+   if(response.ok){
+    // Never replace a successful archive with a malformed JSON/error page.
+    if(isJson){const d=await response.clone().json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot')}
+    await cache.put(key,response.clone());
+   }
+   return response;
+  }catch{
+   const archived=await cache.match(key);
+   if(archived)return archived;
+   return isJson?new Response(JSON.stringify({error:'offline',updated_at:null}),{status:503,headers:{'Content-Type':'application/json'}}):new Response('<!doctype html><html lang="de"><meta charset="utf-8"><h1>Offlinearchiv fehlt</h1><p>Diese Ansicht wurde noch nicht online geladen. Keine Entwarnung.</p></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});
+  }
+ })());
+});
+self.addEventListener('push',event=>{
+ let data={};try{data=event.data?.json()||{}}catch{}
+ if(data.kind==='julia-news'&&/^2026-12-(05|15|20)$/.test(data.edition)){
+  event.waitUntil(self.registration.showNotification('Karlsruhe Security News',{body:'Julias neue Nachrichtenausgabe ist jetzt online.',tag:'julia-news-'+data.edition,icon:'./icon.svg',data:{url:'./lage.html#security-news-video'}}));return;
+ }
+ event.waitUntil(self.registration.showNotification(String(data.title||'Sicherheitsmonitor').slice(0,100),{body:String(data.body||'Neue amtliche Warnung').slice(0,250),icon:'./icon.svg',tag:'official-dwd-'+String(data.body||'warning').slice(0,80),data:{url:'./lage.html'}}));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();let target=new URL('./lage.html',self.registration.scope);
+ try{const u=new URL(event.notification.data?.url||'./lage.html',self.registration.scope);if(u.origin===target.origin&&u.pathname.startsWith(new URL(self.registration.scope).pathname))target=u}catch{}
+ event.waitUntil(self.clients.openWindow(target.href));
+});

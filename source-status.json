@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-02T16:09:40.091818+00:00",
+  "sources": {
+    "nina": {
+      "ok": true,
+      "checkedAt": "2026-12-02T16:09:39.370606+00:00",
+      "lastSuccessfulAt": "2026-12-02T16:09:39.370606+00:00",
+      "source": "https://warnung.bund.de/api31/dashboard/082120000000.json",
+      "sourceTime": null,
+      "file": "warnings.json"
+    },
+    "dwd": {
+      "ok": true,
+      "checkedAt": "2026-12-02T16:09:40.088683+00:00",
+      "lastSuccessfulAt": "2026-12-02T16:09:40.088683+00:00",
+      "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+      "sourceTime": 1796227146000,
+      "file": "germany.json"
+    },
+    "gdacs": {
+      "ok": true,
+      "checkedAt": "2026-12-02T16:09:40.033813+00:00",
+      "lastSuccessfulAt": "2026-12-02T16:09:40.033813+00:00",
+      "source": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH",
+      "sourceTime": null,
+      "file": "global-disasters.json"
+    },
+    "travel": {
+      "ok": true,
+      "checkedAt": "2026-12-02T16:09:38.727492+00:00",
+      "lastSuccessfulAt": "2026-12-02T16:09:38.727492+00:00",
+      "source": "https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml",
+      "sourceTime": null,
+      "file": "travel-updates.json"
+    },
+    "cyber": {
+      "ok": false,
+      "checkedAt": "2026-12-02T16:09:33.583733+00:00",
+      "lastSuccessfulAt": null,
+      "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "file": "cyber-warnings.json",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "retained": false
+    }
+  }
+}

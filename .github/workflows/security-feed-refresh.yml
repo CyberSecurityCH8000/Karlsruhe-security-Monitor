@@ -6,13 +6,19 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: security-feed-refresh
+  group: karlsruhe-monitor-data-publish
   cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Validate source and offline regressions
+        run: |
+          python3 -m unittest discover -s tests -v
+          node tests/check-js.cjs
+          node tests/test-sw.cjs
       - name: Fetch official sources
         id: feeds
         continue-on-error: true
@@ -21,7 +27,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add warnings.json germany.json global-disasters.json travel-updates.json
+          git add -- "*.json"
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh official public feeds'
             git pull --rebase

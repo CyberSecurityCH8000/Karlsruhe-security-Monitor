@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-02T17:43:34.662703+00:00",
+  "functionVersion": 4,
+  "tests": [
+    {
+      "case": "ready",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "case": "dispatch",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "case": "unsubscribe",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "case": "subscribe",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    }
+  ],
+  "realPushSent": false,
+  "realSubscriptionsModified": false
+}

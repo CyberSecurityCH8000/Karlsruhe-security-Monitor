@@ -1,50 +1,50 @@
 {
-  "checkedAt": "2026-12-02T21:48:17.038057+00:00",
+  "checkedAt": "2026-12-02T21:50:06.819359+00:00",
   "sources": {
     "nina": {
       "ok": true,
-      "checkedAt": "2026-12-02T16:14:11.833197+00:00",
-      "lastSuccessfulAt": "2026-12-02T16:14:11.833197+00:00",
+      "checkedAt": "2026-12-02T21:50:04.760364+00:00",
+      "lastSuccessfulAt": "2026-12-02T21:50:04.760364+00:00",
       "source": "https://warnung.bund.de/api31/dashboard/082120000000.json",
       "sourceTime": null,
       "file": "warnings.json"
     },
     "dwd": {
       "ok": true,
-      "checkedAt": "2026-12-02T16:14:12.240938+00:00",
-      "lastSuccessfulAt": "2026-12-02T16:14:12.240938+00:00",
+      "checkedAt": "2026-12-02T21:50:05.273625+00:00",
+      "lastSuccessfulAt": "2026-12-02T21:50:05.273625+00:00",
       "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
-      "sourceTime": 1796227796000,
+      "sourceTime": 1796247836000,
       "file": "germany.json"
     },
     "gdacs": {
       "ok": true,
-      "checkedAt": "2026-12-02T16:14:13.003750+00:00",
-      "lastSuccessfulAt": "2026-12-02T16:14:13.003750+00:00",
+      "checkedAt": "2026-12-02T21:50:05.625471+00:00",
+      "lastSuccessfulAt": "2026-12-02T21:50:05.625471+00:00",
       "source": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH",
       "sourceTime": null,
       "file": "global-disasters.json"
     },
     "travel": {
       "ok": true,
-      "checkedAt": "2026-12-02T16:14:12.272628+00:00",
-      "lastSuccessfulAt": "2026-12-02T16:14:12.272628+00:00",
+      "checkedAt": "2026-12-02T21:50:05.388763+00:00",
+      "lastSuccessfulAt": "2026-12-02T21:50:05.388763+00:00",
       "source": "https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml",
       "sourceTime": null,
       "file": "travel-updates.json"
     },
     "cyber": {
       "ok": true,
-      "checkedAt": "2026-12-02T16:14:11.616461+00:00",
-      "lastSuccessfulAt": "2026-12-02T16:14:11.616461+00:00",
+      "checkedAt": "2026-12-02T21:50:05.372551+00:00",
+      "lastSuccessfulAt": "2026-12-02T21:50:05.372551+00:00",
       "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "sourceTime": "2026-11-30T19:44:39.2733Z",
       "file": "cyber-warnings.json"
     },
     "demonstrations": {
       "ok": true,
-      "checkedAt": "2026-12-02T21:48:17.034523+00:00",
-      "lastSuccessfulAt": "2026-12-02T21:48:17.034523+00:00",
+      "checkedAt": "2026-12-02T21:50:06.816805+00:00",
+      "lastSuccessfulAt": "2026-12-02T21:50:06.816805+00:00",
       "source": "https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/",
       "sourceTime": null,
       "file": "demonstrations.json"

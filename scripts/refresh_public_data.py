@@ -7,6 +7,7 @@ URLS = {
  'dwd': ('germany.json', 'https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json'),
  'gdacs': ('global-disasters.json', 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH'),
  'travel': ('travel-updates.json', 'https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml'),
+ 'demonstrations': ('demonstrations.json', 'https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/'),
  'cyber': ('cyber-warnings.json', 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'),
 }
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -23,6 +24,9 @@ def atomic(name, data):
 
 def parse(kind, raw):
  source_time=None
+ if kind=='demonstrations':
+  from demonstrations import parse as parse_demonstrations
+  return parse_demonstrations(raw)
  if kind=='travel':
   root=ET.fromstring(raw); rows=[]
   for item in root.findall('./channel/item'):

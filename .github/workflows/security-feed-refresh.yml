@@ -30,6 +30,7 @@ jobs:
           node tests/test-kvv-ui.cjs
           node tests/test-route-archive.cjs
           node tests/test-route-archive-ui.cjs
+          node tests/test-traffic-alerts-ui.cjs
       - name: Fetch official sources
         id: feeds
         continue-on-error: true

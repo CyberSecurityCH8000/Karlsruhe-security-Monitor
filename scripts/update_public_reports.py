@@ -4,11 +4,16 @@ from urllib.parse import urljoin, urlparse
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 
+FETCH_CACHE={}
 NOW=dt.datetime.now(dt.timezone.utc)
 def get(url):
+    if url in FETCH_CACHE:return FETCH_CACHE[url]
     req=urllib.request.Request(url,headers={"User-Agent":"KarlsruheSecurityMonitor/1.0 (+public-information-dashboard)","Accept":"text/html,application/rss+xml,application/xml", "Accept-Language":"de-DE,de;q=0.9", "Cache-Control":"no-cache"})
-    with urllib.request.urlopen(req,timeout=25) as res:
-        return res.read()
+    with urllib.request.urlopen(req,timeout=18) as res:
+        raw=res.read(16000001)
+        if len(raw)>16000000:raise ValueError("Source exceeds bounded size")
+        FETCH_CACHE[url]=raw
+        return raw
 
 class KVVParser(HTMLParser):
     def __init__(self):
@@ -117,3 +122,6 @@ tmp=previous_path.with_suffix('.json.tmp')
 tmp.write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 tmp.replace(previous_path)
 print("Published",len(snapshot["items"]),"reports; source status",snapshot["sources"])
+
+from kvv import refresh as refresh_kvv
+if not refresh_kvv(get):raise SystemExit("KVV detail refresh failed; previous snapshot preserved")

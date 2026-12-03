@@ -1,0 +1,72 @@
+"""Bounded official text notices. No inferred routes, stops or delay predictions."""
+import concurrent.futures,datetime as dt,json,re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin,urlparse
+HOSTS={'www.kvv.de','www.avg.info'}
+class Page(HTMLParser):
+ def __init__(self):
+  super().__init__();self.main=0;self.ignore=0;self.parts=[];self.links=[];self.href=None;self.label=[]
+ def handle_starttag(self,tag,attrs):
+  if tag=='main':self.main+=1
+  if tag in ('script','style'):self.ignore+=1
+  if self.main and tag=='a':self.href=dict(attrs).get('href');self.label=[]
+ def handle_data(self,s):
+  if self.main and not self.ignore:
+   self.parts.append(s)
+   if self.href:self.label.append(s)
+ def handle_endtag(self,tag):
+  if tag=='a'and self.href:self.links.append((self.href,' '.join(' '.join(self.label).split())));self.href=None
+  if tag in ('script','style'):self.ignore=max(0,self.ignore-1)
+  if tag=='main':self.main=max(0,self.main-1)
+ @property
+ def text(self):return ' '.join(' '.join(self.parts).split())
+def parse(raw):
+ p=Page();p.feed(raw.decode('utf-8'));return p
+def safe(url,hosts=HOSTS):
+ u=urlparse(url);return u.scheme=='https'and u.hostname in hosts and not u.username and not u.password
+def collect(fetch,previous=None):
+ stamp=dt.datetime.now(dt.timezone.utc).isoformat();urls={};indexes=[];old={x['id']:x for x in (previous or {}).get('items',[])}
+ for host in sorted(HOSTS):
+  index='https://'+host+'/fahrplan/verkehrsmeldungen.html';p=parse(fetch(index));count=0
+  for href,label in p.links:
+   url=urljoin(index,href)
+   if 'detailID' in url and safe(url,{host}):urls[url]=label;count+=1
+  if count<3:raise ValueError('Official index empty/changed: '+host)
+  indexes.append({'url':index,'count':count,'retrievedAt':stamp})
+ if len(urls)>120:raise ValueError('Official detail budget exceeded; previous snapshot preserved')
+ def detail(pair):
+  url,title=pair
+  try:
+   p=parse(fetch(url));body=p.text
+   if len(body)<60 or 'Diese Meldung existiert nicht mehr'in body:raise ValueError('Original removed or invalid; no all-clear inferred')
+   links=[]
+   for href,label in p.links:
+    target=urljoin(url,href)
+    if safe(target,HOSTS|{'www.vbk.info','projekte.kvv-efa.de'})and target!=url and ('detailID'not in target):
+     if '.pdf'in target.lower():links.append({'label':label or 'Offizieller Ersatzfahrplan','url':target})
+   lines=sorted(set(re.findall(r'\bS\d{1,2}\b',body)))
+   for value in re.findall(r'(?:Linie[n]?|Buslinie[n]?|Tramlinie[n]?)\s*:?\s*(\d{1,3}[A-Z]?)\b',body,re.I):lines.append(value)
+   validity=re.search(r'Von \d{2}\.\d{2}\.\d{4}.*?Uhr bis \d{2}\.\d{2}\.\d{4}.*?Uhr',body)
+   return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','text':body,'lines':sorted(set(lines)),
+    'local':bool(re.search(r'waldstadt|hirtenweg|killesfeld',body,re.I)or {'4','31'}&set(lines)),
+    'validityText':validity.group(0) if validity else 'Gültigkeit im Originaltext; keine sichere strukturierte Zeitgrenze',
+    'sourceTime':None,'retrievedAt':stamp,'url':url,'links':links,'positionType':'none'}
+  except Exception as e:
+   if url not in old:raise
+   return {**old[url],'retained':True,'error':str(e),'checkedAt':stamp}
+ with concurrent.futures.ThreadPoolExecutor(max_workers=6)as pool:items=list(pool.map(detail,sorted(urls.items())))
+ removed=[{**x,'archiveReason':'Nicht mehr im aktuellen Index; keine Entwarnung daraus abgeleitet.'}for k,x in old.items()if k not in urls]
+ return {'schemaVersion':1,'retrievedAt':stamp,'sourceTime':None,'items':items,'archive':removed,
+  'indexes':indexes,'coverage':'KVV- und AVG-Originalmeldungen; keine vollständigen Echtzeitverspätungen oder GPS-Positionen.',
+  'license':'Eigene Oberfläche; Originalmeldungen und Fahrplandokumente unterliegen den Hinweisen der jeweiligen Herausgeber.',
+  'gaps':['Veröffentlichungszeit nicht automatisch vom Listenfenster ableiten','Haltestellen und Alternativen im vollständigen Originaltext, nicht vollständig strukturiert','Kein zugänglicher durchgehend geprüfter Verspätungsfeed ab fünf Minuten; kein KVV-Push aktiviert']}
+def refresh(fetch,root=Path('.')):
+ path=root/'kvv-notices.json';status=root/'kvv-source-status.json';stamp=dt.datetime.now(dt.timezone.utc).isoformat()
+ previous=json.loads(path.read_text())if path.exists()else {}
+ try:
+  data=collect(fetch,previous);tmp=path.with_suffix('.json.tmp');tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
+  state={'ok':True,'checkedAt':stamp,'lastSuccessfulAt':data['retrievedAt'],'errors':[x['error']for x in data['items']if x.get('error')]}
+ except Exception as e:
+  state={'ok':False,'checkedAt':stamp,'lastSuccessfulAt':previous.get('retrievedAt'),'error':str(e)}
+ status.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n');return state['ok']

@@ -106,17 +106,14 @@ try:
     sources["verkehr"]="ok"
 except Exception as exc:
     sources["verkehr"]="error";print("KVV page unavailable:",repr(exc))
+from report_snapshot import build_snapshot
 previous_path=pathlib.Path("public-reports.json")
+previous={}
 if previous_path.exists():
-    try:
-        previous=json.loads(previous_path.read_text(encoding="utf-8"))
-        for category in ("polizei","verkehr"):
-            if sources.get(category)!="ok":
-                old=[dict(x,stale=True) for x in previous.get("items",[]) if x.get("category")==category]
-                items.extend(old[:35])
-                if old:sources[category]="stale"
-    except (ValueError,OSError,TypeError) as exc:
-        print("Previous snapshot unavailable:",repr(exc))
-if not items:raise SystemExit("No validated source available; preserving previous snapshot")
-pathlib.Path("public-reports.json").write_text(json.dumps({"updated_at":NOW.isoformat(),"sources":sources,"items":items},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
-print("Published",len(items),"reports; source status",sources)
+    try: previous=json.loads(previous_path.read_text(encoding="utf-8"))
+    except (ValueError,OSError,TypeError) as exc: print("Previous snapshot unavailable:",repr(exc))
+snapshot=build_snapshot(items,sources,previous,NOW.isoformat())
+tmp=previous_path.with_suffix('.json.tmp')
+tmp.write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+tmp.replace(previous_path)
+print("Published",len(snapshot["items"]),"reports; source status",snapshot["sources"])

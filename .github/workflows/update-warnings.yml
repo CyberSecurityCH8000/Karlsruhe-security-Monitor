@@ -8,6 +8,12 @@ on:
     paths:
       - '.github/workflows/update-warnings.yml'
       - 'scripts/**'
+      - 'sw.js'
+      - 'device-location.js'
+      - 'monitor-status.js'
+      - 'lage.html'
+      - 'index.html'
+      - 'tests/**'
 permissions:
   contents: write
 concurrency:

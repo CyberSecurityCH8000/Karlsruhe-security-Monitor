@@ -67,3 +67,18 @@ Quellgeometrien werden unverändert übertragen. Der Umkreisfilter berücksichti
 
 
 Ein kleiner Zeitstempel-Endpunkt prüft im geöffneten Browser alle fünfMinuten auf einen neu geprüften Straßenstand. Die größeren Register-/Geometriedateien werden erst bei einem neuen Datenstand nachgeladen; Originalalter bleibt sichtbar, ab36Stunden deutlicher Veraltungshinweis. Gleiche Katalog-/Geometriestände sind Voraussetzung; unveränderte heutige Rohfeeds werden nicht erneut geladen. Quellen-/Stadtfilter bleiben bei Aktualisierung soweit möglich erhalten.
+
+
+## Produktive Nachprüfung – 03.12.2026, 15:53 Europe/Berlin
+
+Implementierung: 54d92ba584858e2d6cdce9f06fdbc9a051eff5dc. Die tatsächliche Browserprüfung deckte einen Fehler auf: Der Wechsel von 10 auf 25 km aktualisierte die Trefferliste, ließ die Kamera aber im engen Ausschnitt. Korrektur 5a8c8a1465676dcdaadb90cfefd0f60bcac5b306 in construction-layer.js passt die Kamera nun an Ortslage und Radius an. Bestehende Warnungs-CI 47130784132 erfolgreich; Pages-Run 47130825177, build/report/deploy erfolgreich, Datenfolgecommit 916f5a02439b67a77c6736695147a1ae67083948.
+
+Produktiver Desktop-Browser: Karlsruhe, Stadt (08212000), 10 km: 2 Quellabschnitte. Nach Radiuswechsel auf 25 km: 22 Quellabschnitte, 14 Originalgeometrien im sichtbaren Ausschnitt und 14 tatsächlich vorhandene orange SVG-Pfade. Filter BEMaS/Baden-Württemberg: 15 Abschnitte und 15 sichtbare Geometrien. Ausschalten der Ebene: 0 orange Pfade. Gemeinsame Navigation zur Sicherheitslage bedient; dort Register vollständig geladen, 10.310 zum aktuellen Zeitpunkt passende Abschnitte. Satellitenmodus im ersten Prüflauf gewählt, Baustellenoverlay blieb erhalten; Bildqualität der Satellitenkacheln damit nicht abgenommen.
+
+Ein anfänglicher unmittelbarer Checkbox-Prüfschritt nach Stadtwahl meldete unveränderten Schaltzustand; nach frisch beobachtetem vollständig geladenem UI funktionierte derselbe Schalter. Kein belegter Quellenverlust, kein pauschal behaupteter Betreiberfehler. Eine gesonderte Regression auf konkurrierende frühe Eingaben bleibt offen.
+
+24 Python-Tests sowie neue JavaScript-Orts-/Geometrie-/Zeitfilterprüfung, Syntax, SW-Fehlererhaltung, Push-Besitzprüfung, GPS-Simulation und NINA-Regression bestanden. Vollständiger Exportvergleich: 10.586 IDs, 10.107 Originalgeometrien, 10.747 Gemeinden exakt; 350 redaktionelle Datensätze ausgeschlossen. Das sind Quellabschnitte und keine unabhängigen Baustellen.
+
+Private Atlas-Version 85 am 03.12.2026 um 15:47 veröffentlicht. Unabhängiger Live-Readback 15:49:51: sechs Dateien byteidentisch, aktiver Routingnamensraum unverändert, anonymer Zugriff verweigert und private Freigabepolitik erhalten. Page aktualisiert und nicht betroffene Inhalte im Readback erhalten. Keine private Page-Spiegelung.
+
+Offen bleiben insbesondere kuratierte Baustellen, Fahrstrecken/SEV, öffentlicher kompatibler Routing-/Prognosepfad, Atlas-3D, KVV-Abonnement und echte Pushzustellung, echte mobile Offline-/Installations-/GPS-Abnahme. GTFS-RT lieferte keine Fahrzeugpositionen; reale Verspätungen ab fünf Minuten für Waldstadt/Linie 4 nicht als abgenommen ausgeben. Die ursprüngliche 37er-Liste ist weiterhin nicht auffindbar, deshalb keine künstliche Fortschrittszahl. Keine Gesamtfertigstellung.

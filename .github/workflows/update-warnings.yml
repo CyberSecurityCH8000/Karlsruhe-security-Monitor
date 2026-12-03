@@ -41,6 +41,7 @@ jobs:
           node tests/test-location.cjs
           node tests/test-nina-ui.cjs
           node tests/test-construction.cjs
+          node tests/test-construction-ui.cjs
       - name: Warnungen laden und validieren
         id: feeds
         continue-on-error: true
@@ -65,3 +66,4 @@ jobs:
       - name: Quellenfehler sichtbar melden
         if: steps.feeds.outcome == 'failure'
         run: exit 1
+

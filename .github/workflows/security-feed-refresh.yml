@@ -26,6 +26,7 @@ jobs:
           node tests/test-location.cjs
           node tests/test-nina-ui.cjs
           node tests/test-construction.cjs
+          node tests/test-construction-ui.cjs
       - name: Fetch official sources
         id: feeds
         continue-on-error: true
@@ -43,3 +44,4 @@ jobs:
       - name: Report partial source failure
         if: steps.feeds.outcome == 'failure'
         run: exit 1
+

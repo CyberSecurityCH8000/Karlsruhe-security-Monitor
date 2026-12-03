@@ -1,6 +1,144 @@
 {
   "items": [
     {
+      "id": "mow.DE-BW-HD-W086-20261203-000",
+      "title": "Geruchsbelästigung durch Brandereignis in Heddesheim - Heddesheim",
+      "description": "Aktuell kommt es durch ein Brandereignis in Heddesheim zu einer starken Geruchsbelästigung im Gemeindegebiet.  Die Feuerwehr ist bereits mit starken Kräften im Einsatz und hat die Lage unter Kontrolle.",
+      "instruction": "Es besteht keine Gefahr. Halten Sie sämtliche Zugangswege zur Brandstelle frei. Schließen Sie Fenster und Türen und schalten Sie Lüftungen und Klimaanlagen ab.",
+      "sourceTime": "2026-12-03T11:36:20+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Heddesheim"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-BW-HD-W086-20261203-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-BW-HD-W086-20261203-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    8.5726,
+                    49.4965
+                  ],
+                  [
+                    8.5877,
+                    49.5018
+                  ],
+                  [
+                    8.5809,
+                    49.5091
+                  ],
+                  [
+                    8.5855,
+                    49.5126
+                  ],
+                  [
+                    8.5814,
+                    49.5196
+                  ],
+                  [
+                    8.5843,
+                    49.5222
+                  ],
+                  [
+                    8.5913,
+                    49.5213
+                  ],
+                  [
+                    8.5979,
+                    49.5315
+                  ],
+                  [
+                    8.608,
+                    49.5283
+                  ],
+                  [
+                    8.6069,
+                    49.5335
+                  ],
+                  [
+                    8.6133,
+                    49.5411
+                  ],
+                  [
+                    8.6166,
+                    49.5414
+                  ],
+                  [
+                    8.6249,
+                    49.5416
+                  ],
+                  [
+                    8.6329,
+                    49.527
+                  ],
+                  [
+                    8.6406,
+                    49.5259
+                  ],
+                  [
+                    8.6415,
+                    49.5169
+                  ],
+                  [
+                    8.6261,
+                    49.5004
+                  ],
+                  [
+                    8.6179,
+                    49.5012
+                  ],
+                  [
+                    8.6153,
+                    49.4979
+                  ],
+                  [
+                    8.6007,
+                    49.4996
+                  ],
+                  [
+                    8.5766,
+                    49.4932
+                  ],
+                  [
+                    8.5747,
+                    49.4937
+                  ],
+                  [
+                    8.5726,
+                    49.4965
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-BW-HD-W086-20261203-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-03T11:26:41.278404+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
       "id": "mow.DE-BW-RT-SE050-20261202-50-001",
       "title": "Trinkwasserverunreinigung - Aktualisierung - Gemeinde Reute und Ortsteil Schupfholz der Gemeinde Vörstetten",
       "description": "AKTUALISIERUNG, Stand 02.12.2026: Die Trinkwasserversorgung in der Gemeinde Reute und im Ortsteil Schupfholz der Gemeinde Vörstetten weist erneut eine bakterielle Verunreinigung auf. Im Rahmen der Ursachenforschung und -beseitigung der Verunreinigung ist es erforderlich, die Zugabe von Natriumhypochlorit (Chlor) als Zusatzstoff kurzzeitig zu unterbrechen, um aussagekräftige Beprobungen des Trinkwassernetzes durchführen zu können. Es ist vorgesehen, die Chlorung ab dem 03.12.26 vormittags wiederaufzunehmen. Das Trinkwasser sollte  nicht mit offenen Wunden in Kontakt kommen und nicht für die Heimdialyse verwendet werden. Auch sollte es nicht für Aquarien verwendet werden. Sonst kann es ohne Einschränkungen genutzt werden.",
@@ -205,7 +343,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:14.711099+00:00",
+      "retrievedAt": "2026-12-03T11:26:41.440279+00:00",
       "channels": [
         "mowas"
       ]
@@ -383,7 +521,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:14.800381+00:00",
+      "retrievedAt": "2026-12-03T11:26:41.613005+00:00",
       "channels": [
         "mowas"
       ]
@@ -561,7 +699,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:14.712432+00:00",
+      "retrievedAt": "2026-12-03T11:26:41.441672+00:00",
       "channels": [
         "mowas"
       ]
@@ -631,7 +769,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:14.717377+00:00",
+      "retrievedAt": "2026-12-03T11:26:41.455495+00:00",
       "channels": [
         "mowas"
       ]
@@ -713,27 +851,27 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:14.636013+00:00",
+      "retrievedAt": "2026-12-03T11:26:41.260975+00:00",
       "channels": [
         "mowas"
       ]
     },
     {
-      "id": "mow.DE-NI-STD-SE029B-20261203-129-000",
-      "title": "Großbrand im Landkreis CLP in der Gemeinde Molbergen, in der Max Planck Str - Molbergen",
+      "id": "mow.DE-NI-STD-SE029B-20261203-129-001",
+      "title": "Großbrand im Landkreis CLP in der Gemeinde Molbergen, in der Max Planck Str - Molbergen und Ermke",
       "description": "Großbrand einer Lagerhalle,  in der Gemeinde  Molbergen, in der Max Planck Str. mit starker Rauchentwicklung. Da es zu Geruchsbelästigungen kommen kann, halten Sie vorsorglich Fenster und Türen geschlossen. Schadstoffe wurden nicht gemessen. Im Zuge des Feuerwehreinsatzes kommt es zu Verkehrsbehinderungen im Bereich Molbergen, bitte umfahren Sie den Bereich weitläufig. Sobald sich die Situation ändert, werden wir Sie informieren.",
-      "instruction": "Meiden Sie das betroffene Gebiet. Informieren Sie sich, zum Beispiel im Lokalradio. Schließen Sie Fenster und Türen und schalten Sie Lüftungen und Klimaanlagen ab. Halten Sie sämtliche Zugangswege zur Brandstelle frei. Wir informieren Sie, wenn die Gefahr vorüber ist.",
-      "sourceTime": "2026-12-03T10:19:05+01:00",
+      "instruction": "Meiden Sie das betroffene Gebiet. Wir informieren Sie, wenn die Gefahr vorüber ist. Halten Sie sämtliche Zugangswege zur Brandstelle frei. Schließen Sie Fenster und Türen und schalten Sie Lüftungen und Klimaanlagen ab. Informieren Sie sich, zum Beispiel im Lokalradio.",
+      "sourceTime": "2026-12-03T11:34:34+01:00",
       "startsAt": null,
       "endsAt": null,
-      "msgType": "Alert",
+      "msgType": "Update",
       "severity": "Minor",
       "certainty": "Observed",
       "area": [
-        "Molbergen"
+        "Molbergen und Ermke"
       ],
-      "source": "https://warnung.bund.de/api31/warnings/mow.DE-NI-STD-SE029B-20261203-129-000.json",
-      "url": "https://warnung.bund.de/api31/warnings/mow.DE-NI-STD-SE029B-20261203-129-000.json",
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-NI-STD-SE029B-20261203-129-001.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-NI-STD-SE029B-20261203-129-001.json",
       "geometry": {
         "type": "FeatureCollection",
         "features": [
@@ -744,142 +882,270 @@
               "coordinates": [
                 [
                   [
-                    7.9226,
-                    52.8538
+                    7.8629,
+                    52.8546
                   ],
                   [
-                    7.9231,
-                    52.8556
+                    7.8635,
+                    52.859
                   ],
                   [
-                    7.9242,
-                    52.8572
+                    7.8648,
+                    52.8634
                   ],
                   [
-                    7.9258,
-                    52.8587
+                    7.8668,
+                    52.8676
                   ],
                   [
-                    7.9279,
-                    52.86
+                    7.8695,
+                    52.8718
                   ],
                   [
-                    7.9303,
-                    52.861
+                    7.8729,
+                    52.8757
                   ],
                   [
-                    7.933,
-                    52.8617
+                    7.8769,
+                    52.8794
                   ],
                   [
-                    7.9358,
-                    52.8621
+                    7.8814,
+                    52.8829
                   ],
                   [
-                    7.9388,
-                    52.8621
+                    7.8865,
+                    52.8861
                   ],
                   [
-                    7.9416,
-                    52.8618
+                    7.8921,
+                    52.889
                   ],
                   [
-                    7.9444,
-                    52.8611
+                    7.8981,
+                    52.8915
                   ],
                   [
-                    7.9468,
-                    52.8601
+                    7.9046,
+                    52.8936
                   ],
                   [
-                    7.9489,
-                    52.8589
+                    7.9113,
+                    52.8954
                   ],
                   [
-                    7.9506,
-                    52.8574
+                    7.9183,
+                    52.8968
                   ],
                   [
-                    7.9518,
-                    52.8558
+                    7.9255,
+                    52.8977
                   ],
                   [
-                    7.9524,
-                    52.8541
+                    7.9327,
+                    52.8982
                   ],
                   [
-                    7.9524,
-                    52.8523
+                    7.9401,
+                    52.8982
                   ],
                   [
-                    7.9519,
-                    52.8506
+                    7.9474,
+                    52.8979
                   ],
                   [
-                    7.9508,
-                    52.8489
+                    7.9546,
+                    52.8971
                   ],
                   [
-                    7.9492,
-                    52.8474
+                    7.9617,
+                    52.8958
                   ],
                   [
-                    7.9472,
-                    52.8462
+                    7.9685,
+                    52.8942
                   ],
                   [
-                    7.9448,
-                    52.8451
+                    7.975,
+                    52.8922
                   ],
                   [
-                    7.9421,
-                    52.8444
+                    7.9812,
+                    52.8898
                   ],
                   [
-                    7.9392,
-                    52.8441
+                    7.9869,
+                    52.887
                   ],
                   [
-                    7.9363,
-                    52.844
+                    7.9921,
+                    52.8839
                   ],
                   [
-                    7.9334,
-                    52.8444
+                    7.9969,
+                    52.8805
                   ],
                   [
-                    7.9307,
-                    52.845
+                    8.001,
+                    52.8769
                   ],
                   [
-                    7.9282,
-                    52.846
+                    8.0046,
+                    52.873
                   ],
                   [
-                    7.9261,
-                    52.8472
+                    8.0075,
+                    52.8689
                   ],
                   [
-                    7.9244,
-                    52.8487
+                    8.0097,
+                    52.8647
                   ],
                   [
-                    7.9233,
-                    52.8503
+                    8.0112,
+                    52.8603
                   ],
                   [
-                    7.9227,
-                    52.8521
+                    8.0121,
+                    52.8559
                   ],
                   [
-                    7.9226,
-                    52.8538
+                    8.0122,
+                    52.8515
+                  ],
+                  [
+                    8.0115,
+                    52.8471
+                  ],
+                  [
+                    8.0102,
+                    52.8427
+                  ],
+                  [
+                    8.0082,
+                    52.8384
+                  ],
+                  [
+                    8.0055,
+                    52.8343
+                  ],
+                  [
+                    8.0021,
+                    52.8304
+                  ],
+                  [
+                    7.9981,
+                    52.8267
+                  ],
+                  [
+                    7.9935,
+                    52.8232
+                  ],
+                  [
+                    7.9884,
+                    52.82
+                  ],
+                  [
+                    7.9829,
+                    52.8171
+                  ],
+                  [
+                    7.9768,
+                    52.8146
+                  ],
+                  [
+                    7.9704,
+                    52.8125
+                  ],
+                  [
+                    7.9637,
+                    52.8107
+                  ],
+                  [
+                    7.9567,
+                    52.8094
+                  ],
+                  [
+                    7.9496,
+                    52.8085
+                  ],
+                  [
+                    7.9423,
+                    52.808
+                  ],
+                  [
+                    7.935,
+                    52.8079
+                  ],
+                  [
+                    7.9277,
+                    52.8083
+                  ],
+                  [
+                    7.9205,
+                    52.8091
+                  ],
+                  [
+                    7.9134,
+                    52.8103
+                  ],
+                  [
+                    7.9066,
+                    52.8119
+                  ],
+                  [
+                    7.9001,
+                    52.8139
+                  ],
+                  [
+                    7.894,
+                    52.8164
+                  ],
+                  [
+                    7.8882,
+                    52.8191
+                  ],
+                  [
+                    7.883,
+                    52.8222
+                  ],
+                  [
+                    7.8782,
+                    52.8256
+                  ],
+                  [
+                    7.8741,
+                    52.8292
+                  ],
+                  [
+                    7.8705,
+                    52.8331
+                  ],
+                  [
+                    7.8676,
+                    52.8372
+                  ],
+                  [
+                    7.8654,
+                    52.8414
+                  ],
+                  [
+                    7.8638,
+                    52.8458
+                  ],
+                  [
+                    7.863,
+                    52.8502
+                  ],
+                  [
+                    7.8629,
+                    52.8546
                   ]
                 ]
               ]
             },
             "properties": {
-              "warnId": "mow.DE-NI-STD-SE029B-20261203-129-000",
+              "warnId": "mow.DE-NI-STD-SE029B-20261203-129-001",
               "strokeColor": "#FB8C00",
               "strokeOpacity": 1.0,
               "strokeWeight": 1,
@@ -891,7 +1157,185 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:15.309453+00:00",
+      "retrievedAt": "2026-12-03T11:26:42.658016+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-NW-LIP-SE041-20261203-41-000",
+      "title": "Geruchsbelästigung - Voßheide",
+      "description": "Aufgrund eines Brandgeschehens besteht im Bereich Voßheide derzeit die Möglichkeit einer Geruchsbelästigung.",
+      "instruction": "Es besteht keine Gefahr. Schließen Sie vorsorglich Fenster und Türen.",
+      "sourceTime": "2026-12-03T12:25:24+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Voßheide"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-NW-LIP-SE041-20261203-41-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-NW-LIP-SE041-20261203-41-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    8.9581,
+                    52.0035
+                  ],
+                  [
+                    8.9581,
+                    52.0044
+                  ],
+                  [
+                    8.9583,
+                    52.0053
+                  ],
+                  [
+                    8.9589,
+                    52.0061
+                  ],
+                  [
+                    8.9597,
+                    52.0069
+                  ],
+                  [
+                    8.9607,
+                    52.0075
+                  ],
+                  [
+                    8.9619,
+                    52.008
+                  ],
+                  [
+                    8.9632,
+                    52.0083
+                  ],
+                  [
+                    8.9647,
+                    52.0085
+                  ],
+                  [
+                    8.9661,
+                    52.0085
+                  ],
+                  [
+                    8.9675,
+                    52.0083
+                  ],
+                  [
+                    8.9688,
+                    52.008
+                  ],
+                  [
+                    8.97,
+                    52.0075
+                  ],
+                  [
+                    8.9711,
+                    52.0069
+                  ],
+                  [
+                    8.9719,
+                    52.0061
+                  ],
+                  [
+                    8.9724,
+                    52.0053
+                  ],
+                  [
+                    8.9727,
+                    52.0044
+                  ],
+                  [
+                    8.9727,
+                    52.0035
+                  ],
+                  [
+                    8.9724,
+                    52.0027
+                  ],
+                  [
+                    8.9719,
+                    52.0018
+                  ],
+                  [
+                    8.9711,
+                    52.0011
+                  ],
+                  [
+                    8.97,
+                    52.0005
+                  ],
+                  [
+                    8.9689,
+                    52.0
+                  ],
+                  [
+                    8.9675,
+                    51.9996
+                  ],
+                  [
+                    8.9661,
+                    51.9995
+                  ],
+                  [
+                    8.9647,
+                    51.9995
+                  ],
+                  [
+                    8.9632,
+                    51.9996
+                  ],
+                  [
+                    8.9619,
+                    52.0
+                  ],
+                  [
+                    8.9607,
+                    52.0005
+                  ],
+                  [
+                    8.9597,
+                    52.0011
+                  ],
+                  [
+                    8.9589,
+                    52.0018
+                  ],
+                  [
+                    8.9583,
+                    52.0027
+                  ],
+                  [
+                    8.9581,
+                    52.0035
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-NW-LIP-SE041-20261203-41-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-03T11:26:42.483824+00:00",
       "channels": [
         "mowas"
       ]
@@ -1069,7 +1513,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:15.262650+00:00",
+      "retrievedAt": "2026-12-03T11:26:42.498264+00:00",
       "channels": [
         "mowas"
       ]
@@ -1159,7 +1603,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:15.282374+00:00",
+      "retrievedAt": "2026-12-03T11:26:42.665154+00:00",
       "channels": [
         "mowas"
       ]
@@ -1477,7 +1921,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:15.383357+00:00",
+      "retrievedAt": "2026-12-03T11:26:43.541691+00:00",
       "channels": [
         "mowas"
       ]
@@ -1713,11 +2157,11 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:14.628070+00:00",
+      "retrievedAt": "2026-12-03T11:26:42.316998+00:00",
       "channels": [
         "mowas"
       ],
-      "archivedAt": "2026-12-03T10:27:13.808524+00:00",
+      "archivedAt": "2026-12-03T11:26:39.885525+00:00",
       "archiveReason": "CAP-Cancel"
     },
     {
@@ -2365,34 +2809,214 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-03T10:27:15.291273+00:00",
+      "retrievedAt": "2026-12-03T11:26:42.496908+00:00",
       "channels": [
         "mowas"
       ],
-      "archivedAt": "2026-12-03T10:27:13.808524+00:00",
+      "archivedAt": "2026-12-03T11:26:39.885525+00:00",
       "archiveReason": "CAP-Cancel"
+    },
+    {
+      "id": "mow.DE-NI-STD-SE029B-20261203-129-000",
+      "title": "Großbrand im Landkreis CLP in der Gemeinde Molbergen, in der Max Planck Str - Molbergen",
+      "description": "Großbrand einer Lagerhalle,  in der Gemeinde  Molbergen, in der Max Planck Str. mit starker Rauchentwicklung. Da es zu Geruchsbelästigungen kommen kann, halten Sie vorsorglich Fenster und Türen geschlossen. Schadstoffe wurden nicht gemessen. Im Zuge des Feuerwehreinsatzes kommt es zu Verkehrsbehinderungen im Bereich Molbergen, bitte umfahren Sie den Bereich weitläufig. Sobald sich die Situation ändert, werden wir Sie informieren.",
+      "instruction": "Meiden Sie das betroffene Gebiet. Informieren Sie sich, zum Beispiel im Lokalradio. Schließen Sie Fenster und Türen und schalten Sie Lüftungen und Klimaanlagen ab. Halten Sie sämtliche Zugangswege zur Brandstelle frei. Wir informieren Sie, wenn die Gefahr vorüber ist.",
+      "sourceTime": "2026-12-03T10:19:05+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Molbergen"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-NI-STD-SE029B-20261203-129-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-NI-STD-SE029B-20261203-129-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    7.9226,
+                    52.8538
+                  ],
+                  [
+                    7.9231,
+                    52.8556
+                  ],
+                  [
+                    7.9242,
+                    52.8572
+                  ],
+                  [
+                    7.9258,
+                    52.8587
+                  ],
+                  [
+                    7.9279,
+                    52.86
+                  ],
+                  [
+                    7.9303,
+                    52.861
+                  ],
+                  [
+                    7.933,
+                    52.8617
+                  ],
+                  [
+                    7.9358,
+                    52.8621
+                  ],
+                  [
+                    7.9388,
+                    52.8621
+                  ],
+                  [
+                    7.9416,
+                    52.8618
+                  ],
+                  [
+                    7.9444,
+                    52.8611
+                  ],
+                  [
+                    7.9468,
+                    52.8601
+                  ],
+                  [
+                    7.9489,
+                    52.8589
+                  ],
+                  [
+                    7.9506,
+                    52.8574
+                  ],
+                  [
+                    7.9518,
+                    52.8558
+                  ],
+                  [
+                    7.9524,
+                    52.8541
+                  ],
+                  [
+                    7.9524,
+                    52.8523
+                  ],
+                  [
+                    7.9519,
+                    52.8506
+                  ],
+                  [
+                    7.9508,
+                    52.8489
+                  ],
+                  [
+                    7.9492,
+                    52.8474
+                  ],
+                  [
+                    7.9472,
+                    52.8462
+                  ],
+                  [
+                    7.9448,
+                    52.8451
+                  ],
+                  [
+                    7.9421,
+                    52.8444
+                  ],
+                  [
+                    7.9392,
+                    52.8441
+                  ],
+                  [
+                    7.9363,
+                    52.844
+                  ],
+                  [
+                    7.9334,
+                    52.8444
+                  ],
+                  [
+                    7.9307,
+                    52.845
+                  ],
+                  [
+                    7.9282,
+                    52.846
+                  ],
+                  [
+                    7.9261,
+                    52.8472
+                  ],
+                  [
+                    7.9244,
+                    52.8487
+                  ],
+                  [
+                    7.9233,
+                    52.8503
+                  ],
+                  [
+                    7.9227,
+                    52.8521
+                  ],
+                  [
+                    7.9226,
+                    52.8538
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-NI-STD-SE029B-20261203-129-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-03T10:27:15.309453+00:00",
+      "channels": [
+        "mowas"
+      ],
+      "archivedAt": "2026-12-03T11:26:39.885525+00:00",
+      "archiveReason": "Nicht mehr im Quellindex; keine technische Entwarnung daraus abgeleitet."
     }
   ],
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 11,
-      "retrievedAt": "2026-12-03T10:27:13.808524+00:00"
+      "count": 13,
+      "retrievedAt": "2026-12-03T11:26:39.885525+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-03T10:27:13.808524+00:00"
+      "retrievedAt": "2026-12-03T11:26:39.885525+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-03T10:27:13.808524+00:00"
+      "retrievedAt": "2026-12-03T11:26:39.885525+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-03T10:27:13.808524+00:00"
+      "retrievedAt": "2026-12-03T11:26:39.885525+00:00"
     }
   },
   "sourceTime": null,
@@ -2400,7 +3024,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-03T10:27:15.655422+00:00",
-  "retrievedAt": "2026-12-03T10:27:15.655422+00:00",
+  "updated_at": "2026-12-03T11:26:44.059002+00:00",
+  "retrievedAt": "2026-12-03T11:26:44.059002+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

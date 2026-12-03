@@ -10,6 +10,7 @@ on:
       - 'scripts/**'
       - 'sw.js'
       - 'device-location.js'
+      - 'nina-national.js'
       - 'monitor-status.js'
       - 'lage.html'
       - 'index.html'
@@ -35,6 +36,7 @@ jobs:
           node tests/test-sw.cjs
           node tests/test-push.cjs
           node tests/test-location.cjs
+          node tests/test-nina-ui.cjs
       - name: Warnungen laden und validieren
         id: feeds
         continue-on-error: true

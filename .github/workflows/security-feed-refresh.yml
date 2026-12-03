@@ -24,6 +24,7 @@ jobs:
           node tests/test-sw.cjs
           node tests/test-push.cjs
           node tests/test-location.cjs
+          node tests/test-nina-ui.cjs
       - name: Fetch official sources
         id: feeds
         continue-on-error: true

@@ -1,7 +1,7 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from kvv import collect,refresh,notice_metadata
+from kvv import collect,refresh,notice_metadata,confirmed_resolution
 class KVVTests(unittest.TestCase):
  def fetch(self,url):
   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4</a>'for i in range(3))+'</main>').encode()
@@ -28,3 +28,29 @@ class KVVTests(unittest.TestCase):
   text='Von 16.11.2026 07:27 Uhr bis 10.12.2026 03:59 Uhr Linie(n): S7, S8 Zeitraum: Nacht 09./10.12.2026, 22–04 Uhr Entfall Stadtbahn: Karlsruhe–Rastatt Grund: Bauarbeiten'
   d=notice_metadata('Linien S7/S8',text);self.assertEqual(d['listWindowText'],'Von 16.11.2026 07:27 Uhr bis 10.12.2026 03:59 Uhr');self.assertEqual(d['validityText'],'Nacht 09./10.12.2026, 22–04 Uhr');self.assertNotIn('16.11.',d['validityText'])
   d=notice_metadata('Linie 31','Vom 23.11.2026 bis 18.12.2026 Waldstadt Zentrum entfällt.');self.assertIn('keine gesicherte Betriebszeitgrenze',d['validityText']);self.assertIn('18.12.2026',d['listWindowText'])
+
+ def test_archive_survives_repeated_refresh_and_deduplicates(self):
+  old=collect(self.fetch)
+  def reduced(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4</a>'for i in [0,1,3])+'</main>').encode()
+   return self.fetch(url)
+  first=collect(reduced,old);self.assertEqual(len(first['archive']),2)
+  second=collect(reduced,first);self.assertEqual(second['archive'],first['archive']);self.assertIn('keine Entwarnung',second['archive'][0]['archiveReason']);self.assertTrue(second['archive'][0]['archivedAt'])
+  back=collect(self.fetch,second);again=collect(reduced,back);self.assertEqual(len(again['archive']),4);self.assertEqual(len({(x['id'],x['text'])for x in again['archive']}),4)
+ def test_partial_failure_does_not_refresh_last_complete_success(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   root=Path(tmp);self.assertTrue(refresh(self.fetch,root));prior=json.loads((root/'kvv-source-status.json').read_text())['lastSuccessfulAt']
+   def partial(url):
+    if 'detailID=0'in url:raise TimeoutError('temporary detail failure')
+    return self.fetch(url)
+   for _ in range(2):
+    self.assertFalse(refresh(partial,root));state=json.loads((root/'kvv-source-status.json').read_text());self.assertTrue(state['partial']);self.assertEqual(state['lastSuccessfulAt'],prior);self.assertEqual(len(state['errors']),2)
+   self.assertEqual(len(json.loads((root/'kvv-notices.json').read_text())['items']),6)
+
+ def test_explicit_resolution_archived_even_while_indexed(self):
+  def ended(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie S51: Personenunfall behoben</a>'for i in range(3))+'</main>').encode()
+   return '<main>Linie S51: Personenunfall behoben. Die Störung auf der Linie S51 im Bereich Bellheim ist beendet. Weitere Informationen im Original.</main>'.encode()
+  d=collect(ended);self.assertEqual(d['items'],[]);self.assertEqual(d['sourceNoticeCount'],6);self.assertEqual(len(d['archive']),6)
+  again=collect(ended,d);self.assertEqual(len(again['archive']),6);self.assertEqual(again['archive'][0]['archivedAt'],d['archive'][0]['archivedAt'])
+  self.assertFalse(confirmed_resolution({'title':'Linie S51: Personenunfall nicht behoben','text':'Noch nicht beendet'}))

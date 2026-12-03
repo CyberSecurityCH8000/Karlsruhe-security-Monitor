@@ -1,5 +1,5 @@
 """Bounded official text notices. No inferred routes, stops or delay predictions."""
-import concurrent.futures,datetime as dt,json,re
+import concurrent.futures,datetime as dt,json,re,hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin,urlparse
@@ -39,6 +39,9 @@ def notice_metadata(title,body):
   'listWindowText':window.group(0)if window else None,
   'validityText':period.group(1).strip()if period and len(period.group(1))<=700 else'Betriebszeitraum im vollständigen Originaltext; Listenfenster ist keine gesicherte Betriebszeitgrenze'}
 
+def confirmed_resolution(item):
+ title=item.get('title','');body=item.get('text','')
+ return bool(re.search(r'(?:Personenunfall|Signalstörung|Störung).*\b(?:behoben|beendet)$',title,re.I)and not re.search(r'nicht\s+(?:behoben|beendet)',title,re.I)and re.search(r'\b(?:ist beendet|ist behoben|wieder aufgenommen)\b',body,re.I))
 def collect(fetch,previous=None):
  stamp=dt.datetime.now(dt.timezone.utc).isoformat();urls={};indexes=[];old={x['id']:x for x in (previous or {}).get('items',[])}
  for host in sorted(HOSTS):
@@ -67,17 +70,33 @@ def collect(fetch,previous=None):
    if url not in old:raise
    return {**old[url],'retained':True,'error':str(e),'checkedAt':stamp}
  with concurrent.futures.ThreadPoolExecutor(max_workers=6)as pool:items=list(pool.map(detail,sorted(urls.items())))
- removed=[{**x,'archiveReason':'Nicht mehr im aktuellen Index; keine Entwarnung daraus abgeleitet.'}for k,x in old.items()if k not in urls]
- return {'schemaVersion':1,'retrievedAt':stamp,'sourceTime':None,'items':items,'archive':removed,
+ # Retain exact historical versions across repeated refreshes; absence is no all-clear.
+ archived={}
+ def remember(x):
+  key=(x['id'],hashlib.sha256(x.get('text','').encode()).hexdigest())
+  if key not in archived:archived[key]=x
+ for x in (previous or {}).get('archive',[]):remember(x)
+ for x in items:
+  if confirmed_resolution(x):remember({**x,'archivedAt':stamp,'archiveReason':'Betreiber bestätigt ausdrücklich die Beendigung; genauer technischer Freigabezeitpunkt nicht genannt.'})
+ source_count=len(items);items=[x for x in items if not confirmed_resolution(x)]
+ for k,x in old.items():
+  if k not in urls:remember({**x,'archivedAt':stamp,'archiveReason':'Nicht mehr im aktuellen Index; keine Entwarnung daraus abgeleitet.'})
+ history=sorted(archived.values(),key=lambda x:x.get('archivedAt',''))
+ removed=history[-500:]
+ return {'schemaVersion':1,'retrievedAt':stamp,'sourceTime':None,'items':items,'sourceNoticeCount':source_count,'archive':removed,'archiveLimit':500,'archiveTruncated':max(0,len(history)-500),
   'indexes':indexes,'coverage':'KVV- und AVG-Originalmeldungen; keine vollständigen Echtzeitverspätungen oder GPS-Positionen.',
   'license':'Eigene Oberfläche; Originalmeldungen und Fahrplandokumente unterliegen den Hinweisen der jeweiligen Herausgeber.',
   'gaps':['Veröffentlichungszeit nicht automatisch vom Listenfenster ableiten','Haltestellen und Alternativen im vollständigen Originaltext, nicht vollständig strukturiert','Kein zugänglicher durchgehend geprüfter Verspätungsfeed ab fünf Minuten; kein KVV-Push aktiviert']}
 def refresh(fetch,root=Path('.')):
  path=root/'kvv-notices.json';status=root/'kvv-source-status.json';stamp=dt.datetime.now(dt.timezone.utc).isoformat()
  previous=json.loads(path.read_text())if path.exists()else {}
+ try:prior_state=json.loads(status.read_text())if status.exists()else {}
+ except (ValueError,OSError):prior_state={}
  try:
   data=collect(fetch,previous);tmp=path.with_suffix('.json.tmp');tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
-  state={'ok':True,'checkedAt':stamp,'lastSuccessfulAt':data['retrievedAt'],'errors':[x['error']for x in data['items']if x.get('error')]}
+  errors=[x['error']for x in data['items']if x.get('error')]
+  state={'ok':not errors,'partial':bool(errors),'checkedAt':stamp,'lastSuccessfulAt':prior_state.get('lastSuccessfulAt')if errors else data['retrievedAt'],'errors':errors}
+  if errors:state['error']=str(len(errors))+' Originaldetails nicht abrufbar; vorherige geprüfte Einzelstände erhalten'
  except Exception as e:
   state={'ok':False,'checkedAt':stamp,'lastSuccessfulAt':previous.get('retrievedAt'),'error':str(e)}
  status.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n');return state['ok']

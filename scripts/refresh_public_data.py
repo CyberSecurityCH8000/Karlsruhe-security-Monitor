@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 URLS = {
  'nina': ('warnings.json', 'https://warnung.bund.de/api31/dashboard/082120000000.json'),
  'dwd': ('germany.json', 'https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json'),
- 'gdacs': ('global-disasters.json', 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH'),
+ 'gdacs': ('global-disasters.json', 'https://www.gdacs.org/xml/rss.xml'),
  'travel': ('travel-updates.json', 'https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml'),
  'demonstrations': ('demonstrations.json', 'https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/'),
  'cyber': ('cyber-warnings.json', 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'),
@@ -24,6 +24,9 @@ def atomic(name, data):
 
 def parse(kind, raw):
  source_time=None
+ if kind=='gdacs' and raw.decode('utf-8-sig').lstrip().startswith('<'):
+  from gdacs_rss import parse as parse_gdacs
+  return parse_gdacs(raw)
  if kind=='demonstrations':
   from demonstrations import parse as parse_demonstrations
   return parse_demonstrations(raw)

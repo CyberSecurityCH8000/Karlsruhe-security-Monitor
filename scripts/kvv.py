@@ -41,7 +41,7 @@ def notice_metadata(title,body):
 
 def confirmed_resolution(item):
  title=item.get('title','');body=item.get('text','')
- return bool(re.search(r'(?:Personenunfall|Signalstörung|Störung).*\b(?:behoben|beendet)$',title,re.I)and not re.search(r'nicht\s+(?:behoben|beendet)',title,re.I)and re.search(r'\b(?:ist beendet|ist behoben|wieder aufgenommen)\b',body,re.I))
+ return bool(re.search(r'(?:Personenunfall|Signalstörung|Störung|Feuerwehreinsatz).*\b(?:behoben|beendet)$',title,re.I)and not re.search(r'nicht\s+(?:behoben|beendet)',title,re.I)and re.search(r'\b(?:ist beendet|ist behoben|wieder aufgenommen)\b',body,re.I))
 def collect(fetch,previous=None):
  stamp=dt.datetime.now(dt.timezone.utc).isoformat();urls={};indexes=[];old={x['id']:x for x in (previous or {}).get('items',[])}
  # An ended original may remain indexed. Keep its saved version available on failure.

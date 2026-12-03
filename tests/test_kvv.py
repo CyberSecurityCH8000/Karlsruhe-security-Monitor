@@ -84,3 +84,12 @@ class KVVTests(unittest.TestCase):
   with tempfile.TemporaryDirectory()as tmp:
    root=Path(tmp);(root/'kvv-notices.json').write_text(json.dumps({'retrievedAt':'2026-01-01T00:00:00Z','items':[]}))
    self.assertFalse(refresh(lambda u:b'<main>unavailable</main>',root));self.assertIsNone(json.loads((root/'kvv-source-status.json').read_text())['lastSuccessfulAt'])
+
+ def test_fire_service_resolution_preserves_residual_disruption_text(self):
+  def resolved(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linien 2, 3, 4 und 5: Feuerwehreinsatz behoben</a>'for i in range(3))+'</main>').encode()
+   return '<main>Die Störung auf den Linien 2, 3, 4 und 5 im Bereich Europaplatz ist beendet. Es kann zu Verspätungen und Fahrtausfällen kommen.</main>'.encode()
+  d=collect(resolved);self.assertEqual(d['items'],[]);self.assertEqual(len(d['archive']),6)
+  for x in d['archive']:
+   self.assertEqual(x['lines'],['2','3','4','5']);self.assertIn('Verspätungen und Fahrtausfällen',x['text']);self.assertIsNone(x['sourceTime'])
+  self.assertFalse(confirmed_resolution({'title':'Feuerwehreinsatz nicht behoben','text':'Die Störung ist beendet.'}))

@@ -1,53 +1,61 @@
 {
-  "checkedAt": "2026-12-03T04:51:45.376178+00:00",
+  "checkedAt": "2026-12-03T06:39:23.747300+00:00",
   "sources": {
     "nina": {
       "ok": true,
-      "checkedAt": "2026-12-03T04:51:43.891141+00:00",
-      "lastSuccessfulAt": "2026-12-03T04:51:43.891141+00:00",
+      "checkedAt": "2026-12-03T06:39:20.851819+00:00",
+      "lastSuccessfulAt": "2026-12-03T06:39:20.851819+00:00",
       "source": "https://warnung.bund.de/api31/dashboard/082120000000.json",
       "sourceTime": null,
       "file": "warnings.json"
     },
     "dwd": {
       "ok": true,
-      "checkedAt": "2026-12-03T04:51:44.291278+00:00",
-      "lastSuccessfulAt": "2026-12-03T04:51:44.291278+00:00",
+      "checkedAt": "2026-12-03T06:39:21.390682+00:00",
+      "lastSuccessfulAt": "2026-12-03T06:39:21.390682+00:00",
       "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
-      "sourceTime": 1796273282000,
+      "sourceTime": 1796279856000,
       "file": "germany.json"
     },
     "gdacs": {
       "ok": true,
-      "checkedAt": "2026-12-03T04:51:45.152779+00:00",
-      "lastSuccessfulAt": "2026-12-03T04:51:45.152779+00:00",
+      "checkedAt": "2026-12-03T06:39:22.613457+00:00",
+      "lastSuccessfulAt": "2026-12-03T06:39:22.613457+00:00",
       "source": "https://www.gdacs.org/xml/rss.xml",
-      "sourceTime": "2026-12-03T04:45:04+00:00",
+      "sourceTime": "2026-12-03T06:35:01+00:00",
       "file": "global-disasters.json"
     },
     "travel": {
       "ok": true,
-      "checkedAt": "2026-12-03T04:51:44.219924+00:00",
-      "lastSuccessfulAt": "2026-12-03T04:51:44.219924+00:00",
+      "checkedAt": "2026-12-03T06:39:21.419973+00:00",
+      "lastSuccessfulAt": "2026-12-03T06:39:21.419973+00:00",
       "source": "https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml",
       "sourceTime": null,
       "file": "travel-updates.json"
     },
     "cyber": {
       "ok": true,
-      "checkedAt": "2026-12-03T04:51:44.025341+00:00",
-      "lastSuccessfulAt": "2026-12-03T04:51:44.025341+00:00",
+      "checkedAt": "2026-12-03T06:39:21.570632+00:00",
+      "lastSuccessfulAt": "2026-12-03T06:39:21.570632+00:00",
       "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "sourceTime": "2026-11-30T19:44:39.2733Z",
       "file": "cyber-warnings.json"
     },
     "demonstrations": {
       "ok": true,
-      "checkedAt": "2026-12-03T04:51:45.373716+00:00",
-      "lastSuccessfulAt": "2026-12-03T04:51:45.373716+00:00",
+      "checkedAt": "2026-12-03T06:39:23.744398+00:00",
+      "lastSuccessfulAt": "2026-12-03T06:39:23.744398+00:00",
       "source": "https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/",
       "sourceTime": null,
       "file": "demonstrations.json"
+    },
+    "nina-national": {
+      "ok": true,
+      "checkedAt": "2026-12-03T06:39:22.784165+00:00",
+      "lastSuccessfulAt": "2026-12-03T06:39:22.784165+00:00",
+      "source": "https://warnung.bund.de/api31/mowas/mapData.json",
+      "sourceTime": null,
+      "file": "nina-national.json"
     }
   }
 }

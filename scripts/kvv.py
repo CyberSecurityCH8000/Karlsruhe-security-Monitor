@@ -25,6 +25,20 @@ def parse(raw):
  p=Page();p.feed(raw.decode('utf-8'));return p
 def safe(url,hosts=HOSTS):
  u=urlparse(url);return u.scheme=='https'and u.hostname in hosts and not u.username and not u.password
+TOKEN=r'(?:SEV(?:\s*\d{1,3}[A-Za-z]?)?|(?:ICE|ECE|MEX|IRE|RE|RB|NL|S|U|X|N)?\d{1,4}[A-Za-z]?|M)(?![\w])'
+GROUP=re.compile(r'\b(?:Linie(?:n|\(n\))?|Buslinien?|Tramlinien?)\s*:?\s*('+TOKEN+r'(?:\s*(?:,|/|\+|&|und)\s*'+TOKEN+r')*)',re.I)
+def notice_metadata(title,body):
+ # The headline names affected lines; alternatives elsewhere are not silently added.
+ match=GROUP.search(title)or GROUP.search(body)
+ lines=list(dict.fromkeys(re.findall(TOKEN,match.group(1),re.I)))if match else []
+ lines=[' '.join(x.split())for x in lines]
+ window=re.search(r'\bVon \d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\s+Uhr bis \d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\s+Uhr',body)
+ if not window:window=re.search(r'\bVom \d{2}\.\d{2}\.\d{4}\s+bis\s+(?:\d{2}\.\d{2}\.\d{4}|auf weiteres)',body)
+ period=re.search(r'\bZeitraum\s*:\s*(.+?)(?=\s+(?:Entfall Stadtbahn|Ersatzverkehr|Grund\s*:|Ausnahmen(?:/Sonstiges)?\s*:|Sonstiges\s*:)|$)',body,re.I)
+ return {'lines':lines,'lineProvenance':'Betroffene Linien laut Betreiberüberschrift'if GROUP.search(title)else'Betroffene Linien laut ausdrücklicher Linienangabe im Originaltext'if match else'Keine sichere Linienangabe',
+  'listWindowText':window.group(0)if window else None,
+  'validityText':period.group(1).strip()if period and len(period.group(1))<=700 else'Betriebszeitraum im vollständigen Originaltext; Listenfenster ist keine gesicherte Betriebszeitgrenze'}
+
 def collect(fetch,previous=None):
  stamp=dt.datetime.now(dt.timezone.utc).isoformat();urls={};indexes=[];old={x['id']:x for x in (previous or {}).get('items',[])}
  for host in sorted(HOSTS):
@@ -45,12 +59,9 @@ def collect(fetch,previous=None):
     target=urljoin(url,href)
     if safe(target,HOSTS|{'www.vbk.info','projekte.kvv-efa.de'})and target!=url and ('detailID'not in target):
      if '.pdf'in target.lower():links.append({'label':label or 'Offizieller Ersatzfahrplan','url':target})
-   lines=sorted(set(re.findall(r'\bS\d{1,2}\b',body)))
-   for value in re.findall(r'(?:Linie[n]?|Buslinie[n]?|Tramlinie[n]?)\s*:?\s*(\d{1,3}[A-Z]?)\b',body,re.I):lines.append(value)
-   validity=re.search(r'Von \d{2}\.\d{2}\.\d{4}.*?Uhr bis \d{2}\.\d{2}\.\d{4}.*?Uhr',body)
-   return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','text':body,'lines':sorted(set(lines)),
+   meta=notice_metadata(title,body);lines=meta['lines']
+   return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','text':body,**meta,
     'local':bool(re.search(r'waldstadt|hirtenweg|killesfeld',body,re.I)or {'4','31'}&set(lines)),
-    'validityText':validity.group(0) if validity else 'Gültigkeit im Originaltext; keine sichere strukturierte Zeitgrenze',
     'sourceTime':None,'retrievedAt':stamp,'url':url,'links':links,'positionType':'none'}
   except Exception as e:
    if url not in old:raise

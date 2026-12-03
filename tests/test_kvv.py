@@ -1,7 +1,7 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from kvv import collect,refresh
+from kvv import collect,refresh,notice_metadata
 class KVVTests(unittest.TestCase):
  def fetch(self,url):
   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4</a>'for i in range(3))+'</main>').encode()
@@ -17,3 +17,14 @@ class KVVTests(unittest.TestCase):
   old=collect(self.fetch)
   def gone(url):return b'<main>Diese Meldung existiert nicht mehr</main>'if 'detailID'in url else self.fetch(url)
   new=collect(gone,old);self.assertTrue(new['items'][0]['retained']);self.assertEqual(new['items'][0]['retrievedAt'],old['items'][0]['retrievedAt'])
+
+ def test_explicit_line_groups_do_not_import_alternative_lines(self):
+  cases=[('Detail : Linien: 2, 5, 17, NL2',['2','5','17','NL2']),('Linie 129, 131, 140',['129','131','140']),('Linie 731, 731s',['731','731s']),('Linie(n): S7, S8',['S7','S8']),('Linien SEV 14/14X/14N/15',['SEV 14','14X','14N','15']),('Linien S1/S11',['S1','S11'])]
+  for title,wanted in cases:
+   with self.subTest(title=title):self.assertEqual(notice_metadata(title,'Als Alternative verkehrt die Linie 6.')['lines'],wanted)
+  self.assertEqual(notice_metadata('Stellwerkausfall','Linie(n): S4 Grund: Störung; Alternative Linie S5')['lines'],['S4'])
+  self.assertEqual(notice_metadata('Hinweis','Zug 85573 entfällt um 12:17. Bauarbeiten bis 2027.')['lines'],[])
+ def test_list_window_is_not_operating_period(self):
+  text='Von 16.11.2026 07:27 Uhr bis 10.12.2026 03:59 Uhr Linie(n): S7, S8 Zeitraum: Nacht 09./10.12.2026, 22–04 Uhr Entfall Stadtbahn: Karlsruhe–Rastatt Grund: Bauarbeiten'
+  d=notice_metadata('Linien S7/S8',text);self.assertEqual(d['listWindowText'],'Von 16.11.2026 07:27 Uhr bis 10.12.2026 03:59 Uhr');self.assertEqual(d['validityText'],'Nacht 09./10.12.2026, 22–04 Uhr');self.assertNotIn('16.11.',d['validityText'])
+  d=notice_metadata('Linie 31','Vom 23.11.2026 bis 18.12.2026 Waldstadt Zentrum entfällt.');self.assertIn('keine gesicherte Betriebszeitgrenze',d['validityText']);self.assertIn('18.12.2026',d['listWindowText'])

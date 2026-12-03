@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: KVV-Parser vor dem Datenabruf prüfen
+        run: python3 -m unittest discover -s tests -p test_kvv.py -v
       - name: Öffentliche Meldungen laden
         id: feeds
         continue-on-error: true

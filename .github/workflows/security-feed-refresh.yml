@@ -27,6 +27,7 @@ jobs:
           node tests/test-nina-ui.cjs
           node tests/test-construction.cjs
           node tests/test-construction-ui.cjs
+          node tests/test-kvv-ui.cjs
       - name: Fetch official sources
         id: feeds
         continue-on-error: true

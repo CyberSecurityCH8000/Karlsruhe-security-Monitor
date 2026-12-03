@@ -54,3 +54,33 @@ class KVVTests(unittest.TestCase):
   d=collect(ended);self.assertEqual(d['items'],[]);self.assertEqual(d['sourceNoticeCount'],6);self.assertEqual(len(d['archive']),6)
   again=collect(ended,d);self.assertEqual(len(again['archive']),6);self.assertEqual(again['archive'][0]['archivedAt'],d['archive'][0]['archivedAt'])
   self.assertFalse(confirmed_resolution({'title':'Linie S51: Personenunfall nicht behoben','text':'Noch nicht beendet'}))
+
+ def test_total_failure_after_partial_preserves_last_full_success(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   root=Path(tmp);self.assertTrue(refresh(self.fetch,root));prior=json.loads((root/'kvv-source-status.json').read_text())['lastSuccessfulAt']
+   def partial(url):
+    if 'detailID=0'in url:raise TimeoutError('temporary detail failure')
+    return self.fetch(url)
+   self.assertFalse(refresh(partial,root));before=(root/'kvv-notices.json').read_bytes()
+   for _ in range(2):
+    self.assertFalse(refresh(lambda u:b'<main>unavailable</main>',root));self.assertEqual((root/'kvv-notices.json').read_bytes(),before)
+    self.assertEqual(json.loads((root/'kvv-source-status.json').read_text())['lastSuccessfulAt'],prior)
+
+ def test_archived_indexed_detail_failure_preserves_history_and_reports_partial(self):
+  def ended(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie S51: Personenunfall behoben</a>'for i in range(3))+'</main>').encode()
+   return '<main>Linie S51: Personenunfall behoben. Die Störung auf der Linie S51 im Bereich Bellheim ist beendet. Weitere Informationen im Original.</main>'.encode()
+  with tempfile.TemporaryDirectory()as tmp:
+   root=Path(tmp);self.assertTrue(refresh(ended,root));before=json.loads((root/'kvv-notices.json').read_text());prior=json.loads((root/'kvv-source-status.json').read_text())['lastSuccessfulAt']
+   def failure(url):
+    if 'detailID=0'in url:raise TimeoutError('archived detail unavailable')
+    return ended(url)
+   self.assertFalse(refresh(failure,root));after=json.loads((root/'kvv-notices.json').read_text());state=json.loads((root/'kvv-source-status.json').read_text())
+   self.assertEqual(after['items'],[]);self.assertEqual(after['archive'],before['archive']);self.assertEqual(len(after['detailErrors']),2)
+   self.assertTrue(state['partial']);self.assertEqual(state['lastSuccessfulAt'],prior);self.assertEqual(len(state['errors']),2)
+   self.assertTrue(refresh(ended,root));self.assertEqual(json.loads((root/'kvv-source-status.json').read_text())['errors'],[])
+
+ def test_missing_last_full_success_remains_unknown_on_total_failure(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   root=Path(tmp);(root/'kvv-notices.json').write_text(json.dumps({'retrievedAt':'2026-01-01T00:00:00Z','items':[]}))
+   self.assertFalse(refresh(lambda u:b'<main>unavailable</main>',root));self.assertIsNone(json.loads((root/'kvv-source-status.json').read_text())['lastSuccessfulAt'])

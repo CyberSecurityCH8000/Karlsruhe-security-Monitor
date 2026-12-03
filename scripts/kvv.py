@@ -44,6 +44,8 @@ def confirmed_resolution(item):
  return bool(re.search(r'(?:Personenunfall|Signalstörung|Störung).*\b(?:behoben|beendet)$',title,re.I)and not re.search(r'nicht\s+(?:behoben|beendet)',title,re.I)and re.search(r'\b(?:ist beendet|ist behoben|wieder aufgenommen)\b',body,re.I))
 def collect(fetch,previous=None):
  stamp=dt.datetime.now(dt.timezone.utc).isoformat();urls={};indexes=[];old={x['id']:x for x in (previous or {}).get('items',[])}
+ # An ended original may remain indexed. Keep its saved version available on failure.
+ fallback={x['id']:x for x in (previous or {}).get('archive',[])};fallback.update(old)
  for host in sorted(HOSTS):
   index='https://'+host+'/fahrplan/verkehrsmeldungen.html';p=parse(fetch(index));count=0
   for href,label in p.links:
@@ -67,10 +69,11 @@ def collect(fetch,previous=None):
     'local':bool(re.search(r'waldstadt|hirtenweg|killesfeld',body,re.I)or {'4','31'}&set(lines)),
     'sourceTime':None,'retrievedAt':stamp,'url':url,'links':links,'positionType':'none'}
   except Exception as e:
-   if url not in old:raise
-   return {**old[url],'retained':True,'error':str(e),'checkedAt':stamp}
+   if url not in fallback:raise
+   return {**fallback[url],'retained':True,'error':str(e),'checkedAt':stamp}
  with concurrent.futures.ThreadPoolExecutor(max_workers=6)as pool:items=list(pool.map(detail,sorted(urls.items())))
  # Retain exact historical versions across repeated refreshes; absence is no all-clear.
+ detail_errors=[{'url':x['url'],'error':x['error'],'retrievedAt':x['retrievedAt']}for x in items if x.get('error')]
  archived={}
  def remember(x):
   key=(x['id'],hashlib.sha256(x.get('text','').encode()).hexdigest())
@@ -83,7 +86,7 @@ def collect(fetch,previous=None):
   if k not in urls:remember({**x,'archivedAt':stamp,'archiveReason':'Nicht mehr im aktuellen Index; keine Entwarnung daraus abgeleitet.'})
  history=sorted(archived.values(),key=lambda x:x.get('archivedAt',''))
  removed=history[-500:]
- return {'schemaVersion':1,'retrievedAt':stamp,'sourceTime':None,'items':items,'sourceNoticeCount':source_count,'archive':removed,'archiveLimit':500,'archiveTruncated':max(0,len(history)-500),
+ return {'schemaVersion':1,'retrievedAt':stamp,'sourceTime':None,'items':items,'sourceNoticeCount':source_count,'detailErrors':detail_errors,'archive':removed,'archiveLimit':500,'archiveTruncated':max(0,len(history)-500),
   'indexes':indexes,'coverage':'KVV- und AVG-Originalmeldungen; keine vollständigen Echtzeitverspätungen oder GPS-Positionen.',
   'license':'Eigene Oberfläche; Originalmeldungen und Fahrplandokumente unterliegen den Hinweisen der jeweiligen Herausgeber.',
   'gaps':['Veröffentlichungszeit nicht automatisch vom Listenfenster ableiten','Haltestellen und Alternativen im vollständigen Originaltext, nicht vollständig strukturiert','Kein zugänglicher durchgehend geprüfter Verspätungsfeed ab fünf Minuten; kein KVV-Push aktiviert']}
@@ -94,9 +97,9 @@ def refresh(fetch,root=Path('.')):
  except (ValueError,OSError):prior_state={}
  try:
   data=collect(fetch,previous);tmp=path.with_suffix('.json.tmp');tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
-  errors=[x['error']for x in data['items']if x.get('error')]
+  errors=[x['error']for x in data['detailErrors']]
   state={'ok':not errors,'partial':bool(errors),'checkedAt':stamp,'lastSuccessfulAt':prior_state.get('lastSuccessfulAt')if errors else data['retrievedAt'],'errors':errors}
   if errors:state['error']=str(len(errors))+' Originaldetails nicht abrufbar; vorherige geprüfte Einzelstände erhalten'
  except Exception as e:
-  state={'ok':False,'checkedAt':stamp,'lastSuccessfulAt':previous.get('retrievedAt'),'error':str(e)}
+  state={'ok':False,'checkedAt':stamp,'lastSuccessfulAt':prior_state.get('lastSuccessfulAt'),'error':str(e)}
  status.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n');return state['ok']

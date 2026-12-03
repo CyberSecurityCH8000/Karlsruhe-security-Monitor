@@ -15,6 +15,7 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(CACHE);
   try{
    const response=await fetch(new Request(req,{cache:'no-store'}));
+   if(!response.ok)throw Error('Snapshot HTTP '+response.status);
    if(response.ok){
     // Never replace a successful archive with a malformed JSON/error page.
     if(isJson){const d=await response.clone().json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot')}

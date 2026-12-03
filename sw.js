@@ -1,7 +1,7 @@
 /* Only public, same-origin app assets are archived. No GPS, subscriptions or API bodies. */
 const CACHE='ka-monitor-v6';
-const SHELL=['./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./monitor-status.js','./device-location.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
-const PUBLIC_JSON=['warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
+const SHELL=['./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./monitor-status.js','./device-location.js','./nina-national.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
+const PUBLIC_JSON=['nina-national.json','warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
 self.addEventListener('fetch',event=>{

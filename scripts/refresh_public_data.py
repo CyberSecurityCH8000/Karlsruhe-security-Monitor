@@ -3,6 +3,7 @@ import concurrent.futures, datetime as dt, json, math, pathlib, sys, urllib.requ
 from xml.etree import ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 URLS = {
+ 'nina-national': ('nina-national.json', 'https://warnung.bund.de/api31/mowas/mapData.json'),
  'nina': ('warnings.json', 'https://warnung.bund.de/api31/dashboard/082120000000.json'),
  'dwd': ('germany.json', 'https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json'),
  'gdacs': ('global-disasters.json', 'https://www.gdacs.org/xml/rss.xml'),
@@ -81,7 +82,13 @@ def parse(kind, raw):
 def refresh_one(kind):
  name,url=URLS[kind];checked=now()
  try:
-  data=parse(kind,fetch(url));retrieved=now()
+  if kind=='nina-national':
+   from nina_national import collect
+   try:previous=json.loads((ROOT/name).read_text())
+   except (ValueError,OSError):previous=None
+   data=collect(fetch,previous)
+  else:data=parse(kind,fetch(url))
+  retrieved=now()
   data.update(updated_at=retrieved,retrievedAt=retrieved,source=url)
   atomic(name,data)
   return kind,dict(ok=True,checkedAt=retrieved,lastSuccessfulAt=retrieved,source=url,sourceTime=data.get('sourceTime'),file=name)

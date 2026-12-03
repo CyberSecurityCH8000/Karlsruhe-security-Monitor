@@ -39,30 +39,44 @@ loadTravel();setInterval(()=>{if(!document.hidden)loadTravel()},900000);
 let gdacsLayer=L.layerGroup().addTo(map);
 const gdacsArchive=document.createElement('input');gdacsArchive.type='checkbox';
 const gdacsArchiveLabel=document.createElement('label');gdacsArchiveLabel.append(gdacsArchive,document.createTextNode(' Ältere GDACS-Ereignisse im Archiv anzeigen'));
-document.querySelector('#gdacsStatus').before(gdacsArchiveLabel);gdacsArchive.onchange=loadGdacs;
+document.querySelector('#gdacsStatus').before(gdacsArchiveLabel);gdacsArchive.onchange=()=>{if(gdacsSnapshot)renderGdacs(gdacsSnapshot,gdacsFailed);else loadGdacs()};
+const gdacsRefresh=document.createElement('button');gdacsRefresh.type='button';gdacsRefresh.textContent='GDACS neu abrufen';document.querySelector('#gdacsStatus').before(gdacsRefresh);gdacsRefresh.onclick=loadGdacs;
+let gdacsSnapshot=null,gdacsFailed=false,gdacsRequest=0;
 async function loadGdacs(){
- const status=document.querySelector('#gdacsStatus'),panel=document.querySelector('#gdacsWarnings');
+ const request=++gdacsRequest;
+ const status=document.querySelector('#gdacsStatus');
+ gdacsRefresh.disabled=true;
  try{
   const response=await fetch('./global-disasters.json?time='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json(),age=Date.now()-Date.parse(data.updated_at);
-  if(!Array.isArray(data.events)||!Number.isFinite(age)||age< -300000||age>3600000)throw Error('GDACS-Daten fehlen oder sind veraltet');
+  if(!Array.isArray(data.events)||!Number.isFinite(age)||age< -300000)throw Error('Ungültiger GDACS-Datenbestand');
+  if(request!==gdacsRequest)return;
+  if(!gdacsSnapshot||Date.parse(data.updated_at)>=Date.parse(gdacsSnapshot.updated_at)){gdacsSnapshot=data;gdacsFailed=false}else gdacsFailed=true;
+  renderGdacs(gdacsSnapshot,gdacsFailed);
+ }catch(e){if(request!==gdacsRequest)return;gdacsFailed=true;if(gdacsSnapshot)renderGdacs(gdacsSnapshot,true);else{gdacsLayer.clearLayers();document.querySelector('#gdacsWarnings').replaceChildren();status.textContent='⚠️ GDACS-Abruf fehlgeschlagen; kein geprüfter Datenbestand verfügbar. Keine Entwarnung. Originalquelle prüfen.';if(selectedCountry)renderSelectedCountry(false)}}
+ finally{if(request===gdacsRequest)gdacsRefresh.disabled=false}
+}
+function renderGdacs(data,failed){
+ const status=document.querySelector('#gdacsStatus'),panel=document.querySelector('#gdacsWarnings');
+ const age=Date.now()-Date.parse(data.updated_at),stale=failed||age>3600000;
+ const stamp=new Date(data.updated_at).toLocaleString('de-DE');
   gdacsLayer.clearLayers();panel.replaceChildren();
   const today=new Date().toISOString().slice(0,10);
   const expired=e=>typeof e.endsAt==='string'&&(/(?:Z|[+-]\d{2}:\d{2})$/.test(e.endsAt)?Date.parse(e.endsAt)<Date.now():/^\d{4}-\d{2}-\d{2}/.test(e.endsAt)&&e.endsAt.slice(0,10)<today);
-  const displayed=data.events.filter(e=>gdacsArchive.checked||!expired(e));
-  for(const event of displayed.slice(0,100)){
-   if(!Number.isFinite(event.lat)||!Number.isFinite(event.lon))continue;
+  const displayed=data.events.filter(e=>e&&typeof e==='object'&&(gdacsArchive.checked||!expired(e)));
+  for(const event of displayed){
+   const archived=expired(event),future=Date.parse(event.startsAt)>Date.now();
+   const prefix=stale?'VERALTETER DATENSTAND · ':archived?'ARCHIV · ':future?'ZUKÜNFTIG · ':'';
    const title=String(event.title||event.type||'Katastrophenmeldung'),level=String(event.level||'unbekannt');
-   const marker=L.circleMarker([event.lat,event.lon],{radius:7,color:level.toLowerCase()==='red'?'#d72c36':'#e5a73c',fillOpacity:.75}).addTo(gdacsLayer);
-   marker.bindPopup(document.createTextNode('GDACS · '+title+' · '+level));
+   if(Number.isFinite(event.lat)&&Math.abs(event.lat)<=90&&Number.isFinite(event.lon)&&Math.abs(event.lon)<=180){const marker=L.circleMarker([event.lat,event.lon],{radius:7,color:stale||archived||future?'#8795a5':level.toLowerCase()==='red'?'#d72c36':'#e5a73c',fillOpacity:(stale||archived||future)?0.4:0.75}).addTo(gdacsLayer);
+   marker.bindPopup(document.createTextNode(prefix+'GDACS · '+title+' · '+level+' · Datenabruf '+stamp+(stale?' · keine aktuelle Gefahrenbestätigung':'')));}
    const article=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p'),a=document.createElement('a');
-   b.textContent=title;p.textContent='GDACS · Warnstufe '+level+' · '+String(event.type||'')+' · Quellzeitfenster: '+String(event.startsAt||'unbekannt')+' bis '+String(event.endsAt||'unbekannt')+' · Quellenänderung: '+String(event.sourceTime||'unbekannt')+(expired(event)?' · ARCHIV: Quellzeitfenster abgelaufen, keine aktuelle Warnung.':(Date.parse(event.startsAt)>Date.now()?' · ZUKÜNFTIGES QUELLZEITFENSTER, keine aktuelle Gefahrenbestätigung.':' · Aktueller Gefahrenstatus nicht unabhängig bestätigt.'))+' Zeitangaben ohne Zeitzone bleiben Originalangaben.';
+   b.textContent=prefix+title;p.textContent='GDACS · Warnstufe '+level+' · '+String(event.type||'')+' · Quellzeitfenster: '+String(event.startsAt||'unbekannt')+' bis '+String(event.endsAt||'unbekannt')+' · Quellenänderung: '+String(event.sourceTime||'unbekannt')+(expired(event)?' · ARCHIV: Quellzeitfenster abgelaufen, keine aktuelle Warnung.':(Date.parse(event.startsAt)>Date.now()?' · ZUKÜNFTIGES QUELLZEITFENSTER, keine aktuelle Gefahrenbestätigung.':' · Aktueller Gefahrenstatus nicht unabhängig bestätigt.'))+(stale?' · Letzter Datenabruf '+stamp+'; keine aktuelle Bestätigung.':'')+' Zeitangaben ohne Zeitzone bleiben Originalangaben.';
    a.textContent='Originalquelle';a.href=typeof event.url==='string'&&event.url.startsWith('https://www.gdacs.org/')?event.url:'https://www.gdacs.org/';
    a.target='_blank';a.rel='noopener noreferrer';article.append(b,p,a);panel.append(article);
   }
-  status.textContent='GDACS · '+displayed.length+' angezeigte von '+data.events.length+' veröffentlichten Ereignissen · gesicherter Abruf '+new Date(data.updated_at).toLocaleString('de-DE')+' · Individuelle Quellzeitfenster beachten; Abruf ist keine aktuelle Gefahrenbestätigung.';if(selectedCountry)renderSelectedCountry(false);
- }catch(e){gdacsLayer.clearLayers();panel.replaceChildren();status.textContent='⚠️ GDACS-Weltdaten nicht aktuell verfügbar. Bitte gdacs.org direkt prüfen.'}
+  status.textContent=(stale?'⚠️ VERALTETER DATENSTAND – '+(failed?'erneuter Abruf fehlgeschlagen oder älterer Snapshot. ':'letzter Datenabruf älter als 60 Minuten. '):'')+'GDACS · '+displayed.length+' angezeigte von '+data.events.length+' veröffentlichten Ereignissen · letzter gesicherter Abruf '+stamp+' · Individuelle Quellzeitfenster beachten; keine aktuelle Gefahrenbestätigung. Keine Entwarnung.';if(selectedCountry)renderSelectedCountry(false);
 }
 loadGdacs();setInterval(()=>{if(!document.hidden)loadGdacs()},300000);
 
@@ -128,7 +142,7 @@ function renderSelectedCountry(scroll){
   layer.eachLayer(marker=>{const pos=marker.getLatLng();if(inCountry([pos.lat,pos.lng],feature)){
    found++;total++;const p=document.createElement('p');p.textContent=marker.getPopup()?.getContent()?.textContent||'Ereignis in dieser Region';countryPanel.append(p);
   }});
-  if(!found){const p=document.createElement('p');p.textContent='Keine Ereignisse im aktuell geladenen Feed';countryPanel.append(p)}
+  if(!found){const p=document.createElement('p');p.textContent='Keine passenden Ereignisse im geladenen Datenbestand; keine Entwarnung';countryPanel.append(p)}
  }
  const warning=document.createElement('p');warning.textContent='⚠️ Keine Meldung bedeutet NICHT, dass das Land sicher ist. Krieg, Terror, Entführungen und lokale Sicherheitsrisiken müssen anhand der amtlichen Länderberichte geprüft werden.';countryPanel.append(warning);
  const travelHeading=document.createElement('h4');travelHeading.textContent='✈️ Reisewarnungen und Sicherheitslage';countryPanel.append(travelHeading);

@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-12-04T08:06:04.963026+00:00",
+  "functionVersion": 6,
+  "mode": "pending-storage-only",
+  "migration": "kvv_pending_subscription_storage",
+  "table": "kvv_push_subscriptions",
+  "existingTablesPoliciesGrantsOrSchedulesChanged": false,
+  "newTable": {
+    "rls": true,
+    "clientPolicies": 0,
+    "anonAnySelectInsertUpdateDeleteTruncate": false,
+    "authenticatedAnySelectInsertUpdateDeleteTruncate": false,
+    "serviceRoleReadWrite": true,
+    "enabledTrueBlockedByConstraint": true
+  },
+  "actualDatabaseTest": {
+    "transactionalFixtureInsert": true,
+    "disabledDefaultVerified": true,
+    "scopeVerified": true,
+    "emptyBaselineVerified": true,
+    "activationRejected": true,
+    "rolledBack": true,
+    "fixtureRowsAfterRollback": 0
+  },
+  "localTests": [
+    "test-kvv-subscriptions.cjs PASS",
+    "test-kvv-events.cjs PASS",
+    "test-push.cjs PASS"
+  ],
+  "limits": [
+    "No real subscriber stored or push sent",
+    "Fixture DB handler tests are not device delivery E2E",
+    "Valid pending preparation requires explicit acceptPendingDelivery=true",
+    "UI, activation, lease/retry/dispatch and SW/category notification E2E remain open"
+  ],
+  "liveHttp": {
+    "checkedAt": "2026-12-04T08:06:33.486486+00:00",
+    "results": [
+      {
+        "test": "capabilities",
+        "http": 200,
+        "result": {
+          "ready": true,
+          "kvvReady": false,
+          "kvvDryRun": true,
+          "kvvStoragePreparation": true
+        }
+      },
+      {
+        "test": "invalid-subscribe",
+        "http": 400,
+        "result": {
+          "error": "Invalid subscription"
+        }
+      },
+      {
+        "test": "no-preparation-consent",
+        "http": 409,
+        "result": {
+          "error": "KVV delivery is not enabled; explicit preparation consent required",
+          "subscribed": false,
+          "deliveryEnabled": false
+        }
+      },
+      {
+        "test": "invalid-unsubscribe",
+        "http": 400,
+        "result": {
+          "error": "Invalid subscription"
+        }
+      },
+      {
+        "test": "unauthorized-dispatch",
+        "http": 401,
+        "result": {
+          "error": "Unauthorized"
+        }
+      },
+      {
+        "test": "authorized-dry-run",
+        "http": 200,
+        "result": {
+          "mode": "dry-run",
+          "subscribed": false,
+          "sent": 0,
+          "storageWrites": 0,
+          "retrievedAt": "2026-12-04T07:17:24.805260+00:00",
+          "sourceTime": null,
+          "ageSeconds": 2949,
+          "checkedOriginals": 69,
+          "waldstadtOriginals": 1,
+          "initialNotifications": 0,
+          "windowOpen": true,
+          "coverage": "KVV- und AVG-Originalmeldungen; keine vollständigen Echtzeitverspätungen oder GPS-Positionen.",
+          "license": "Eigene Oberfläche; Originalmeldungen und Fahrplandokumente unterliegen den Hinweisen der jeweiligen Herausgeber.",
+          "gaps": [
+            "Keine Fahrzeugpositionen oder gemessenen Verspätungen.",
+            "Unterschiedliche AVG-/KVV-Original-IDs nicht semantisch zusammengeführt.",
+            "Verschwinden aus dem Index oder Ablauf eines Listenfensters ist keine Entwarnung."
+          ]
+        }
+      }
+    ]
+  }
+}

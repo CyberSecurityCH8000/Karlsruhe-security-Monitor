@@ -95,7 +95,7 @@ export function planKvvChanges(snapshot, baseline, scope = 'waldstadt', now = Da
   // No returned baseline advances pending events during quiet hours or failed sends.
   return {initialize, windowOpen, changes, initialBaseline: initialize ? current : null};
 }
-export async function checkKvvReadiness(fetcher = fetch, now = Date.now()) {
+export async function loadKvvSnapshot(fetcher = fetch, now = Date.now()) {
   const load = async path => {
     const response = await fetcher(ROOT + path, {signal: AbortSignal.timeout(10000), cache: 'no-store', redirect: 'error'});
     if (!response.ok) throw new Error('KVV public snapshot unavailable');
@@ -104,7 +104,10 @@ export async function checkKvvReadiness(fetcher = fetch, now = Date.now()) {
     return JSON.parse(raw);
   };
   const [feed, status] = await Promise.all([load('kvv-notices.json'), load('kvv-source-status.json')]);
-  const snapshot = await inspectKvvFeed(feed, status, now);
+  return inspectKvvFeed(feed, status, now);
+}
+export async function checkKvvReadiness(fetcher = fetch, now = Date.now()) {
+  const snapshot = await loadKvvSnapshot(fetcher, now);
   const plan = planKvvChanges(snapshot, null, 'waldstadt', now);
   return {mode: 'dry-run', subscribed: false, sent: 0, storageWrites: 0,
     retrievedAt: snapshot.retrievedAt, sourceTime: snapshot.sourceTime, ageSeconds: snapshot.ageSeconds,

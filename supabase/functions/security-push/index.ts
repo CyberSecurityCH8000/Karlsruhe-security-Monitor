@@ -1,3 +1,4 @@
+import { handleKvvSubscription } from "./kvv-subscriptions.mjs";
 import { checkKvvReadiness } from "./kvv-events.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 import webpush from "npm:web-push@3.6.7";
@@ -54,12 +55,16 @@ async function dispatchJuliaNews(){
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response(null,{headers:cors});
  const url=new URL(req.url);
- if(req.method==="GET")return respond({ready:true,vapidPublicKey:PUB,kvvReady:false,kvvDryRun:true});
+ if(req.method==="GET")return respond({ready:true,vapidPublicKey:PUB,kvvReady:false,kvvDryRun:true,kvvStoragePreparation:true});
  if(req.method!=="POST")return respond({error:"Method not allowed"},405);
  const origin=req.headers.get("origin");
  if(origin&&origin!=="https://cybersecuritych8000.github.io")return respond({error:"Origin not allowed"},403);
  const body=await req.json().catch(()=>null);
  if(!body||typeof body!=="object")return respond({error:"Invalid JSON"},400);
+ if(body.action==="subscribe-kvv"||body.action==="unsubscribe-kvv"){
+  const checked=await handleKvvSubscription(body,{db,parseSub:parseNewsSub});
+  return respond(checked.body,checked.status);
+ }
  if(body.action==="subscribe-news"||body.action==="unsubscribe-news"){
   const sub=parseNewsSub(body.subscription);
   if(!sub)return respond({error:"Invalid subscription"},400);

@@ -4,6 +4,7 @@ const vm = require('node:vm');
 const {stripTypeScriptTypes} = require('node:module');
 (async () => {
  const core = await import('../supabase/functions/security-push/kvv-events.mjs');
+ const {handleKvvSubscription} = await import('../supabase/functions/security-push/kvv-subscriptions.mjs');
  const now = Date.parse('2026-12-04T08:30:00+01:00');
  const source = 'https://www.kvv.de/fahrplan/verkehrsmeldungen.html?tx_ixkvvticker_list%5BdetailID%5D=Nettro_CMS_282085';
  const item = {url:source,title:'Linie 4: Waldstadt',text:'Verkehrsmeldungen KVV Fahrplan Verkehrsmeldungen Neue Störung. Zurück zur Übersicht',
@@ -73,7 +74,7 @@ const {stripTypeScriptTypes} = require('node:module');
  const sandbox={Deno:{env:{get:k=>k==='DISPATCH_SECRET'?'fixture-secret':'fixture'},serve:h=>handler=h},
   createClient:()=>({from(){dbCalls++;throw new Error('Dry run must not use DB');}}),
   webpush:{setVapidDetails(){},sendNotification(){sends++;throw new Error('No push');}},
-  checkKvvReadiness:async()=>{checks++;if(checkFails)throw Error('fixture');return check;},
+  handleKvvSubscription,checkKvvReadiness:async()=>{checks++;if(checkFails)throw Error('fixture');return check;},
   URL,Request,Response,Date,Intl,AbortSignal,console};
  vm.runInNewContext(code,sandbox);
  const request=async(body,secret)=>handler(new Request('https://fixture.test',{method:'POST',headers:{'content-type':'application/json',...(secret?{'x-dispatch-secret':secret}:{})},body:JSON.stringify(body)}));

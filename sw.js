@@ -32,6 +32,24 @@ self.addEventListener('fetch',event=>{
 });
 self.addEventListener('push',event=>{
  let data={};try{data=event.data?.json()||{}}catch{}
+ if(data.kind==='kvv'){
+  const record=typeof data.recordKey==='string'?data.recordKey:'';
+  const fingerprint=typeof data.fingerprint==='string'?data.fingerprint:'';
+  const stamp=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(v)?Date.parse(v):NaN;
+  const issued=stamp(data.issuedAt),retrieved=stamp(data.sourceRetrievedAt);
+  const now=Date.now();let official=false;
+  try{const u=new URL(data.sourceUrl);official=u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['www.kvv.de','www.vbk.info','www.avg.info'].includes(u.hostname)&&u.pathname==='/fahrplan/verkehrsmeldungen.html'}catch{}
+  const valid=/^(kvv|avg):\d{1,12}(?:_KVV_ICSKVV)?$/.test(record)&&/^[a-f0-9]{64}$/.test(fingerprint)&&official&&
+   typeof data.title==='string'&&data.title.trim()&&data.title.length<=1000&&
+   typeof data.body==='string'&&data.body.trim()&&data.body.length<=10000&&
+   Number.isFinite(issued)&&Number.isFinite(retrieved)&&retrieved<=issued&&issued<=now+60000&&
+   now-issued<=3600000&&now-retrieved<=3600000;
+  event.waitUntil(self.registration.showNotification(valid?'KVV – '+data.title.trim().slice(0,90):'KVV – Datenhinweis',{
+   body:valid?data.body.trim().slice(0,220):'Meldungsdaten ungültig oder zu alt. Aktuelle Originalmeldungen in der App prüfen; keine bestätigte neue Störung.',
+   tag:valid?'kvv-'+record+'-'+fingerprint.slice(0,20):'kvv-invalid',icon:'./icon.svg',
+   data:{url:'./#kvv-ticker'}
+  }));return;
+ }
  if(data.kind==='gdacs'){
   const key=String(data.eventKey||''),level=key.endsWith(':red')?'Rot':key.endsWith(':orange')?'Orange':null;
   const sourceTime=Date.parse(data.sourceTime);

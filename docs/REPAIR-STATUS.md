@@ -314,3 +314,30 @@ Quellenpflege09:01:13:56KVV/56VBK/13AVG,keine neuen Indexzeilen/fachlichen Detai
 
 
 Produktive HTTP-Prüfung09:06:33: GET200mitkvvStoragePreparation=true/kvvReady=false;ungültigeKVV-An-/Abmeldung400;gültigeEndpunktformohneausdrücklicheVorbereitungseinwilligung409;DispatchohneSchlüssel401;autorisierterDry-run200mit69Originalen,0Versand/0Schreibvorgängen. Kein gültiges reales Abonnement angelegt. Datenbank- undHandler-Fixturen sind keine bewiesene WebPush-Zustellung.
+
+
+### Zwischenstand 04.12.2026 ab 12:01 Uhr Europe/Berlin – KVV-Serviceworker-Vertrag
+
+Vor Änderung aktuellen Repository-Hauptstand, sw.js, index.html, lage.html, public-reports.json, beide vorhandenen Warnungsworkflows und das 37er-Inventar gelesen. Die zuvor bereitgestellte Backendhaltung bleibt deaktivierte Vorbereitung; kein Versandpfad wird hier aktiviert.
+
+Vorher fiel eine KVV-Push-Nachricht in den allgemeinen DWD-Anzeigepfad. Neu verarbeitet sw.js die Kategorie kind=kvv getrennt: kanonische Betreiberkennung, SHA256-Fingerprint, ISO-Zeitstempel mit Zeitzone, maximal eine Stunde alte Ausstellungs- und Quellenabrufzeit, begrenzte Textfelder und ausschließlich offizielle HTTPS-Detailseiten von KVV/VBK/AVG. Fehlende, fehlerhafte, zu alte oder unzulässig zukünftige Angaben erzeugen nur einen ausdrücklich nicht bestätigten KVV-Datenhinweis. Die Prüfung bestätigt Payloadform und Alter, nicht unabhängig die Wahrheit des Meldungstextes.
+
+Benachrichtigungstag folgt Betreiberkennung und fachlichem Fingerprint; reine Versandzeitänderung erzeugt keine neue Kennung. Klickziel ist fest die bestehende App mit #kvv-ticker; vom Payload übergebene Fremdlinks werden nicht verwendet. DWD-, Julia- und GDACS-Zweige unverändert erhalten. Cachekennung bleibt v6, damit bestehende öffentliche Offlinebestände beim Workerupdate erhalten bleiben. Keine GPS-Daten, Abonnementdaten oder API-Bodies zum Cache hinzugefügt.
+
+Neu tests/test-kvv-sw.cjs: tatsächlichen Worker in isolierter Umgebung ausgeführt, gültige KVV-Varianten und 21 ungültige Datenvarianten, feste Klicknavigation, stabile/geänderte Tags, Textbegrenzung sowie DWD/Julia/GDACS-Isolation bestanden. Bestehende tests/test-sw.cjs ebenfalls bestanden: Fehler-/Offlineerhalt, unveränderte Quellenzeiten, Root/index-Zuordnung und separate Lageansicht sowie ältere Push-Kategorien. Beide bestehenden Warnungsworkflows führen die neue Regression zusätzlich aus; keine neue Automatisierung.
+
+Inventarzeile32 um diesen Teilnachweis ergänzt; keine Statusquote verbessert. Datenbankhaltung und aktueller Worker-Vertrag sind keine vollständige separat abonnierbare Kategorie. Aktivierungsoberfläche, sendeseitiger Lease-/Retry-/Idempotenzvertrag und reale geräteseitige Hintergrundzustellung einschließlich Mobil-/Offlineabnahme bleiben offen. Kein Test-Broadcast, kein reales Abonnement angelegt, keine vollständige Abnahme behauptet.
+
+
+### Nachgewiesenen Veröffentlichungsfehler behoben – 04.12.2026 ab12:07
+
+Runnerlog144920471799 des fehlgeschlagenen Workflows47297443648 belegt: alle Tests und Quellenabrufe waren erfolgreich; der Veröffentlichungsschritt brach beim Rebase konkurrierender generierter JSON-Dateien ab (unter anderem Warnungen, Quellenstatus, NINA, GDACS, Cyber und Versammlungen). Der vorhandene Wiederholungsblock erreichte wegen des Rebasefehlers keinen weiteren Pushversuch. Kein Quellenfehler und keine vollständige Entwarnung daraus abgeleitet.
+
+Neues scripts/publish_security_snapshot.py veröffentlicht ausschließlich bekannte öffentliche Datendateien aus einem eigenen temporären Worktree. Wenn main seit der geprüften Erfassung weitergelaufen ist oder ein Push konkurrierend abgewiesen wird, werden auf dem neuesten Quellstand Tests und Quellenabruf erneut ausgeführt. Alte Snapshots werden weder über fremde JSON-Änderungen rebasiert noch mit ours/theirs erzwungen. Maximal drei Versuche, kein Force-Push, keine Änderungen am ursprünglichen Runner-Arbeitsbestand. Bestehende Fehlersignale bleiben auch bei Teilveröffentlichung erhalten. Beide vorhandenen Warnungsworkflows verwenden diesen gemeinsamen Veröffentlichungsschritt; Zeitpläne und Berechtigungen bleiben unverändert.
+
+Neue tests/test_snapshot_publication.py tatsächlich ausgeführt: drei bestandene lokale Git-End-to-End-Tests mit eigenem Bare-Remote und konkurrierendem Klon. Ein echter Push-Konflikt wurde ausgelöst, danach frische Daten auf neuerem Code veröffentlicht; fremde Codeänderung und ursprünglicher Arbeitsbestand blieben erhalten. Ohne Konflikt kein erneuter Quellenabruf. Quellenfehler bleibt als Fehlschlag sichtbar, fremde lokale Änderungen werden abgewiesen. Das ist ein lokaler Git-Konfliktnachweis, kein bereits beobachteter neuer Konflikt auf GitHub.
+
+
+Quellenprüfung12:04: neue offizielle S31/S32-Betriebsstörung Ubstadt Ort,Veröffentlichung09:48,beide Richtungen,Verspätungen und Ende offen. KVV/VBK-/AVG-Originale bestätigen; ein zusammengefasster Hinweis mit drei Quellen in der privaten Infobox,öffentliche Originale bleiben getrennt erkennbar. Keine Minutenwerte,Ausfälle,SEV oder Geometrien erfunden. Durmersheim nicht mehr im vollständigen Index; letzten Text als historischen Stand bewahrt,keine bestätigte Wiederaufnahme daraus abgeleitet.
+
+Nationaler TeilfeedQuellenzeit12:03:44,Abruf12:04:18,35Sekunden alt;399ServiceAlerts/110353TripUpdates/0VehiclePositions. Exakte unveränderte Quellcache-/Stop-QA bestanden. Vier explizite Beendigungs-/Reparaturtexte mit exaktem Beschreibungshash archiviert; Restverspätungen erhalten. Geseke: Aggregatfeed meldet Reparatur,offizielle regionale Übersicht listet noch die ältere Sperre11:37; Quellenkonflikt in Abdeckungs-/Lückenhinweis und Page dokumentiert,keine pauschale Entwarnung. Ötigheim-Hinweis referenziert RE40 im exakten Rohcache; daraus keine Karlsruher S7/S8-Änderung abgeleitet. Große tägliche Straßen-/Sollfeeddownloads nach00:52Prüfung nicht wiederholt. Neuer fachlicher Regionalstand begründet private Veröffentlichung;Routing und bekannter Uploadblocker erhalten.

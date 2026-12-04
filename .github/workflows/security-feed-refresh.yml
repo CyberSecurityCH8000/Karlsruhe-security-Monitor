@@ -22,6 +22,7 @@ jobs:
           python3 -m unittest discover -s tests -v
           node tests/check-js.cjs
           node tests/test-sw.cjs
+          node tests/test-kvv-sw.cjs
           node tests/test-monitor-status.cjs
           node tests/test-push.cjs
           node tests/test-kvv-events.cjs
@@ -39,15 +40,7 @@ jobs:
         continue-on-error: true
         run: python3 scripts/refresh_public_data.py
       - name: Save successful refreshes
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "*.json"
-          if ! git diff --cached --quiet; then
-            git commit -m 'Refresh official public feeds'
-            git pull --rebase
-            git push
-          fi
+        run: python3 scripts/publish_security_snapshot.py
       - name: Report partial source failure
         if: steps.feeds.outcome == 'failure'
         run: exit 1

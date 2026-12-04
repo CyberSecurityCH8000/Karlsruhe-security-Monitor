@@ -6,9 +6,9 @@ the checked capture. Never merge competing snapshot JSON using ours/theirs.
 """
 import os, pathlib, subprocess, tempfile
 
-FILES = ('utility-publications.json','warnings.json','germany.json','global-disasters.json','travel-updates.json',
+FILES = ('kvv-departures.json','utility-publications.json','warnings.json','germany.json','global-disasters.json','travel-updates.json',
          'cert-bund.json','pegel-maxau.json','source-status.json','cyber-warnings.json','demonstrations.json','nina-national.json')
-NODE_TESTS = ('test-utility-ui.cjs','check-js.cjs','test-sw.cjs','test-kvv-sw.cjs','test-monitor-status.cjs',
+NODE_TESTS = ('test-kvv-departures-ui.cjs','test-utility-ui.cjs','check-js.cjs','test-sw.cjs','test-kvv-sw.cjs','test-monitor-status.cjs',
               'test-additional-sources-ui.cjs','test-push.cjs','test-kvv-events.cjs','test-kvv-subscriptions.cjs',
               'test-location.cjs','test-nina-ui.cjs','test-construction.cjs',
               'test-construction-ui.cjs','test-kvv-ui.cjs','test-route-archive.cjs',

@@ -20,6 +20,7 @@ on:
       - 'monitor-status.js'
       - 'additional-sources.js'
       - 'utility-publications.js'
+      - 'kvv-departures.js'
       - 'lage.html'
       - 'index.html'
       - 'tests/**'
@@ -41,6 +42,7 @@ jobs:
       - name: Validate source and offline regressions
         run: |
           python3 -m unittest discover -s tests -v
+          node tests/test-kvv-departures-ui.cjs
           node tests/check-js.cjs
           node tests/test-sw.cjs
           node tests/test-kvv-sw.cjs

@@ -205,7 +205,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-04T14:06:35.518526+00:00",
+      "retrievedAt": "2026-12-04T14:25:41.239616+00:00",
       "channels": [
         "mowas"
       ]
@@ -383,7 +383,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-04T14:06:35.543277+00:00",
+      "retrievedAt": "2026-12-04T14:25:41.231142+00:00",
       "channels": [
         "mowas"
       ]
@@ -453,7 +453,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-04T14:06:35.519881+00:00",
+      "retrievedAt": "2026-12-04T14:25:41.236583+00:00",
       "channels": [
         "mowas"
       ]
@@ -759,7 +759,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-04T14:06:35.539210+00:00",
+      "retrievedAt": "2026-12-04T14:25:41.215151+00:00",
       "channels": [
         "mowas"
       ]
@@ -841,7 +841,101 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-04T14:06:35.451492+00:00",
+      "retrievedAt": "2026-12-04T14:25:41.133474+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-HE-SWA-W096-20261204-000",
+      "title": "Abkochgebot für Trinkwasser in Heidenrod-Watzelhain - Heidenrod-Watzelhain",
+      "description": "Aufgrund einer möglichen bakteriellen Verunreinigung gilt für den Heidenroder Ortsteil Watzelhain ab sofort ein vorsorgliches Abkochgebot für das Trinkwasser.  Das Trinkwasser wird zusätzlich zur Desinfektion gechlort. Die eingesetzte Chlorkonzentration ist gesundheitlich unbedenklich.  Weitere Untersuchungsergebnisse werden am Montag, 7. Dezember 2026, erwartet. Das Abkochgebot gilt bis zu seiner ausdrücklichen Aufhebung.",
+      "instruction": "Trinken Sie kein Leitungswasser. Kochen Sie das Wasser ab, bevor Sie es zum Trinken oder in der Küche verwenden.",
+      "sourceTime": "2026-12-04T15:21:04+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Heidenrod-Watzelhain"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-HE-SWA-W096-20261204-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-HE-SWA-W096-20261204-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    8.0007,
+                    50.1376
+                  ],
+                  [
+                    8.0012,
+                    50.1418
+                  ],
+                  [
+                    8.0041,
+                    50.1421
+                  ],
+                  [
+                    8.0071,
+                    50.1423
+                  ],
+                  [
+                    8.0125,
+                    50.1416
+                  ],
+                  [
+                    8.013,
+                    50.1394
+                  ],
+                  [
+                    8.0108,
+                    50.1373
+                  ],
+                  [
+                    8.0094,
+                    50.1352
+                  ],
+                  [
+                    8.0064,
+                    50.135
+                  ],
+                  [
+                    8.0031,
+                    50.136
+                  ],
+                  [
+                    8.0018,
+                    50.1364
+                  ],
+                  [
+                    8.0007,
+                    50.1376
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-HE-SWA-W096-20261204-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-04T14:25:41.140531+00:00",
       "channels": [
         "mowas"
       ]
@@ -1159,7 +1253,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-04T14:06:36.114505+00:00",
+      "retrievedAt": "2026-12-04T14:25:41.807762+00:00",
       "channels": [
         "mowas"
       ]
@@ -9487,34 +9581,34 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-04T14:06:35.548451+00:00",
+      "retrievedAt": "2026-12-04T14:25:41.993706+00:00",
       "channels": [
         "mowas"
       ],
-      "archivedAt": "2026-12-04T14:06:34.149472+00:00",
+      "archivedAt": "2026-12-04T14:25:40.547877+00:00",
       "archiveReason": "CAP-Cancel"
     }
   ],
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 7,
-      "retrievedAt": "2026-12-04T14:06:34.149472+00:00"
+      "count": 8,
+      "retrievedAt": "2026-12-04T14:25:40.547877+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-04T14:06:34.149472+00:00"
+      "retrievedAt": "2026-12-04T14:25:40.547877+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-04T14:06:34.149472+00:00"
+      "retrievedAt": "2026-12-04T14:25:40.547877+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-04T14:06:34.149472+00:00"
+      "retrievedAt": "2026-12-04T14:25:40.547877+00:00"
     }
   },
   "sourceTime": null,
@@ -9522,7 +9616,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-04T14:06:36.407956+00:00",
-  "retrievedAt": "2026-12-04T14:06:36.407956+00:00",
+  "updated_at": "2026-12-04T14:25:42.289585+00:00",
+  "retrievedAt": "2026-12-04T14:25:42.289585+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

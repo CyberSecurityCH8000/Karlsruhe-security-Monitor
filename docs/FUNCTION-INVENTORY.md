@@ -51,3 +51,6 @@ Die angegebenen automatisierten Tests liefen im Reparaturlauf vom 04.12. gegen02
 ## Nächste technische Abnahmen
 
 Bestehende Daten-/Fehlererhaltung beibehalten, Quellenabrufe und Datenalter prüfen; aktuelle Fahrplan-/Prognoseanbindung nach zulässiger Behebung des Uploadblockers fortsetzen. Separater KVV-Push ohne Broadcast und unter Erhalt von Julia/Wetter, echte Geräte-Offlinetests, GPS und Hintergrundzustellung sowie vollständige mobile Navigation bleiben offene Abnahmen. Keine Fertigmeldung oder Vollabdeckungsbehauptung.
+
+
+04.12.2026, Quellenstatus-Reparatur: tests/test-monitor-status.cjs prüft zusätzlich atomaren Fehlererhalt, unveränderte Quellenzeiten, fortschreitendes Alter und Antwortreihenfolge im tatsächlichen Modul. Nachweise für IT-Sicherheit/Datenschutz/Offlineanzeige erweitert; kein Funktionsbereich dadurch vollständig abgenommen. Einzelheiten und Veröffentlichungsnachweise im REPAIR-STATUS.md.

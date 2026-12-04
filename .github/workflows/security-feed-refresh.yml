@@ -22,6 +22,7 @@ jobs:
           python3 -m unittest discover -s tests -v
           node tests/check-js.cjs
           node tests/test-sw.cjs
+          node tests/test-monitor-status.cjs
           node tests/test-push.cjs
           node tests/test-location.cjs
           node tests/test-nina-ui.cjs

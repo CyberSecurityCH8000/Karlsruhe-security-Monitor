@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-04T08:34:33.495699+01:00",
+  "function": "security-push",
+  "functionVersion": 5,
+  "url": "https://luxiicqyioqgjhdxgfyz.supabase.co/functions/v1/security-push",
+  "verify_jwt": false,
+  "mode": "dry-run",
+  "tests": [
+    {
+      "name": "GET capabilities",
+      "http": 200,
+      "ready": true,
+      "kvvReady": false,
+      "kvvDryRun": true
+    },
+    {
+      "name": "check-kvv without secret",
+      "http": 401
+    },
+    {
+      "name": "check-kvv with wrong secret",
+      "http": 401
+    },
+    {
+      "name": "check-kvv with existing dispatch secret",
+      "http": 200,
+      "retrievedAt": "2026-12-04T07:17:24.805260+00:00",
+      "sourceTime": null,
+      "ageSeconds": 1023,
+      "checkedOriginals": 69,
+      "waldstadtOriginals": 1,
+      "initialNotifications": 0,
+      "sent": 0,
+      "storageWrites": 0
+    },
+    {
+      "name": "subscribe-kvv remains unavailable",
+      "http": 400
+    }
+  ],
+  "preservation": {
+    "existingJuliaImplementationUnchanged": true,
+    "existingDwdAndTestDispatchBodyUnchanged": true,
+    "cronChanged": false,
+    "tablesChanged": false,
+    "broadcastSent": false,
+    "privateConfigPublished": false
+  },
+  "limits": [
+    "No subscription or notification sent",
+    "No device, permission, delivery, offline or mobile E2E",
+    "Cross-ID AVG/KVV event dedup remains open",
+    "No measured delays >=5min or GPS"
+  ]
+}

@@ -1,3 +1,4 @@
+import { checkKvvReadiness } from "./kvv-events.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 import webpush from "npm:web-push@3.6.7";
 const cors={"Access-Control-Allow-Origin":"https://cybersecuritych8000.github.io","Access-Control-Allow-Headers":"content-type","Access-Control-Allow-Methods":"GET,POST,OPTIONS"};
@@ -53,7 +54,7 @@ async function dispatchJuliaNews(){
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response(null,{headers:cors});
  const url=new URL(req.url);
- if(req.method==="GET")return respond({ready:true,vapidPublicKey:PUB});
+ if(req.method==="GET")return respond({ready:true,vapidPublicKey:PUB,kvvReady:false,kvvDryRun:true});
  if(req.method!=="POST")return respond({error:"Method not allowed"},405);
  const origin=req.headers.get("origin");
  if(origin&&origin!=="https://cybersecuritych8000.github.io")return respond({error:"Origin not allowed"},403);
@@ -88,8 +89,12 @@ Deno.serve(async(req)=>{
   const {error}=await db.from("push_subscriptions").upsert({...sub,region,updated_at:new Date().toISOString()},{onConflict:"endpoint"});
   return respond(error?{error:"Subscription failed"}:{subscribed:true},error?503:200);
  }
- if(body.action==="dispatch"||body.action==="test"){
+ if(body.action==="dispatch"||body.action==="test"||body.action==="check-kvv"){
   if(req.headers.get("x-dispatch-secret")!==Deno.env.get("DISPATCH_SECRET"))return respond({error:"Unauthorized"},401);
+  if(body.action==="check-kvv"){
+   try{return respond(await checkKvvReadiness())}
+   catch{return respond({error:"KVV source check unavailable; no state changed",mode:"dry-run",sent:0,storageWrites:0},503)}
+  }
   if(body.action==="test"){
    const {data:subs,error}=await db.from("push_subscriptions").select("id,endpoint,p256dh,auth_secret").limit(5);
    if(error)return respond({error:"DB unavailable"},503);

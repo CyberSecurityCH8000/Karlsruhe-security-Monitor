@@ -24,6 +24,7 @@ jobs:
           node tests/test-sw.cjs
           node tests/test-monitor-status.cjs
           node tests/test-push.cjs
+          node tests/test-kvv-events.cjs
           node tests/test-location.cjs
           node tests/test-nina-ui.cjs
           node tests/test-construction.cjs

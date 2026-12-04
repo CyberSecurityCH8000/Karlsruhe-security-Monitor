@@ -16,5 +16,18 @@
   "broadcastSent": false,
   "realDeviceDeliveryVerified": false,
   "kvvSubscriptionUiComplete": false,
-  "cacheNameChanged": false
+  "cacheNameChanged": false,
+  "ci": {
+    "run": 47323205308,
+    "commit": "93df5622404188b6cbdbf7b691fc5cb70b15e42c",
+    "validationPassed": true,
+    "pythonTests": 39,
+    "kvvWorkerTestPassed": true,
+    "publicationSucceeded": true,
+    "overallConclusion": "failure",
+    "sourceFailure": "Berlin demonstrations HTTP429; last verified data retained"
+  },
+  "publicationTestsAfterRefinement": 4,
+  "privateVersion": 99,
+  "privateFourFileReadbackPassed": true
 }

@@ -39,6 +39,14 @@ class PublicationTests(unittest.TestCase):
   def fail(work):raise AssertionError('No recapture needed')
   self.assertEqual(publication.publish(self.repo,fail),0)
   self.assertEqual(self.read_remote('warnings.json'),'{"version":1}')
+ def test_disjoint_kvv_update_does_not_repeat_source_downloads(self):
+  (self.repo/'warnings.json').write_text('{"version":1}')
+  (self.other/'kvv-notices.json').write_text('{"items":[]}')
+  self.git(self.other,'add','.');self.git(self.other,'commit','-m','independent KVV update');self.git(self.other,'push','origin','main')
+  def fail(work):raise AssertionError('Disjoint update must reuse validated capture')
+  self.assertEqual(publication.publish(self.repo,fail),0)
+  self.assertEqual(self.read_remote('warnings.json'),'{"version":1}')
+  self.assertEqual(self.read_remote('kvv-notices.json'),'{"items":[]}')
  def test_source_failure_stays_visible_and_unrelated_edits_are_rejected(self):
   self.remote_change()
   self.assertEqual(publication.publish(self.repo,lambda work:1),1)

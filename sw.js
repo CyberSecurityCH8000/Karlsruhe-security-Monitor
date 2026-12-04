@@ -1,6 +1,6 @@
 /* Only public, same-origin app assets are archived. No GPS, subscriptions or API bodies. */
-const CACHE='ka-monitor-v8-menu31-gold';
-const SHELL=['./kvv-departures.js','./utility-publications.js','./additional-sources.js','./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./monitor-status.js','./device-location.js','./nina-national.js','./kvv-panel.js','./traffic-alerts.js','./traffic-platform.css','./construction-model.js','./construction-layer.js','./route-archive-model.js','./route-archive.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
+const CACHE='ka-monitor-v9-soc-launch-gold';
+const SHELL=['./kvv-departures.js','./utility-publications.js','./additional-sources.js','./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./soc-icon-192.png','./soc-icon-512.png','./startbild-gold.webp','./monitor-status.js','./device-location.js','./nina-national.js','./kvv-panel.js','./traffic-alerts.js','./traffic-platform.css','./construction-model.js','./construction-layer.js','./route-archive-model.js','./route-archive.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
 const PUBLIC_JSON=['kvv-departures.json','utility-publications.json','cert-bund.json','pegel-maxau.json','traffic/route-archive.json.gz','traffic/construction/status.json','traffic/construction/index.json.gz','traffic/construction/cities.json.gz','traffic/construction/adb-short.json.gz','traffic/construction/adb-long.json.gz','traffic/construction/bw-roads.json.gz','traffic/construction/nrw-roads.json.gz','traffic/construction/bb-roads.json.gz','traffic/construction/munich-roads.json.gz','traffic/national-alerts.json.gz','kvv-notices.json','kvv-source-status.json','nina-national.json','warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
@@ -46,7 +46,7 @@ self.addEventListener('push',event=>{
    now-issued<=3600000&&now-retrieved<=3600000;
   event.waitUntil(self.registration.showNotification(valid?'KVV – '+data.title.trim().slice(0,90):'KVV – Datenhinweis',{
    body:valid?data.body.trim().slice(0,220):'Meldungsdaten ungültig oder zu alt. Aktuelle Originalmeldungen in der App prüfen; keine bestätigte neue Störung.',
-   tag:valid?'kvv-'+record+'-'+fingerprint.slice(0,20):'kvv-invalid',icon:'./icon.svg',
+   tag:valid?'kvv-'+record+'-'+fingerprint.slice(0,20):'kvv-invalid',icon:'./soc-icon-192.png',
    data:{url:'./#kvv-ticker'}
   }));return;
  }
@@ -54,12 +54,12 @@ self.addEventListener('push',event=>{
   const key=String(data.eventKey||''),level=key.endsWith(':red')?'Rot':key.endsWith(':orange')?'Orange':null;
   const sourceTime=Date.parse(data.sourceTime);
   const valid=/^gdacs:[A-Za-z0-9_-]{1,80}:[A-Za-z0-9_-]{1,40}:(red|orange)$/.test(key)&&level&&typeof data.body==='string'&&data.body.trim()&&Number.isFinite(sourceTime)&&sourceTime<=Date.now()&&Date.now()-sourceTime<=86400000;
-  event.waitUntil(self.registration.showNotification(valid?'GDACS – '+level:'GDACS – Datenhinweis',{body:valid?data.body.slice(0,200):'Meldung nicht verifizierbar. Originalquelle prüfen; keine bestätigte aktuelle Warnung.',tag:valid?key:'gdacs-invalid',icon:'./icon.svg',data:{url:'./lage.html#gdacsStatus'}}));return;
+  event.waitUntil(self.registration.showNotification(valid?'GDACS – '+level:'GDACS – Datenhinweis',{body:valid?data.body.slice(0,200):'Meldung nicht verifizierbar. Originalquelle prüfen; keine bestätigte aktuelle Warnung.',tag:valid?key:'gdacs-invalid',icon:'./soc-icon-192.png',data:{url:'./lage.html#gdacsStatus'}}));return;
  }
  if(data.kind==='julia-news'&&/^2026-12-(05|15|20)$/.test(data.edition)){
-  event.waitUntil(self.registration.showNotification('Karlsruhe Security News',{body:'Julias neue Nachrichtenausgabe ist jetzt online.',tag:'julia-news-'+data.edition,icon:'./icon.svg',data:{url:'./lage.html#security-news-video'}}));return;
+  event.waitUntil(self.registration.showNotification('Karlsruhe Security News',{body:'Julias neue Nachrichtenausgabe ist jetzt online.',tag:'julia-news-'+data.edition,icon:'./soc-icon-192.png',data:{url:'./lage.html#security-news-video'}}));return;
  }
- event.waitUntil(self.registration.showNotification(String(data.title||'Sicherheitsmonitor').slice(0,100),{body:String(data.body||'Neue amtliche Warnung').slice(0,250),icon:'./icon.svg',tag:'official-dwd-'+String(data.body||'warning').slice(0,80),data:{url:'./lage.html'}}));
+ event.waitUntil(self.registration.showNotification(String(data.title||'Sicherheitsmonitor').slice(0,100),{body:String(data.body||'Neue amtliche Warnung').slice(0,250),icon:'./soc-icon-192.png',tag:'official-dwd-'+String(data.body||'warning').slice(0,80),data:{url:'./lage.html'}}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();let target=new URL('./lage.html',self.registration.scope);

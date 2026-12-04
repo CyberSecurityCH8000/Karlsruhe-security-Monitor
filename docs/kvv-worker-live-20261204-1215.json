@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-04T11:15:20.993610+00:00",
+  "results": [
+    {
+      "path": "sw.js",
+      "same": true,
+      "sha256": "3c5d4d428b6b71de472b1fa2b047f469e8b2aec967c00216173cf2c95885e0c6",
+      "bytes": 6742
+    },
+    {
+      "path": "traffic/national-alerts.json.gz",
+      "same": true,
+      "sha256": "e6190b7ba1c9ca486815f639f69025a192d80bba985dbca99ef983e1a19f922e",
+      "bytes": 42345
+    },
+    {
+      "path": "kvv-notices.json",
+      "same": false,
+      "sha256": "b59f6006efc32411612724a27ae0fa16d7e603803f65dea98d9da809cbc48a7a",
+      "bytes": 142607
+    },
+    {
+      "path": "kvv-source-status.json",
+      "same": false,
+      "sha256": "83e2ff66e0103a6deba2830913fd3eba2b0f981c9d7858df93859bba87212a8a",
+      "bytes": 162
+    }
+  ],
+  "comparisonInterpretation": "Worker/national snapshot matched the tested source. KVV false entries compare an older local fixture to a newer successful bot refresh, not a bad production response; the current-source pair is independently verified in kvv-current-data-live-20261204-1222.json."
+}

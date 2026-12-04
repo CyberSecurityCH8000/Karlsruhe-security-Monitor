@@ -61,7 +61,7 @@ def parse(raw,now=None):
    status='cancelled'
   elif current:
    raw_time=a.get('data-rtime','')
-   if not re.fullmatch(r'\d{8}\d{1,2}\.00\d{1,2}\.00',raw_time):raise ValueError('Prediction date missing')
+   if not re.fullmatch(r'\d{8}\d{1,2}\.00\d{1,2}\.00',raw_time):raise ValueError('Prediction date missing: raw='+repr(raw_time[:80])+'; displayed='+repr(current[:30]))
    expected=moment(raw_time[:8],current);delay=int((expected-planned).total_seconds()/60)
    if not -10<=delay<=180:raise ValueError('Implausible prediction delta')
    status='prediction'

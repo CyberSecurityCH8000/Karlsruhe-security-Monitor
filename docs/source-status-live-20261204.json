@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-04T07:41:13.495825+01:00",
+  "codeCommit": "f3f8186ae5f13f8c0725e868f4d54aa7d467d662",
+  "pagesRun": 47283000882,
+  "ciRun": 47282964867,
+  "files": [
+    {
+      "path": "monitor-status.js",
+      "same": true,
+      "sha256": "dd22b5d5d0cf43a9ea4e0ccc47e382811a4e7a86ec2f370fdc9f5ceb1f321d49"
+    },
+    {
+      "path": "kvv-notices.json",
+      "same": true,
+      "sha256": "41df3afb3a28dd33e25980550d57b0c4d84d0049da6da6d5bf322ffcf1ae18f0"
+    },
+    {
+      "path": "kvv-source-status.json",
+      "same": true,
+      "sha256": "d439a6a487c6a58a44a9d91f60651042ad7173beed7a549faf1cc80e407d65dd"
+    },
+    {
+      "path": "public-reports.json",
+      "same": true,
+      "sha256": "2bf85fcd9509d2a4749f1ddf219d8ee05f1650db6913f25dd1c33ae0ef9564c3"
+    },
+    {
+      "path": "traffic/national-alerts.json.gz",
+      "same": true,
+      "sha256": "e83b354420b479ecb08548e18e95a4d7ef469911d6d2676a218b863f2ee49a6e"
+    }
+  ],
+  "durmersheimOriginals": 2,
+  "deviceE2E": false,
+  "browserCheckedAt": "2026-12-04T07:42:52.497663+01:00",
+  "browserChecks": [
+    "all source rows with original timestamps visible",
+    "KVV original text search Stellwerkausfall returns two distinct operator originals",
+    "opened S7/S8 Durmersheim full text and explicit list-window warning"
+  ],
+  "failureRetentionEvidence": "Automated actual-module regression; no production outage artificially induced"
+}

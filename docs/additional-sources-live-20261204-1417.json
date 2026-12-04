@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-12-04T13:15:41.937571+00:00",
+  "results": [
+    {
+      "path": "additional-sources.js",
+      "bytes": 4626,
+      "sha256": "f5bdbb083036760d8149ac7927decfbe672224db9d831b2be729ed188a7eb830",
+      "matchesTestedSource": true
+    },
+    {
+      "path": "cert-bund.json",
+      "bytes": 24778,
+      "sha256": "60fb9e02757439cf75281fe559554785c6b8c744464a35b0a751322f36d96f27",
+      "sourceTime": "2026-12-04T12:41:52+00:00",
+      "retrievedAt": "2026-12-04T13:14:07.100264+00:00",
+      "count": 100
+    },
+    {
+      "path": "pegel-maxau.json",
+      "bytes": 429,
+      "sha256": "ca2a04477ecf5dd1ca59ed7177f24d67ee5c198c774061f7114ade13cb162ef7",
+      "sourceTime": "2026-12-04T13:00:00+00:00",
+      "retrievedAt": "2026-12-04T13:14:07.975970+00:00",
+      "count": null
+    },
+    {
+      "path": "source-status.json",
+      "bytes": 2921,
+      "sha256": "3318bf68d8f56a67d010e4a477cf7ef6938f0c8eab41d45f87d6ebe71c31e4c8",
+      "sourceTime": null,
+      "retrievedAt": null,
+      "count": null,
+      "sources": {
+        "nina": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:06.786415+00:00"
+        },
+        "dwd": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:07.068612+00:00"
+        },
+        "gdacs": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:08.910749+00:00"
+        },
+        "travel": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:08.219477+00:00"
+        },
+        "cyber": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:08.207966+00:00"
+        },
+        "demonstrations": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:09.453729+00:00"
+        },
+        "nina-national": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:08.370682+00:00"
+        },
+        "cert-bund": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:07.100264+00:00"
+        },
+        "pegel-maxau": {
+          "ok": true,
+          "checkedAt": "2026-12-04T13:14:07.975970+00:00"
+        }
+      }
+    }
+  ]
+}

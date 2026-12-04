@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-04T00:33:14.962315+00:00",
+  "snapshot": "20261128_dbf6d4d7ce20",
+  "counts": {
+    "trips": 2383157,
+    "calls": 49419875,
+    "missingArrival": 0,
+    "missingDeparture": 0,
+    "routes": 24947,
+    "patterns": 348683
+  },
+  "allShards": 256,
+  "allTiles": 611,
+  "calendarsCompared": 3932,
+  "rawTripsCompared": 819,
+  "sourceChunks": 84,
+  "sourceRestorable": true,
+  "largestExpandedShard": 1692866,
+  "validity": {
+    "method": "calendar tables",
+    "providerValidityDeclared": false,
+    "calendarFrom": "2026-11-28",
+    "calendarTo": "2026-12-28",
+    "note": "Zeitfenster aus calendar.txt/calendar_dates.txt abgeleitet; keine explizite Vollständigkeitszusage in feed_info.txt."
+  }
+}

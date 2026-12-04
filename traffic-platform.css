@@ -4,3 +4,70 @@
 #kvv-ticker nav label{display:flex;flex-direction:column;gap:.3rem;max-width:100%;min-width:0}#kvv-ticker input,#kvv-ticker select{box-sizing:border-box;max-width:100%;min-height:44px}@media(max-width:600px){#kvv-ticker nav label{flex:1 1 100%}#kvv-ticker nav input,#kvv-ticker nav select{width:100%}}
 
 .route-archive label{display:flex;flex-direction:column;gap:.35rem;margin:.75rem 0;max-width:100%}.route-archive select,.route-archive button{max-width:100%;min-height:44px;font-size:1rem}.route-archive p,.route-archive li{overflow-wrap:anywhere}.route-archive input[type=checkbox]{align-self:flex-start;min-width:24px;min-height:24px}.route-archive summary{cursor:pointer;min-height:44px}.route-archive>details>p:first-of-type{font-weight:bold}
+
+
+/* SOC Gold Edition 3.2 — shared presentation only. Severity, map symbols and data untouched. */
+:root {
+  --soc-canvas:#0b1524; --soc-surface:#15263a; --soc-raised:#1b3046;
+  --soc-edge:#79613d; --soc-gold:#e9cb83; --soc-gold-soft:#f5dfac;
+  --soc-text:#edf3fa; --soc-muted:#b9c9d9; --soc-link:#a7d8ff;
+  color-scheme:dark; background:var(--soc-canvas);
+}
+html body { margin:0; background:radial-gradient(ellipse at 50% 0,#22374b 0,transparent 42rem),var(--soc-canvas);color:var(--soc-text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55; }
+body>header { background:linear-gradient(125deg,#243b51,#111f30 76%);border-bottom:1px solid #b58d45;box-shadow:0 6px 24px #0004;padding:22px max(16px,calc((100% - 1060px)/2)); }
+body>header h1 {color:var(--soc-gold-soft);font-size:clamp(1.2rem,4vw,1.8rem);letter-spacing:-.025em;font-weight:780;line-height:1.25;overflow-wrap:anywhere;}
+body>header>small,body>header>div {color:var(--soc-muted);font-size:.85rem;}
+body>main {box-sizing:border-box;width:100%;max-width:1100px;padding-inline:16px;}
+body main>h2,body main>section:not(.mobile-hub) h2,body main>article h2 {color:var(--soc-gold-soft);font-size:1.15rem;line-height:1.35;letter-spacing:-.015em;}
+body main>h2 {border-bottom:1px solid #79613d;padding:0 0 8px;margin:26px 0 14px;}
+body main article,body main .tile,body main .source,body main #status,
+body main #travelAdvisories,body main #countryExplorer {
+  box-sizing:border-box;min-width:0;background:linear-gradient(150deg,#1b3045,#142338 88%);
+  border-top:1px solid var(--soc-edge);border-right:1px solid var(--soc-edge);border-bottom:1px solid var(--soc-edge);
+  border-radius:15px;padding:15px;margin-block:12px;box-shadow:0 5px 16px #0003,inset 0 1px 0 #e9cb8310;
+}
+body main .tile,body main .source,body main #status,body main #travelAdvisories,body main #countryExplorer {border-left:1px solid var(--soc-edge);}
+body main .grid,body main .sources {gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));}
+body main .grid>*,body main .sources>* {margin-block:0;}
+body main .source h3 {color:var(--soc-gold-soft);font-size:1rem;}
+body main small:not(.ok):not(.bad),body main .source small,body main .muted:not(.ok):not(.bad),body main footer {color:var(--soc-muted);}
+body main .notice,body main .legend {background:#22364b;border:1px solid #53677d;border-radius:12px;padding:12px;line-height:1.5;}
+body main a:not(.soc-link):not(.soc-source-link):not(.leaflet-container a) {color:var(--soc-link);text-underline-offset:3px;}
+body main>nav>a[href="#demonstrationen"],body main>nav>a[href="./lage.html"] {background:linear-gradient(145deg,#2b4258,#192c41)!important;color:var(--soc-gold-soft)!important;border:1px solid #b58d45;border-radius:11px!important;text-decoration:none;}
+body main button:not(.leaflet-control button),body main select,body main input:not([type=checkbox]):not([type=radio]):not([type=range]) {
+  box-sizing:border-box;max-width:100%;min-height:44px;background:linear-gradient(145deg,#253d54,#182b40);
+  color:var(--soc-text);border:1px solid #a1814b;border-radius:10px;font:inherit;padding:10px 12px;
+}
+body main button:not(.leaflet-control button) {cursor:pointer;font-weight:650;}
+body main button:not(:disabled):hover {border-color:var(--soc-gold);box-shadow:0 0 0 1px #e9cb8330;}
+body main button:disabled {opacity:.55;cursor:not-allowed;}
+body main select option {background:#1b3046;color:var(--soc-text);}
+body main input::placeholder {color:#b4c5d6;opacity:1;}
+body main input[type=checkbox],body main input[type=radio] {accent-color:#c8a562;}
+body main nav {align-items:center;gap:9px;}
+body main nav label {min-width:0;max-width:100%;}
+body main :is(button,input,select,a,summary):focus-visible {outline:2px solid var(--soc-gold-soft);outline-offset:3px;}
+body main #map {border:1px solid #b58d45;border-radius:16px;box-shadow:0 6px 20px #0005;background:#23384a;overflow:hidden;}
+/* Keep Leaflet popups and cartographic colours in their original light/high-contrast context. */
+body main #map .leaflet-popup-content-wrapper,body main #map .leaflet-popup-tip {color:#172a41;background:white;}
+body main #map .leaflet-popup-content a {color:#135ca0;}
+body main #map .leaflet-control-attribution {color:#182a3e;}
+body main #map .leaflet-control-attribution a {color:#135ca0;}
+body main #map .leaflet-control-layers {color:#172a41;background:white;color-scheme:light;}
+body main #map .leaflet-control-layers input {accent-color:auto;}
+body main :is(.traffic-alerts,.construction-platform,.route-archive,#kvvItems) details {
+  background:#182b40;border:1px solid #64768a;border-radius:11px;padding:10px;margin-block:8px;
+}
+body main :is(.traffic-alerts,.construction-platform,.route-archive,#kvvItems) summary {font-weight:650;line-height:1.45;cursor:pointer;}
+body main video {border:1px solid #79613d;border-radius:13px!important;box-sizing:border-box;}
+body main footer {border-top:1px solid var(--soc-edge);margin-top:24px;padding-top:18px;}
+@media(max-width:600px){
+ body>header{padding:16px 12px;}
+ body>main{padding-inline:10px;}
+ body main article,body main .tile,body main .source,body main #travelAdvisories,body main #countryExplorer{padding:12px;}
+ body main>h2{font-size:1.08rem;}
+ body main nav label{flex:1 1 100%;}
+ body main nav label select,body main nav label input:not([type=checkbox]):not([type=radio]){width:100%;}
+ body main nav>input[type=search]{flex:1 1 100%;width:100%;}
+ body main .grid,body main .sources{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));}
+}

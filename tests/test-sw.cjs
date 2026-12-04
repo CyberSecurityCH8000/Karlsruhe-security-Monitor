@@ -23,5 +23,19 @@ assert.equal(await (await request('lage.html')).text(),'LAGE','root must not ove
 assert.equal(await (await request('./')).text(),'START','offline root must retain the start page');
 assert.equal(await (await request('index.html')).text(),'START','root and index must share the same archive');
 assert.equal(await (await request('./?home=1')).text(),'START','query variants must reuse the root archive');
+
+// GDACS push routing, malformed payload handling, and legacy category isolation.
+const notifications=[];
+self.registration.showNotification=async(title,opts)=>notifications.push({title,opts});
+async function simulatedPush(data){let p;handlers.push({data:{json:()=>data},waitUntil:x=>p=x});await p;return notifications.at(-1)}
+const now=new Date().toISOString();
+let n=await simulatedPush({kind:'gdacs',eventKey:'gdacs:FL123:1:red',body:'Test flood',sourceTime:now});
+assert.equal(n.title,'GDACS – Rot');assert.equal(n.opts.tag,'gdacs:FL123:1:red');assert.equal(n.opts.data.url,'./lage.html#gdacsStatus');
+n=await simulatedPush({kind:'gdacs',eventKey:'invalid',body:'Test flood',sourceTime:now});assert.equal(n.title,'GDACS – Datenhinweis');
+n=await simulatedPush({kind:'gdacs',eventKey:'gdacs:FL123:1:orange',body:'Test flood',sourceTime:'2020-01-01T00:00:00Z'});assert.equal(n.title,'GDACS – Datenhinweis');
+n=await simulatedPush({kind:'julia-news',edition:'2026-12-05'});assert.equal(n.opts.tag,'julia-news-2026-12-05');
+n=await simulatedPush({title:'Amtliche DWD-Unwetterwarnung',body:'Test'});assert.equal(n.title,'Amtliche DWD-Unwetterwarnung');
+console.log('PASS GDACS push routing; malformed/stale payload; Julia and DWD preserved');
+
 console.log('PASS offline root/index identity and separate situation view; original timestamps, HTTP503/malformed retention, API/third-party exclusion');
 })().catch(e=>{console.error(e);process.exit(1)});

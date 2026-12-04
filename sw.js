@@ -32,6 +32,12 @@ self.addEventListener('fetch',event=>{
 });
 self.addEventListener('push',event=>{
  let data={};try{data=event.data?.json()||{}}catch{}
+ if(data.kind==='gdacs'){
+  const key=String(data.eventKey||''),level=key.endsWith(':red')?'Rot':key.endsWith(':orange')?'Orange':null;
+  const sourceTime=Date.parse(data.sourceTime);
+  const valid=/^gdacs:[A-Za-z0-9_-]{1,80}:[A-Za-z0-9_-]{1,40}:(red|orange)$/.test(key)&&level&&typeof data.body==='string'&&data.body.trim()&&Number.isFinite(sourceTime)&&sourceTime<=Date.now()&&Date.now()-sourceTime<=86400000;
+  event.waitUntil(self.registration.showNotification(valid?'GDACS – '+level:'GDACS – Datenhinweis',{body:valid?data.body.slice(0,200):'Meldung nicht verifizierbar. Originalquelle prüfen; keine bestätigte aktuelle Warnung.',tag:valid?key:'gdacs-invalid',icon:'./icon.svg',data:{url:'./lage.html#gdacsStatus'}}));return;
+ }
  if(data.kind==='julia-news'&&/^2026-12-(05|15|20)$/.test(data.edition)){
   event.waitUntil(self.registration.showNotification('Karlsruhe Security News',{body:'Julias neue Nachrichtenausgabe ist jetzt online.',tag:'julia-news-'+data.edition,icon:'./icon.svg',data:{url:'./lage.html#security-news-video'}}));return;
  }

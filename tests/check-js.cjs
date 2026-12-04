@@ -35,3 +35,6 @@ console.log(`PASS ${n} inline scripts + service worker/status syntax`);
  await new vm.Script('(async()=>{'+setup+isolated+cases+'})()', {filename:'gdacs-regression'}).runInNewContext({});
  console.log('PASS 10 GDACS rendering and snapshot assertions');
 })().catch(err=>{console.error(err);process.exitCode=1});
+
+// Run the deterministic GDACS selection tests in the existing CI syntax-check step.
+require('node:child_process').execFileSync(process.execPath,['tests/test-gdacs-push.mjs'],{stdio:'inherit'});

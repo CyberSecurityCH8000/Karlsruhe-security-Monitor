@@ -11,6 +11,14 @@ class Departures(unittest.TestCase):
  def test_mode_label_does_not_merge_with_line(self):
   raw=self.raw().decode().replace('Straßenbahn4','<span class="std3_sr-only">Anrufsammeltaxi</span>ALT31').replace('Straßenbahn 4','<span class="std3_sr-only">Anrufsammeltaxi</span>ALT31').encode()
   self.assertEqual(k.parse(raw,NOW)['items'][0]['line'],'ALT31')
+ def test_actual_runner_zero_minute_encoding(self):
+  # Observed in runner145224689479: raw2026120419.00.00, displayed19:00.
+  raw=self.raw().replace(b'2026120416.0017.00',b'2026120419.00.00').replace(b'16:17',b'19:00')
+  # Keep the fixture departure close enough for the bounded delay guard.
+  raw=raw.replace(b'>16:16<',b'>18:56<')
+  d=k.parse(raw,NOW);i=next(i for i in d['items'] if i['status']=='prediction');self.assertEqual(i['expectedAt'],'2026-12-04T19:00:00+01:00');self.assertEqual(i['delayMinutes'],4)
+ def test_reject_conflicting_encoded_prediction(self):
+  with self.assertRaises(ValueError):k.parse(self.raw().replace(b'2026120416.0017.00',b'2026120418.0017.00'),NOW)
  def test_reject_stale_future_and_dst(self):
   for now in [NOW+dt.timedelta(minutes=4),NOW-dt.timedelta(minutes=2)]:
    with self.assertRaises(ValueError):k.parse(self.raw(),now)

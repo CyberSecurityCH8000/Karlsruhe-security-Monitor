@@ -93,3 +93,16 @@ class KVVTests(unittest.TestCase):
   for x in d['archive']:
    self.assertEqual(x['lines'],['2','3','4','5']);self.assertIn('Verspätungen und Fahrtausfällen',x['text']);self.assertIsNone(x['sourceTime'])
   self.assertFalse(confirmed_resolution({'title':'Feuerwehreinsatz nicht behoben','text':'Die Störung ist beendet.'}))
+
+ def test_notarzt_resolution_preserves_residual_effects(self):
+  title='Linien 3, 9, S2, S5 und S51: DRK/Notarzteinsatz behoben'
+  body='Die Störung auf den Linien 3, 9, S2, S5 und S51 im Bereich Karlsruhe Entenfang ist beendet. Es kann zu Verspätungen und Fahrtausfällen kommen.'
+  self.assertTrue(confirmed_resolution({'title':title,'text':body}))
+  self.assertFalse(confirmed_resolution({'title':title.replace('behoben','nicht behoben'),'text':body}))
+  self.assertFalse(confirmed_resolution({'title':title,'text':'Der Einsatz läuft weiterhin.'}))
+  def resolved(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">'+title+'</a>'for i in range(3))+'</main>').encode()
+   return ('<main>'+body+'</main>').encode()
+  d=collect(resolved);self.assertEqual(d['items'],[]);self.assertEqual(len(d['archive']),6)
+  for x in d['archive']:
+   self.assertEqual(x['lines'],['3','9','S2','S5','S51']);self.assertIn('Verspätungen und Fahrtausfällen',x['text']);self.assertIsNone(x['sourceTime'])

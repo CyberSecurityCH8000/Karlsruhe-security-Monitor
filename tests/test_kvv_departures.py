@@ -8,6 +8,9 @@ class Departures(unittest.TestCase):
  def raw(self):return FIX.read_bytes()
  def test_actual_excerpt(self):
   d=k.parse(self.raw(),NOW);self.assertEqual(len(d['items']),3);self.assertEqual(d['items'][0]['status'],'cancelled');self.assertEqual(d['items'][1]['delayMinutes'],1);self.assertFalse(d['gps']);self.assertEqual(d['items'][2]['status'],'scheduled-only');self.assertIsNone(d['items'][2]['expectedAt']);self.assertEqual(d['items'][0]['direction'],'Waldstadt')
+ def test_mode_label_does_not_merge_with_line(self):
+  raw=self.raw().decode().replace('Straßenbahn4','<span class="std3_sr-only">Anrufsammeltaxi</span>ALT31').replace('Straßenbahn 4','<span class="std3_sr-only">Anrufsammeltaxi</span>ALT31').encode()
+  self.assertEqual(k.parse(raw,NOW)['items'][0]['line'],'ALT31')
  def test_reject_stale_future_and_dst(self):
   for now in [NOW+dt.timedelta(minutes=4),NOW-dt.timedelta(minutes=2)]:
    with self.assertRaises(ValueError):k.parse(self.raw(),now)

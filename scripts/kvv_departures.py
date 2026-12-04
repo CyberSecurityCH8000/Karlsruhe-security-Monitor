@@ -51,7 +51,7 @@ def parse(raw,now=None):
   desc=list(row.all());plan=one(n for n in desc if n.has('std3_dm-time') and not n.has('std3_realtime-column')).text();current=one(n for n in desc if n.has('std3_realtime-column')).text()
   planned=moment(a.get('data-date',''),plan)
   if not -1800<=(planned-source).total_seconds()<=86400:raise ValueError('Departure outside board window')
-  label=one(n for n in desc if n.has('std3_mot-label')).text();line=re.sub(r'^(Straßenbahn|Stadtbahn|Bus|Zug)\s*','',label).strip()
+  label_node=one(n for n in desc if n.has('std3_mot-label'));label=label_node.text();line=' '.join(x if isinstance(x,str) else x.text() for x in label_node.children if isinstance(x,str) or not x.has('std3_sr-only')).strip();line=re.sub(r'^(Straßenbahn|Stadtbahn|Anrufsammeltaxi|Bus|Zug)\s*','',line).strip()
   info=one(n for n in desc if n.has('std3_dm-mot-info'));direction=' '.join(x.strip() for x in info.children if isinstance(x,str)).strip();platform=one(n for n in desc if n.has('std3_secFont')).text()
   key=a.get('data-realtime-id','')
   if not key or len(key)>200 or not line or len(line)>40 or not direction or len(direction)>150 or len(platform)>80:raise ValueError('Missing departure identity/direction')

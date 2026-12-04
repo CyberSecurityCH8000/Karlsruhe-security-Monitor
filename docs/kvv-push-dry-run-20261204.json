@@ -51,5 +51,17 @@
     "No device, permission, delivery, offline or mobile E2E",
     "Cross-ID AVG/KVV event dedup remains open",
     "No measured delays >=5min or GPS"
-  ]
+  ],
+  "ci": {
+    "workflowRun": 47290514645,
+    "headSha": "d2afb5cd1de3d99162a8f6863f8b5c7bf475af3e",
+    "conclusion": "success",
+    "validationStep": "success",
+    "individualJobLog": "Connector rejected job-log URL; no additional log-derived count claimed"
+  },
+  "deployedSourceReadback": {
+    "version": 5,
+    "indexMatchesPreparedSource": true,
+    "moduleMatchesRepositorySource": true
+  }
 }

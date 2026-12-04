@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-04T07:40:12.954462+00:00",
+  "passed": true,
+  "pagesRun": 47290902323,
+  "sourceCommit": "db485f32acc356b13d6b74b50dac662dbbf40d41",
+  "files": [
+    {
+      "path": "traffic/national-alerts.json.gz",
+      "bytes": 49477,
+      "sha256": "7118ababf6b6fa06362144846c1c9dabab39d54048a061a0183e0929fbdd1ce4",
+      "matchesSource": true
+    },
+    {
+      "path": "supabase/functions/security-push/kvv-events.mjs",
+      "bytes": 7384,
+      "sha256": "fbd6680b49b0b6c13d8c2f3c6218f61cbf708dd54260ae83091b1fdae3242cec",
+      "matchesSource": true
+    }
+  ],
+  "alerts": 252,
+  "reviewedNotes": [
+    "Region Wuppertal Hbf beeinträchtigt - Reparatur an einer Weiche",
+    "Strecke zw. Duisburg Hbf und Xanten beeinträchtigt - Reparatur an der Strecke"
+  ],
+  "limits": [
+    "Byte/source verification, not device push E2E"
+  ],
+  "desktopUiCheck": {
+    "checkedAt": "2026-12-04T07:43:07.071986+00:00",
+    "sourceTimeDisplayed": "04.12.26,08:28",
+    "search": "Xanten",
+    "results": 1,
+    "openedDetails": true,
+    "confirmedFields": [
+      "RB31",
+      "3 Ersatzbusse Moers–Xanten",
+      "Ende offen; Listenfenster keine Freigabe",
+      "keine belegte Lagegeometrie",
+      "offizieller Quellenlink"
+    ],
+    "realDeviceMobileOrDelivery": false
+  }
+}

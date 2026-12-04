@@ -10,7 +10,8 @@ self.addEventListener('fetch',event=>{
  const relative=u.pathname.startsWith(base.pathname)?u.pathname.slice(base.pathname.length):null;
  const isJson=PUBLIC_JSON.includes(relative),isShell=SHELL.includes('./'+relative)||relative==='';
  if(!isJson&&!isShell)return;
- const key=new URL(relative===''?'./lage.html':'./'+relative,base).href;
+ // The scope root serves index.html; keep it separate from the situation view.
+ const key=new URL(relative===''?'./index.html':'./'+relative,base).href;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
   try{

@@ -13,5 +13,15 @@ online=false;assert.equal((await (await request('warnings.json?v=3')).json()).up
 assert.equal(await request('api/private'),undefined);assert.equal(await request('https://push.example.test/subscription'),undefined);assert.equal(stored.size,1);
 online=true;mode='ok';const compressed=await request('traffic/national-alerts.json.gz?v=1');assert.equal(compressed.status,200);const gzKey=[...stored.keys()].find(k=>k.endsWith('traffic/national-alerts.json.gz'));assert.ok(gzKey);mode='bad';const restored=await request('traffic/national-alerts.json.gz?v=2');assert.equal(JSON.parse(require('node:zlib').gunzipSync(Buffer.from(await restored.arrayBuffer())).toString()).sourceTime,'original-feed');
 mode='ok';await request('traffic/route-archive.json.gz?v=1');const archiveKey=[...stored.keys()].find(k=>k.endsWith('traffic/route-archive.json.gz'));assert.ok(archiveKey);mode='bad';const restoredArchive=await request('traffic/route-archive.json.gz?v=2');assert.equal(JSON.parse(require('node:zlib').gunzipSync(Buffer.from(await restoredArchive.arrayBuffer())).toString()).sourceTime,'original-feed');
-console.log('PASS offline retains timestamp, retains on HTTP503, rejects malformed replacement, excludes APIs and third-party endpoints');
+// The root URL renders index.html. It must not overwrite lage.html offline.
+online=true;mode='ok';
+sandbox.fetch=async req=>{const path=new URL(req.url||req,origin).pathname;return new Response(path.endsWith('/lage.html')?'LAGE':'START',{headers:{'content-type':'text/html'}})};
+assert.equal(await (await request('lage.html')).text(),'LAGE');
+assert.equal(await (await request('./')).text(),'START');
+online=false;sandbox.fetch=async()=>{throw Error('offline')};
+assert.equal(await (await request('lage.html')).text(),'LAGE','root must not overwrite the offline situation view');
+assert.equal(await (await request('./')).text(),'START','offline root must retain the start page');
+assert.equal(await (await request('index.html')).text(),'START','root and index must share the same archive');
+assert.equal(await (await request('./?home=1')).text(),'START','query variants must reuse the root archive');
+console.log('PASS offline root/index identity and separate situation view; original timestamps, HTTP503/malformed retention, API/third-party exclusion');
 })().catch(e=>{console.error(e);process.exit(1)});

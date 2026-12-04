@@ -3,6 +3,8 @@ import concurrent.futures, datetime as dt, json, math, pathlib, sys, urllib.requ
 from xml.etree import ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 URLS = {
+ 'cert-bund': ('cert-bund.json', 'https://wid.cert-bund.de/content/public/securityAdvisory/rss'),
+ 'pegel-maxau': ('pegel-maxau.json', 'https://pegelonline.wsv.de/webservices/rest-api/v2/stations/MAXAU/W/currentmeasurement.json'),
  'nina-national': ('nina-national.json', 'https://warnung.bund.de/api31/mowas/mapData.json'),
  'nina': ('warnings.json', 'https://warnung.bund.de/api31/dashboard/082120000000.json'),
  'dwd': ('germany.json', 'https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json'),
@@ -24,6 +26,9 @@ def atomic(name, data):
  tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8');tmp.replace(p)
 
 def parse(kind, raw):
+ if kind in ('cert-bund','pegel-maxau'):
+  from additional_sources import cert,water
+  return (cert if kind=='cert-bund' else water)(raw)
  source_time=None
  if kind=='gdacs' and raw.decode('utf-8-sig').lstrip().startswith('<'):
   from gdacs_rss import parse as parse_gdacs

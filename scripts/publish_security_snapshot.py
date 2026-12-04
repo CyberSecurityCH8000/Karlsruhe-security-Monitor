@@ -9,7 +9,7 @@ import os, pathlib, subprocess, tempfile
 FILES = ('warnings.json','germany.json','global-disasters.json','travel-updates.json',
          'cert-bund.json','pegel-maxau.json','source-status.json','cyber-warnings.json','demonstrations.json','nina-national.json')
 NODE_TESTS = ('check-js.cjs','test-sw.cjs','test-kvv-sw.cjs','test-monitor-status.cjs',
-              'test-push.cjs','test-kvv-events.cjs','test-kvv-subscriptions.cjs',
+              'test-additional-sources-ui.cjs','test-push.cjs','test-kvv-events.cjs','test-kvv-subscriptions.cjs',
               'test-location.cjs','test-nina-ui.cjs','test-construction.cjs',
               'test-construction-ui.cjs','test-kvv-ui.cjs','test-route-archive.cjs',
               'test-route-archive-ui.cjs','test-traffic-alerts-ui.cjs')

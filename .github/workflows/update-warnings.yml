@@ -18,6 +18,7 @@ on:
       - 'construction-model.js'
       - 'construction-layer.js'
       - 'monitor-status.js'
+      - 'additional-sources.js'
       - 'lage.html'
       - 'index.html'
       - 'tests/**'
@@ -43,6 +44,7 @@ jobs:
           node tests/test-sw.cjs
           node tests/test-kvv-sw.cjs
           node tests/test-monitor-status.cjs
+          node tests/test-additional-sources-ui.cjs
           node tests/test-push.cjs
           node tests/test-kvv-events.cjs
           node tests/test-kvv-subscriptions.cjs

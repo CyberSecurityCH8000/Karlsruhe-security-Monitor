@@ -17,7 +17,7 @@ Die angegebenen automatisierten Tests liefen im Reparaturlauf vom 04.12. gegen02
 | 9 | Feuerwehr | Lücke | Öffentliche NINA-/Polizeihinweise und Quellenlinks vorhanden. | Kein vollständiger automatisierter Feuerwehr-Einsatzfeed. |
 | 10 | Gefahrstoffe | Teilbelegt | Amtliche CAP-/NINA-Inhalte und Originalgeometrien können übernommen werden. | Kein gesonderter vollständiger Gefahrstofffeed; tatsächlicher Ereignis-E2E offen. |
 | 11 | Evakuierungen | Teilbelegt | Amtliche CAP-/NINA-Originaltexte werden ohne erfundene Lage übernommen. | Keine vollständige Evakuierungsabdeckung oder aktuelle Entwarnung daraus ableiten. |
-| 12 | Hochwasser | Lücke | DWD-/NINA-Hinweise nutzbar. | Eigenständige LHP-/HVZ-Pegel- und Hochwasserintegration nicht nachgewiesen. |
+| 12 | Hochwasser | Lücke | 04.12.14:00-Lauf: WSV-Rohmesswert Maxau tatsächlich abgerufen und in index/lage geprüft; Zeit-/Fehler-/Offlineerhalt im tatsächlichen Modul getestet. | Nur ein Pegel, keine integrierten amtlichen HVZ-Warnungen oder deutschlandweite Pegelabdeckung. Hardware-E2E offen. |
 | 13 | KVV-Verkehrsticker | Teilbelegt | Vollständige Originaldetails, Archiv, Deduplikation, Linienfilter; tests/test_kvv.py und tests/test-kvv-ui.cjs; Browsernachweis 04.12.01:55. | Keine vollständigen Echtzeitverspätungen. |
 | 14 | Linie 4 und Waldstadt | Teilbelegt | Offizielle regionale Originalprüfung, Waldstadt-/4-/31-Filter und Bus31-Details praktisch geprüft. | Keine erfundenen Fahrwege; aktive aktuelle öffentliche Fahrplantafel noch offen. |
 | 15 | Verspätungen ab 5 Minuten | Lücke | Soll/Prognose werden getrennt behandelt; private Matching-Tests vorhanden. | Keine nachgewiesene aktuelle öffentliche ≥5-Minuten-Datenintegration für Linie4/Waldstadt. |
@@ -26,7 +26,7 @@ Die angegebenen automatisierten Tests liefen im Reparaturlauf vom 04.12. gegen02
 | 18 | Wasserausfälle | Lücke | Nur veröffentlichte amtliche Hinweise/Quellen. | Kein vollständiger automatisierter Versorger-Ausfallfeed. |
 | 19 | Telekommunikationsausfälle | Lücke | Nur veröffentlichte amtliche Hinweise/Quellen. | Kein vollständiger validierter Betreiber-Ausfallfeed. |
 | 20 | Cyberwarnungen CISA | Teilbelegt | KEV-Parser, Schema-/Quellenzeitprüfung, Fehlererhalt; tests/test_feeds.py und gespeicherter Quellenstatus. | KEV-Katalog ist kein Nachweis lokaler Vorfälle; Katalogalter separat prüfen. |
-| 21 | BSI und CERT-Bund | Lücke | Quellenhinweise vorhanden. | Keine vollständig getestete lokale BSI-/CERT-Datenpipeline als Erfolg ausgegeben. |
+| 21 | BSI und CERT-Bund | Lücke | 04.12.14:00-Lauf: WID-RSS tatsächlich geparst, Quellenzeit/Originallinks in beiden öffentlichen UIs nachgewiesen; neue UI-Regression und vorhandener CI47330550179. | WID-Teilfeed, kein vollständiger BSI-/BITS-/Herstellerimport oder lokaler Vorfallsnachweis. Hardware-/Hintergrund-E2E offen. |
 | 22 | Demonstrationen deutschlandweit | Lücke | Amtlicher Berliner Teilimport, Datum/Originalquelle/Deduplikation; tests/test_demonstrations.py. | Keine deutschlandweite Abdeckung; Ankündigung ist keine Gefahr. Ohne Geometrie keine Punkte. |
 | 23 | Straßenkarte | Teilbelegt | Bestehende Leaflet-Karte, gemeinsame Navigation; Desktopnachweise im Reparaturprotokoll. | Keine vollständige Mobilgeräte-/Offline-Kachel-Abnahme. |
 | 24 | Satellitenkarte | Teilbelegt | Vorhandene externe Kartenebene im Desktop geprüft. | Keine Livebilder; externe Verfügbarkeit/Lizenzen und Offline-Lücken beachten. |

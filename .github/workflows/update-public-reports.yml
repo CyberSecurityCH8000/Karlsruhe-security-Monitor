@@ -18,7 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Re-run recovery must operate on the latest main, not the historical trigger SHA.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: KVV-Parser vor dem Datenabruf prüfen
         run: python3 -m unittest discover -s tests -p test_kvv.py -v
       - name: Öffentliche Meldungen laden
@@ -35,7 +38,11 @@ jobs:
             done
             git commit -m "Update public police and transit reports"
             for attempt in 1 2 3 4 5; do
-              git pull --rebase origin main
+              if ! git pull --rebase origin main; then
+                git rebase --abort || true
+                echo "Concurrent data publication conflict; refusing to overwrite newer data" >&2
+                exit 1
+              fi
               if git push origin HEAD:main; then
                 exit 0
               fi

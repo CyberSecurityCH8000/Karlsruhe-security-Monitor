@@ -13,5 +13,6 @@ wall=Date.parse('2026-12-04T15:02:30Z');reply=structuredClone(production);reply.
 reply=structuredClone(production);await reload();let release;reply=()=>new Promise(r=>release=r);const old=reload();await settle();reply=structuredClone(production);reply.items[0].direction='Latest';await reload();release(production);await old;a.match(text(body),/Latest/);
 reply=structuredClone(production);reply.sourceTime='2026-12-04T15:02:17Z';await reload();a.match(status.textContent,/bleibt erhalten/);a.match(text(body),/Latest/);
 for(const f of ['index.html','lage.html'])a.match(fs.readFileSync(f,'utf8'),/src="\.\/kvv-departures.js"/);for(const n of ['kvv-departures.js','kvv-departures.json'])a.ok(fs.readFileSync('sw.js','utf8').includes(n));
+const source=fs.readFileSync('kvv-departures.js','utf8');a.match(source,/credentials:'omit'/);a.match(source,/redirect:'error'/);a.match(source,/signal:AbortSignal.timeout\(10000\)/);a.match(source,/function parseBoard/);a.match(source,/data-server-now/);a.match(source,/ka-kvv-live/);
 console.log('PASS actual KVV departures UI: predictions vs schedule, cancellation, >=5 filter, 12 malformed cases, age expiry, offline/error last-good, replay/race guards, text-only rendering, both views and SW; simulated DOM, not device E2E.');
 })().catch(e=>{console.error(e);process.exit(1)});

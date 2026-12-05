@@ -59,7 +59,7 @@ function validate(d){
   const url=link.href;if(!official(url))throw Error('EFA origin');
   const r=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
   if(!r.ok||!official(r.url)||!(r.headers.get('content-type')||'').toLowerCase().includes('text/html'))throw Error('EFA response');
-  return parseBoard(await r.text(),url,new Date().toISOString());
+  return parseBoard(await r.text(),url,new Date(Date.now()).toISOString());
  }
  function announceLive(d){
   if(typeof window==='undefined'||typeof CustomEvent==='undefined')return;

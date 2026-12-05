@@ -14,5 +14,38 @@ reply=structuredClone(production);await reload();let release;reply=()=>new Promi
 reply=structuredClone(production);reply.sourceTime='2026-12-04T15:02:17Z';await reload();a.match(status.textContent,/bleibt erhalten/);a.match(text(body),/Latest/);
 for(const f of ['index.html','lage.html'])a.match(fs.readFileSync(f,'utf8'),/src="\.\/kvv-departures.js"/);for(const n of ['kvv-departures.js','kvv-departures.json'])a.ok(fs.readFileSync('sw.js','utf8').includes(n));
 const source=fs.readFileSync('kvv-departures.js','utf8');a.match(source,/credentials:'omit'/);a.match(source,/redirect:'error'/);a.match(source,/signal:AbortSignal.timeout\(10000\)/);a.match(source,/function parseBoard/);a.match(source,/data-server-now/);a.match(source,/ka-kvv-live/);
+
+ // Exercise the new live path through the real production refresh function.
+ // This fixture represents the DOM structure of the inspected operator response.
+ wall=Date.parse('2026-12-04T15:02:30Z');
+ let operatorTime='2026-12-04T16:02:18',liveEvents=[],directCalls=0,archiveCalls=0;
+ const tn=t=>({nodeType:3,textContent:t});
+ const values={'date':'20261204','stop':'7000408','rtime':'2026120416.0017.00','realtime-id':'s26-kvv-21004-R-E.277'};
+ const fields={
+ '.std3_dm-time:not(.std3_realtime-column)':{textContent:'16:11'},
+ '.std3_realtime-column':{textContent:'16:17'},
+ '.std3_mot-label':{childNodes:[{nodeType:1,textContent:'Straßenbahn ',classList:{contains:k=>k==='std3_sr-only'}},tn('4')]},
+ '.std3_dm-mot-info':{childNodes:[{nodeType:1,textContent:'4'},tn('Oberreut'),{nodeType:1,textContent:'Gleis 1'}]},
+ '.std3_secFont':{textContent:'Gleis 1'}
+ };
+ const boardRow={getAttribute:k=>k==='data-server-now'?operatorTime:values[k.slice(5)]??null,querySelectorAll:s=>fields[s]?[fields[s]]:[],querySelector:()=>null};
+ sandbox.DOMParser=class{parseFromString(){return{querySelectorAll:s=>s==='.std3_departure-line'?[boardRow]:[]}}};
+ sandbox.crypto=require('node:crypto').webcrypto;sandbox.TextEncoder=TextEncoder;sandbox.AbortSignal=AbortSignal;
+ sandbox.CustomEvent=class{constructor(type,opts){this.type=type;this.detail=opts.detail}};
+ sandbox.window={dispatchEvent:e=>liveEvents.push(e)};
+ sandbox.fetch=async (url,options)=>{
+  if(String(url).startsWith('https://projekte.kvv-efa.de/')){
+   directCalls++;a.equal(options.credentials,'omit');a.equal(options.redirect,'error');
+   return{ok:true,url,headers:{get:()=> 'text/html'},text:async()=>'<html>fixture</html>'};
+  }
+  archiveCalls++;return{ok:true,json:async()=>structuredClone(production)};
+ };
+ await reload();
+ a.equal(directCalls,1);a.equal(archiveCalls,0);a.match(status.textContent,/Direkt vom KVV/);a.match(text(body),/\+6 Min/);a.equal(liveEvents.at(-1).detail.sourceTime,'2026-12-04T15:02:18.000Z');
+ operatorTime='2026-12-04T15:02:18';await reload();
+ a.equal(directCalls,2);a.equal(archiveCalls,1);a.equal(liveEvents.at(-1).detail,null);a.match(status.textContent,/ARCHIVSTAND/);
+ operatorTime='2026-12-04T16:02:18';await reload();a.match(status.textContent,/Direkt vom KVV/);
+ console.log('PASS direct KVV path: operator DOM fields, Berlin time, calculated delay, actual live refresh, stale-source rejection and archive fallback (simulated DOM).');
+
 console.log('PASS actual KVV departures UI: predictions vs schedule, cancellation, >=5 filter, 12 malformed cases, age expiry, offline/error last-good, replay/race guards, text-only rendering, both views and SW; simulated DOM, not device E2E.');
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: KVV-Parser vor dem Datenabruf prüfen
@@ -45,6 +45,21 @@ jobs:
             exit 1
           fi
 
+      - name: Veröffentlichte Verkehrsdaten prüfen
+        if: always() && steps.feeds.outcome != 'skipped' && steps.feeds.outcome != ''
+        run: |
+          git fetch origin main
+          git show origin/main:kvv-source-status.json > /tmp/ka-kvv-status.json
+          python3 - <<'PY'
+          import json, datetime as dt, sys
+          with open('/tmp/ka-kvv-status.json') as f:
+              data = json.load(f)
+          stamp = dt.datetime.fromisoformat(data['lastSuccessfulAt'].replace('Z','+00:00'))
+          age = (dt.datetime.now(dt.timezone.utc)-stamp).total_seconds()
+          print(f'KVV published source age: {age:.0f}s')
+          if data.get('ok') is not True or data.get('partial') is not False or not -300 <= age <= 900:
+              sys.exit('KVV publication not verified as fresh and complete')
+          PY
       - name: Quellenfehler melden
         if: steps.feeds.outcome == 'failure'
         run: exit 1

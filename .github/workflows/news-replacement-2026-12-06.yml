@@ -1,0 +1,70 @@
+name: Publish one-time security news replacement 2026-12-06
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/news-replacement-2026-12-06.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render free offline replacement
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y espeak ffmpeg fonts-lato python3-pil
+          mkdir -p medien
+          if test -s medien/security-news-ersatz-2026-12-06.mp4; then exit 0; fi
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image,ImageDraw,ImageFont
+          from pathlib import Path
+          import subprocess as sp,tempfile
+          out=Path('medien/security-news-ersatz-2026-12-06.mp4').resolve()
+          p=Path(tempfile.mkdtemp())
+          scenes=[
+          ('01 | CYBERLAGE','Phishing zur Weihnachtszeit','Gefälschte Paket- und Zahlungsnachrichten','Nicht auf Links in unerwarteten Nachrichten klicken.','Guten Tag und willkommen zur heutigen Ersatzausgabe der Karlsruhe Security News. Das Bundesamt für Sicherheit in der Informationstechnik warnt vor gefälschten Paket- und Zahlungsnachrichten in der Adventszeit.','BSI-Pressemitteilung, 2. Dezember 2026'),
+          ('02 | SOFORTMASSNAHMEN','Updates vor den Feiertagen','Windows • Android • iPhone • Browser','Automatische Sicherheitsupdates aktivieren.','Öffnen Sie Sendungsverfolgung und Onlinebanking direkt über die offizielle App. Installieren Sie verfügbare Sicherheitsupdates auf Computern, Smartphones und Routern. Aktivieren Sie automatische Updates.','Cybersicherheitsagentur Baden-Württemberg'),
+          ('03 | DATENSICHERHEIT','Konten und Daten schützen','Zwei-Faktor-Anmeldung • Datensicherung','Backups getrennt vom Gerät aufbewahren.','Schützen Sie wichtige Konten mit einer Zwei-Faktor-Anmeldung. Erstellen Sie eine getrennte Datensicherung und prüfen Sie, ob diese wiederhergestellt werden kann.','Allgemeine Schutzempfehlung'),
+          ('04 | ABSCHLUSS','Sicher durch den Advent','Verdächtige Nachrichten? Ruhe bewahren.','Bei Datendiebstahl sofort Zugangsdaten ändern.','Wenn Sie Zugangsdaten auf einer gefälschten Seite eingegeben haben, ändern Sie diese umgehend. Informieren Sie bei Zahlungsdaten auch Ihre Bank. Wir wünschen Ihnen einen sicheren zweiten Advent.','Karlsruhe Security News • 06.12.2026')]
+          F=lambda n,b='Regular':ImageFont.truetype('/usr/share/fonts/truetype/lato/Lato-'+b+'.ttf',n)
+          def run(a): sp.run(a,check=True,stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+          for i,(k,t,sub,tip,speech,source) in enumerate(scenes):
+              im=Image.new('RGB',(1280,720),'#101d2d');d=ImageDraw.Draw(im)
+              for y in range(720): d.line((0,y,1280,y),fill=(12+y//45,25+y//32,41+y//22))
+              d.rectangle((0,0,1280,9),fill='#d5b66d')
+              d.text((68,38),'KARLSRUHE / SECURITY NEWS',font=F(29,'Bold'),fill='#e8cc8d')
+              d.text((1010,39),'06.12.2026',font=F(26,'Bold'),fill='white')
+              d.line((68,94,1212,94),fill='#536478',width=2)
+              d.text((70,132),k,font=F(27,'Bold'),fill='#e8cc8d')
+              d.text((68,202),t,font=F(60,'Heavy'),fill='white')
+              d.text((70,302),sub,font=F(34),fill='#d1dfed')
+              d.rounded_rectangle((70,394,1210,487),radius=13,fill='#20374d',outline='#bda268',width=2)
+              d.text((94,420),tip,font=F(33,'Bold'),fill='white')
+              d.text((70,539),source,font=F(21),fill='#aebccd')
+              d.line((70,587,1210,587),fill='#536478',width=2)
+              d.text((70,615),'TECHNISCHE ERSATZAUSGABE • SYNTHETISCHE SPRACHAUSGABE',font=F(21,'Bold'),fill='#e8cc8d')
+              d.text((70,654),'Julia-Avatar derzeit nicht verfügbar',font=F(22),fill='#bac7d3')
+              im.save(p/f'news{i}.png')
+              run(['espeak','-v','de+f3','-s','155','-w',str(p/f'news{i}.wav'),speech])
+              run(['ffmpeg','-y','-loop','1','-framerate','25','-i',str(p/f'news{i}.png'),'-i',str(p/f'news{i}.wav'),'-af','apad=pad_dur=0.35','-shortest','-c:v','libx264','-preset','veryfast','-tune','stillimage','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k',str(p/f'news{i}.mp4')])
+          (p/'concat.txt').write_text('\n'.join("file 'news%d.mp4'"%i for i in range(len(scenes))))
+          run(['ffmpeg','-y','-f','concat','-safe','0','-i',str(p/'concat.txt'),'-c','copy','-movflags','+faststart',str(out)])
+          import json
+          v=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration:stream=codec_type,width,height','-of','json',str(out)]))
+          assert 40<float(v['format']['duration'])<=60 and any(s['codec_type']=='audio' for s in v['streams']) and any(s.get('width')==1280 and s.get('height')==720 for s in v['streams'])
+          PY
+      - name: Publish only replacement media
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Karlsruhe Security News"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add medien/security-news-ersatz-2026-12-06.mp4
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish 6 December security news replacement video"
+          git pull --rebase origin main
+          git push origin HEAD:main

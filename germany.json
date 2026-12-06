@@ -46,6 +46,15 @@
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
     },
     {
+      "district": "901059001",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Schleswig-Flensburg - Binnenland",
+      "level": 2,
+      "start": 1796594400000,
+      "end": 1796634000000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
       "district": "901059002",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Schleswig-Flensburg - Küste",
@@ -101,30 +110,12 @@
     },
     {
       "district": "115083000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Börde",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "115083000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Börde",
       "level": 2,
       "start": 1796554800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
-    },
-    {
-      "district": "103360000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Uelzen",
-      "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "103360000",
@@ -145,13 +136,22 @@
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
     },
     {
-      "district": "103359000",
+      "district": "108135000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Stade",
+      "region": "Kreis Heidenheim",
       "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108135000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Heidenheim",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "103359000",
@@ -170,6 +170,24 @@
       "start": 1796569200000,
       "end": 1796641200000,
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
+    },
+    {
+      "district": "108136000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Ostalbkreis",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108136000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Ostalbkreis",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "103402000",
@@ -299,15 +317,6 @@
     },
     {
       "district": "101053000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Herzogtum Lauenburg",
-      "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "101053000",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Herzogtum Lauenburg",
       "level": 2,
@@ -335,12 +344,12 @@
     },
     {
       "district": "103355000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Lüneburg",
       "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
+      "start": 1796554800000,
+      "end": 1796583600000,
+      "description": "Es tritt leichter Frost bis -1 °C auf."
     },
     {
       "district": "103355000",
@@ -350,15 +359,6 @@
       "start": 1796569020000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
-    },
-    {
-      "district": "103355000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Lüneburg",
-      "level": 2,
-      "start": 1796554800000,
-      "end": 1796583600000,
-      "description": "Es tritt leichter Frost bis -1 °C auf."
     },
     {
       "district": "116067000",
@@ -551,15 +551,6 @@
     },
     {
       "district": "103353000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Harburg",
-      "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "103353000",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Harburg",
       "level": 2,
@@ -586,33 +577,6 @@
       "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
     },
     {
-      "district": "907235999",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Trier-Saarburg und Stadt Trier",
-      "level": 2,
-      "start": 1796572800000,
-      "end": 1796634000000,
-      "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
-    },
-    {
-      "district": "107233000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Vulkaneifel",
-      "level": 2,
-      "start": 1796572800000,
-      "end": 1796634000000,
-      "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
-    },
-    {
-      "district": "115090000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Stendal",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
       "district": "115090000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Stendal",
@@ -629,6 +593,24 @@
       "start": 1796576400000,
       "end": 1796619600000,
       "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "907235999",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Trier-Saarburg und Stadt Trier",
+      "level": 2,
+      "start": 1796572800000,
+      "end": 1796634000000,
+      "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
+    },
+    {
+      "district": "107233000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Vulkaneifel",
+      "level": 2,
+      "start": 1796572800000,
+      "end": 1796634000000,
+      "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
     },
     {
       "district": "107318000",
@@ -776,15 +758,6 @@
     },
     {
       "district": "112064000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Märkisch-Oderland",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "112064000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Märkisch-Oderland",
       "level": 2,
@@ -820,15 +793,6 @@
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
     },
     {
-      "district": "109374000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Neustadt a.d. Waldnaab",
-      "level": 2,
-      "start": 1796569200000,
-      "end": 1796641200000,
-      "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
-    },
-    {
       "district": "115089000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Salzlandkreis",
@@ -838,13 +802,13 @@
       "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
-      "district": "112063000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Havelland",
+      "district": "109374000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Neustadt a.d. Waldnaab",
       "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
+      "start": 1796569200000,
+      "end": 1796641200000,
+      "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
     },
     {
       "district": "112063000",
@@ -872,15 +836,6 @@
       "start": 1796573220000,
       "end": 1796634000000,
       "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "103354000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Lüchow-Dannenberg",
-      "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "103354000",
@@ -974,15 +929,6 @@
     },
     {
       "district": "112060000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Barnim",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "112060000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Barnim",
       "level": 2,
@@ -1018,15 +964,6 @@
       "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
     },
     {
-      "district": "109372000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Cham",
-      "level": 2,
-      "start": 1796569200000,
-      "end": 1796641200000,
-      "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
-    },
-    {
       "district": "115091000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Wittenberg",
@@ -1036,22 +973,13 @@
       "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
-      "district": "101004000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Stadt Neumünster",
-      "level": 2,
-      "start": 1796570100000,
-      "end": 1796634000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "101004000",
+      "district": "109372000",
       "title": "Amtliche WARNUNG vor FROST",
-      "region": "Stadt Neumünster",
+      "region": "Kreis Cham",
       "level": 2,
-      "start": 1796580000000,
-      "end": 1796612400000,
-      "description": "Es tritt leichter Frost bis -1 °C auf."
+      "start": 1796569200000,
+      "end": 1796641200000,
+      "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
     },
     {
       "district": "112061000",
@@ -1079,6 +1007,24 @@
       "start": 1796590800000,
       "end": 1796626800000,
       "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "101004000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Stadt Neumünster",
+      "level": 2,
+      "start": 1796570100000,
+      "end": 1796634000000,
+      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "101004000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Stadt Neumünster",
+      "level": 2,
+      "start": 1796580000000,
+      "end": 1796612400000,
+      "description": "Es tritt leichter Frost bis -1 °C auf."
     },
     {
       "district": "105316000",
@@ -1163,15 +1109,6 @@
     },
     {
       "district": "913073001",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Vorpommern-Rügen - Binnenland",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913073001",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Vorpommern-Rügen - Binnenland",
       "level": 2,
@@ -1190,30 +1127,12 @@
     },
     {
       "district": "913073002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Vorpommern-Rügen - Küste",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913073002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Vorpommern-Rügen - Küste",
       "level": 2,
       "start": 1796554800000,
       "end": 1796583600000,
       "description": "Es tritt leichter Frost um -1 °C auf."
-    },
-    {
-      "district": "913073003",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Vorpommern-Rügen - Insel Rügen",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "913073003",
@@ -1387,6 +1306,24 @@
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
     },
     {
+      "district": "908425999",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Alb-Donau-Kreis und Stadt Ulm",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "908425999",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Alb-Donau-Kreis und Stadt Ulm",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
       "district": "109273000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Kelheim",
@@ -1460,30 +1397,12 @@
     },
     {
       "district": "913074001",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Nordwestmecklenburg - Binnenland",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913074001",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Nordwestmecklenburg - Binnenland",
       "level": 2,
       "start": 1796554800000,
       "end": 1796583600000,
       "description": "Es tritt leichter Frost um -1 °C auf."
-    },
-    {
-      "district": "913074002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Nordwestmecklenburg - Küste",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "913074002",
@@ -1568,29 +1487,20 @@
     },
     {
       "district": "913076001",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Ludwigslust-Parchim - West",
       "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
+      "start": 1796554800000,
+      "end": 1796634000000,
+      "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
       "district": "913076001",
-      "title": "Amtliche WARNUNG vor FROST",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Ludwigslust-Parchim - West",
       "level": 2,
-      "start": 1796554800000,
-      "end": 1796634000000,
-      "description": "Es tritt leichter Frost um -2 °C auf."
-    },
-    {
-      "district": "913076002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Ludwigslust-Parchim - Ost",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
+      "start": 1796576400000,
+      "end": 1796598000000,
       "description": "Es besteht Glättegefahr."
     },
     {
@@ -1603,12 +1513,12 @@
       "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
-      "district": "913075004",
+      "district": "913076002",
       "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Vorpommern-Greifswald - Küste Süd",
+      "region": "Kreis Ludwigslust-Parchim - Ost",
       "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
+      "start": 1796576400000,
+      "end": 1796598000000,
       "description": "Es besteht Glättegefahr."
     },
     {
@@ -1619,6 +1529,15 @@
       "start": 1796554800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "913075004",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Vorpommern-Greifswald - Küste Süd",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "903461001",
@@ -1649,15 +1568,6 @@
     },
     {
       "district": "913075001",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Vorpommern-Greifswald - Binnenland Nord",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913075001",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Vorpommern-Greifswald - Binnenland Nord",
       "level": 2,
@@ -1667,30 +1577,12 @@
     },
     {
       "district": "913075002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Vorpommern-Greifswald - Küste Nord",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913075002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Vorpommern-Greifswald - Küste Nord",
       "level": 2,
       "start": 1796554800000,
       "end": 1796583600000,
       "description": "Es tritt leichter Frost um -1 °C auf."
-    },
-    {
-      "district": "913075003",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Vorpommern-Greifswald - Binnenland Süd",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "913075003",
@@ -1700,6 +1592,15 @@
       "start": 1796554800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "913075003",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Vorpommern-Greifswald - Binnenland Süd",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "105354000",
@@ -1736,6 +1637,24 @@
       "start": 1796569200000,
       "end": 1796641200000,
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
+    },
+    {
+      "district": "108425000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Alb-Donau-Kreis und Stadt Ulm",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108425000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Alb-Donau-Kreis und Stadt Ulm",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "107232000",
@@ -1898,6 +1817,24 @@
       "start": 1796569200000,
       "end": 1796641200000,
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
+    },
+    {
+      "district": "108417000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Zollernalbkreis",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108417000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Zollernalbkreis",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109577000",
@@ -2116,15 +2053,6 @@
       "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
     },
     {
-      "district": "914524001",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Zwickau - Tiefland",
-      "level": 2,
-      "start": 1796554800000,
-      "end": 1796641200000,
-      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
-    },
-    {
       "district": "109276000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Regen",
@@ -2134,13 +2062,13 @@
       "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
     },
     {
-      "district": "103256000",
+      "district": "914524001",
       "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Nienburg (Weser)",
+      "region": "Kreis Zwickau - Tiefland",
       "level": 2,
-      "start": 1796569020000,
-      "end": 1796634000000,
-      "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
+      "start": 1796554800000,
+      "end": 1796641200000,
+      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
     },
     {
       "district": "106414000",
@@ -2150,6 +2078,15 @@
       "start": 1796572800000,
       "end": 1796634000000,
       "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
+    },
+    {
+      "district": "103256000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Nienburg (Weser)",
+      "level": 2,
+      "start": 1796569020000,
+      "end": 1796634000000,
+      "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
     },
     {
       "district": "107141000",
@@ -2180,15 +2117,6 @@
     },
     {
       "district": "913072001",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Rostock - Binnenland Nord",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913072001",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Rostock - Binnenland Nord",
       "level": 2,
@@ -2207,15 +2135,6 @@
     },
     {
       "district": "913072002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Rostock - Küste",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913072002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Rostock - Küste",
       "level": 2,
@@ -2231,15 +2150,6 @@
       "start": 1796572800000,
       "end": 1796634000000,
       "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
-    },
-    {
-      "district": "913072003",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Rostock - Binnenland Süd",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "913072003",
@@ -2270,21 +2180,21 @@
     },
     {
       "district": "115081000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Altmarkkreis Salzwedel",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "115081000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Altmarkkreis Salzwedel",
       "level": 2,
       "start": 1796554800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "115081000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Altmarkkreis Salzwedel",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "114612000",
@@ -2294,15 +2204,6 @@
       "start": 1796554800000,
       "end": 1796641200000,
       "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
-    },
-    {
-      "district": "913071001",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Mecklenburgische Seenplatte - Nord",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "913071001",
@@ -2324,21 +2225,39 @@
     },
     {
       "district": "913071002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Mecklenburgische Seenplatte - West",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913071002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Mecklenburgische Seenplatte - West",
       "level": 2,
       "start": 1796554800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "913071002",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Mecklenburgische Seenplatte - West",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "913071003",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Mecklenburgische Seenplatte - Südost",
+      "level": 2,
+      "start": 1796554800000,
+      "end": 1796634000000,
+      "description": "Es tritt leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "913071003",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Mecklenburgische Seenplatte - Südost",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "110043000",
@@ -2359,36 +2278,9 @@
       "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf."
     },
     {
-      "district": "913071003",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Mecklenburgische Seenplatte - Südost",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913071003",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Mecklenburgische Seenplatte - Südost",
-      "level": 2,
-      "start": 1796554800000,
-      "end": 1796634000000,
-      "description": "Es tritt leichter Frost um -2 °C auf."
-    },
-    {
       "district": "914523002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Vogtlandkreis - Bergland",
-      "level": 2,
-      "start": 1796554800000,
-      "end": 1796641200000,
-      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
-    },
-    {
-      "district": "914523001",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Vogtlandkreis - Tiefland",
       "level": 2,
       "start": 1796554800000,
       "end": 1796641200000,
@@ -2402,6 +2294,15 @@
       "start": 1796569200000,
       "end": 1796641200000,
       "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
+    },
+    {
+      "district": "914523001",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Vogtlandkreis - Tiefland",
+      "level": 2,
+      "start": 1796554800000,
+      "end": 1796641200000,
+      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
     },
     {
       "district": "107311000",
@@ -2656,6 +2557,24 @@
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
     },
     {
+      "district": "108116000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Esslingen",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108116000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Esslingen",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
       "district": "107134000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Birkenfeld",
@@ -2710,6 +2629,24 @@
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
     },
     {
+      "district": "108415000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Reutlingen",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108415000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Reutlingen",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
       "district": "109473000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis und Stadt Coburg",
@@ -2753,6 +2690,24 @@
       "start": 1796569200000,
       "end": 1796641200000,
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
+    },
+    {
+      "district": "108117000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Göppingen",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108117000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Göppingen",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796637600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "107135000",
@@ -3016,15 +2971,6 @@
       "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
     },
     {
-      "district": "116051000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Stadt Erfurt",
-      "level": 2,
-      "start": 1796554800000,
-      "end": 1796641200000,
-      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
-    },
-    {
       "district": "909472999",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis und Stadt Bayreuth",
@@ -3032,6 +2978,15 @@
       "start": 1796569200000,
       "end": 1796641200000,
       "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
+    },
+    {
+      "district": "116051000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Stadt Erfurt",
+      "level": 2,
+      "start": 1796554800000,
+      "end": 1796641200000,
+      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
     },
     {
       "district": "907340999",
@@ -3287,21 +3242,21 @@
     },
     {
       "district": "112068000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Ostprignitz-Ruppin",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "112068000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Ostprignitz-Ruppin",
       "level": 2,
       "start": 1796554800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "112068000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Ostprignitz-Ruppin",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "103241000",
@@ -3394,20 +3349,20 @@
       "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
-      "district": "103454000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Emsland",
-      "level": 2,
-      "start": 1796573220000,
-      "end": 1796634000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
       "district": "903352002",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Cuxhaven - Küste",
       "level": 2,
       "start": 1796570100000,
+      "end": 1796634000000,
+      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "103454000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Emsland",
+      "level": 2,
+      "start": 1796573220000,
       "end": 1796634000000,
       "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3457,15 +3412,6 @@
       "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
     },
     {
-      "district": "914628002",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Sächsische Schweiz-Osterzgebirge - westelbisches Bergland",
-      "level": 2,
-      "start": 1796554800000,
-      "end": 1796641200000,
-      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
-    },
-    {
       "district": "112069000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Potsdam-Mittelmark",
@@ -3491,6 +3437,15 @@
       "start": 1796590800000,
       "end": 1796626800000,
       "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "914628002",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Sächsische Schweiz-Osterzgebirge - westelbisches Bergland",
+      "level": 2,
+      "start": 1796554800000,
+      "end": 1796641200000,
+      "description": "Es tritt leichter Frost bis -3 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte um -5 °C."
     },
     {
       "district": "914628003",
@@ -3602,15 +3557,6 @@
     },
     {
       "district": "113003000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Hansestadt Rostock",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "113003000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Hansestadt Rostock",
       "level": 2,
@@ -3626,15 +3572,6 @@
       "start": 1796572800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
-    },
-    {
-      "district": "112065000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Oberhavel",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "112065000",
@@ -3734,15 +3671,6 @@
       "start": 1796569200000,
       "end": 1796641200000,
       "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf."
-    },
-    {
-      "district": "113004000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Stadt Schwerin",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "113004000",
@@ -3854,15 +3782,6 @@
     },
     {
       "district": "101062000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Stormarn",
-      "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "101062000",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Stormarn",
       "level": 2,
@@ -3943,21 +3862,12 @@
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
     },
     {
-      "district": "109472000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis und Stadt Bayreuth",
-      "level": 2,
-      "start": 1796569200000,
-      "end": 1796641200000,
-      "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
-    },
-    {
-      "district": "112073000",
+      "district": "901054001",
       "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Uckermark",
+      "region": "Kreis Nordfriesland - Binnenland",
       "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
+      "start": 1796594400000,
+      "end": 1796634000000,
       "description": "Es besteht Glättegefahr."
     },
     {
@@ -3970,6 +3880,24 @@
       "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
+      "district": "112073000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Uckermark",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "109472000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis und Stadt Bayreuth",
+      "level": 2,
+      "start": 1796569200000,
+      "end": 1796641200000,
+      "description": "Es tritt mäßiger Frost zwischen -3 °C und -8 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -10 °C."
+    },
+    {
       "district": "901054002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Nordfriesland - Küste",
@@ -3977,6 +3905,15 @@
       "start": 1796572260000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
+    },
+    {
+      "district": "901054002",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Nordfriesland - Küste",
+      "level": 2,
+      "start": 1796594400000,
+      "end": 1796634000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "106434000",
@@ -4016,15 +3953,6 @@
     },
     {
       "district": "102000000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Hansestadt Hamburg",
-      "level": 2,
-      "start": 1796565600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "102000000",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Hansestadt Hamburg",
       "level": 2,
@@ -4042,15 +3970,6 @@
       "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
     },
     {
-      "district": "108225000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Neckar-Odenwald-Kreis",
-      "level": 2,
-      "start": 1796569200000,
-      "end": 1796641200000,
-      "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
-    },
-    {
       "district": "105111000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Stadt Düsseldorf",
@@ -4058,6 +3977,15 @@
       "start": 1796572800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
+    },
+    {
+      "district": "108225000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Neckar-Odenwald-Kreis",
+      "level": 2,
+      "start": 1796569200000,
+      "end": 1796641200000,
+      "description": "Es tritt mäßiger Frost zwischen -5 °C und -8 °C auf."
     },
     {
       "district": "109471000",
@@ -4231,6 +4159,15 @@
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
     },
     {
+      "district": "901051001",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Dithmarschen - Binnenland",
+      "level": 2,
+      "start": 1796594400000,
+      "end": 1796634000000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
       "district": "901051002",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Dithmarschen - Küste",
@@ -4247,6 +4184,15 @@
       "start": 1796572260000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost zwischen 0 °C und -3 °C auf."
+    },
+    {
+      "district": "901051002",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Dithmarschen - Küste",
+      "level": 2,
+      "start": 1796594400000,
+      "end": 1796634000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "106437000",
@@ -4295,21 +4241,21 @@
     },
     {
       "district": "112070000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Prignitz",
-      "level": 2,
-      "start": 1796547600000,
-      "end": 1796576400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "112070000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Prignitz",
       "level": 2,
       "start": 1796554800000,
       "end": 1796634000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "112070000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Prignitz",
+      "level": 2,
+      "start": 1796576400000,
+      "end": 1796598000000,
+      "description": "Es besteht Glättegefahr."
     },
     {
       "district": "906432999",
@@ -4411,9 +4357,9 @@
       "description": "Es tritt mäßiger Frost zwischen -2 °C und -6 °C auf."
     }
   ],
-  "sourceTime": 1796573842000,
+  "sourceTime": 1796576397000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-06T16:20:15.188071+00:00",
-  "retrievedAt": "2026-12-06T16:20:15.188071+00:00",
+  "updated_at": "2026-12-06T17:00:24.958741+00:00",
+  "retrievedAt": "2026-12-06T17:00:24.958741+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

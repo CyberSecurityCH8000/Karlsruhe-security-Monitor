@@ -205,7 +205,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:12.419755+00:00",
+      "retrievedAt": "2026-12-06T06:40:14.288691+00:00",
       "channels": [
         "mowas"
       ]
@@ -383,7 +383,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:12.409999+00:00",
+      "retrievedAt": "2026-12-06T06:40:14.275814+00:00",
       "channels": [
         "mowas"
       ]
@@ -453,7 +453,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:12.400408+00:00",
+      "retrievedAt": "2026-12-06T06:40:14.292661+00:00",
       "channels": [
         "mowas"
       ]
@@ -759,7 +759,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:12.415067+00:00",
+      "retrievedAt": "2026-12-06T06:40:14.281490+00:00",
       "channels": [
         "mowas"
       ]
@@ -841,7 +841,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:12.628097+00:00",
+      "retrievedAt": "2026-12-06T06:40:14.185985+00:00",
       "channels": [
         "mowas"
       ]
@@ -935,7 +935,97 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:12.260162+00:00",
+      "retrievedAt": "2026-12-06T06:40:14.183924+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-NI-GOE-W264-20261206-000",
+      "title": "Eingeschränkte Trinkwasserversorgung - Calsowstraße Hainholzweg",
+      "description": "Aufgrund eines Wasserrohrbruches ist die Trinkwasserversorgung im Bereich Calsowstraße, Hainholzweg und den Nebenstraßen eingeschränkt.",
+      "instruction": "Informieren Sie sich, zum Beispiel im Radio. Wählen Sie nur in Notfällen den Notruf 110 (Polizei) und 112 (Feuerwehr). Bei Fragen wenden Sie sich an die Störungshotline der Stadtwerke Göttingen 0551301333",
+      "sourceTime": "2026-12-06T06:35:55+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Calsowstraße Hainholzweg"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-NI-GOE-W264-20261206-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-NI-GOE-W264-20261206-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    9.9445,
+                    51.5305
+                  ],
+                  [
+                    9.9445,
+                    51.5334
+                  ],
+                  [
+                    9.9484,
+                    51.534
+                  ],
+                  [
+                    9.952,
+                    51.5342
+                  ],
+                  [
+                    9.9561,
+                    51.5341
+                  ],
+                  [
+                    9.9574,
+                    51.5336
+                  ],
+                  [
+                    9.9571,
+                    51.5325
+                  ],
+                  [
+                    9.956,
+                    51.5317
+                  ],
+                  [
+                    9.9534,
+                    51.531
+                  ],
+                  [
+                    9.9462,
+                    51.5307
+                  ],
+                  [
+                    9.9445,
+                    51.5305
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-NI-GOE-W264-20261206-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-06T06:40:14.968281+00:00",
       "channels": [
         "mowas"
       ]
@@ -1581,7 +1671,185 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:13.121621+00:00",
+      "retrievedAt": "2026-12-06T06:40:14.984847+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-NW-LIP-SE041-20261206-41-000",
+      "title": "Geruchsbelästigung in [Ortsangabe] - Dörentrup/ Humfeld",
+      "description": "Es folgt eine wichtige Information der [Gemeinde Dörentrup]  Durch ein Schadensereignis kommt es im Bereich [Firma Remondis OWL GmbH] zu einer Geruchsbelästigung. Es besteht keine Gesundheitsgefahr.  Halten Sie die Notrufnummern von Feuerwehr und Polizei für Notrufe frei.  Weitere Informationen erhalten Sie im Internet unter [Internetadresse eintragen] oder unter [Rufnummer Gefahrentelefon eintragen] oder bei [Radiosender eintragen].",
+      "instruction": "Es besteht keine Gefahr. Schließen Sie vorsorglich Fenster und Türen.",
+      "sourceTime": "2026-12-06T07:20:10+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Dörentrup/ Humfeld"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-NW-LIP-SE041-20261206-41-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-NW-LIP-SE041-20261206-41-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    9.0298,
+                    52.0276
+                  ],
+                  [
+                    9.0298,
+                    52.0285
+                  ],
+                  [
+                    9.0301,
+                    52.0293
+                  ],
+                  [
+                    9.0307,
+                    52.0302
+                  ],
+                  [
+                    9.0315,
+                    52.0309
+                  ],
+                  [
+                    9.0325,
+                    52.0316
+                  ],
+                  [
+                    9.0337,
+                    52.0321
+                  ],
+                  [
+                    9.0351,
+                    52.0324
+                  ],
+                  [
+                    9.0365,
+                    52.0326
+                  ],
+                  [
+                    9.038,
+                    52.0326
+                  ],
+                  [
+                    9.0394,
+                    52.0324
+                  ],
+                  [
+                    9.0408,
+                    52.0321
+                  ],
+                  [
+                    9.042,
+                    52.0316
+                  ],
+                  [
+                    9.043,
+                    52.0309
+                  ],
+                  [
+                    9.0438,
+                    52.0302
+                  ],
+                  [
+                    9.0444,
+                    52.0293
+                  ],
+                  [
+                    9.0447,
+                    52.0285
+                  ],
+                  [
+                    9.0447,
+                    52.0276
+                  ],
+                  [
+                    9.0444,
+                    52.0267
+                  ],
+                  [
+                    9.0438,
+                    52.0258
+                  ],
+                  [
+                    9.043,
+                    52.0251
+                  ],
+                  [
+                    9.042,
+                    52.0244
+                  ],
+                  [
+                    9.0408,
+                    52.0239
+                  ],
+                  [
+                    9.0394,
+                    52.0236
+                  ],
+                  [
+                    9.038,
+                    52.0234
+                  ],
+                  [
+                    9.0365,
+                    52.0234
+                  ],
+                  [
+                    9.0351,
+                    52.0236
+                  ],
+                  [
+                    9.0337,
+                    52.0239
+                  ],
+                  [
+                    9.0325,
+                    52.0244
+                  ],
+                  [
+                    9.0315,
+                    52.0251
+                  ],
+                  [
+                    9.0307,
+                    52.0258
+                  ],
+                  [
+                    9.0301,
+                    52.0267
+                  ],
+                  [
+                    9.0298,
+                    52.0276
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-NW-LIP-SE041-20261206-41-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-06T06:40:15.049084+00:00",
       "channels": [
         "mowas"
       ]
@@ -1807,7 +2075,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:13.268637+00:00",
+      "retrievedAt": "2026-12-06T06:40:15.074086+00:00",
       "channels": [
         "mowas"
       ]
@@ -2125,7 +2393,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-06T05:25:13.430204+00:00",
+      "retrievedAt": "2026-12-06T06:40:15.205018+00:00",
       "channels": [
         "mowas"
       ]
@@ -16820,23 +17088,23 @@
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 9,
-      "retrievedAt": "2026-12-06T05:25:11.131471+00:00"
+      "count": 11,
+      "retrievedAt": "2026-12-06T06:40:11.848184+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-06T05:25:11.131471+00:00"
+      "retrievedAt": "2026-12-06T06:40:11.848184+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-06T05:25:11.131471+00:00"
+      "retrievedAt": "2026-12-06T06:40:11.848184+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-06T05:25:11.131471+00:00"
+      "retrievedAt": "2026-12-06T06:40:11.848184+00:00"
     }
   },
   "sourceTime": null,
@@ -16844,7 +17112,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-06T05:25:13.878390+00:00",
-  "retrievedAt": "2026-12-06T05:25:13.878390+00:00",
+  "updated_at": "2026-12-06T06:40:15.602205+00:00",
+  "retrievedAt": "2026-12-06T06:40:15.602205+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm');let n=0;
 for(const f of ['index.html','lage.html'])for(const m of fs.readFileSync(f,'utf8').matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)){new vm.Script(m[1],{filename:f});n++}
-for(const f of ['kvv-departures.js','utility-publications.js','additional-sources.js','sw.js','monitor-status.js','device-location.js','nina-national.js','kvv-panel.js','traffic-alerts.js','construction-model.js','construction-layer.js'])new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});
+for(const f of ['mannheim-netz.js','mannheim-verkehr.js','kvv-departures.js','utility-publications.js','additional-sources.js','sw.js','monitor-status.js','device-location.js','nina-national.js','kvv-panel.js','traffic-alerts.js','construction-model.js','construction-layer.js'])new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});
 console.log(`PASS ${n} inline scripts + service worker/status syntax`);
 
 
@@ -42,3 +42,9 @@ console.log(`PASS ${n} inline scripts + service worker/status syntax`);
 
 // Run the deterministic GDACS selection tests in the existing CI syntax-check step.
 require('node:child_process').execFileSync(process.execPath,['tests/test-gdacs-push.mjs'],{stdio:'inherit'});
+
+// Synthetic VRN geodata regression: source CRS, independent geometry parts, regional filter.
+const vrn=require('../mannheim-netz.js'),assert=require('node:assert/strict');
+const stops={type:'FeatureCollection',crs:{properties:{name:'urn:ogc:def:crs:EPSG::3857'}},features:[{type:'Feature',properties:{stopname:'Mannheim, Hauptbahnhof',globalid:'de:08222:2417'},geometry:{type:'Point',coordinates:[942869,6356660]}},{type:'Feature',properties:{stopname:'Außerhalb'},geometry:{type:'Point',coordinates:[0,0]}}]};
+const points=vrn.normalize(stops,'stops');assert.equal(points.features.length,1);assert.ok(Math.abs(points.features[0].geometry.coordinates[0]-8.47)<.02);assert.ok(Math.abs(points.features[0].geometry.coordinates[1]-49.48)<.02);
+const lines={type:'FeatureCollection',features:[{type:'Feature',properties:{linie:'Test'},geometry:{type:'MultiLineString',coordinates:[[[8.4,49.4],[8.5,49.5]],[[8.55,49.55],[8.6,49.6]]]}}]};assert.equal(vrn.normalize(lines,'lines').features[0].geometry.coordinates.length,2);assert.throws(()=>vrn.normalize({...stops,crs:{properties:{name:'unknown'}}},'stops'));assert.throws(()=>vrn.normalize({type:'FeatureCollection',features:[]},'lines'));console.log('PASS VRN map fixture tests');

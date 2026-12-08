@@ -2611,24 +2611,6 @@
       "description": "Es tritt leichter Frost zwischen -1 °C und -4 °C auf."
     },
     {
-      "district": "109181000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Landsberg am Lech",
-      "level": 2,
-      "start": 1796720400000,
-      "end": 1796792400000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "109181000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Landsberg am Lech",
-      "level": 2,
-      "start": 1796749200000,
-      "end": 1796806800000,
-      "description": "Es tritt leichter Frost bis -1 °C auf."
-    },
-    {
       "district": "109672000",
       "title": "Amtliche WARNUNG vor MARKANTER GLÄTTE",
       "region": "Kreis Bad Kissingen",
@@ -2650,6 +2632,24 @@
       "district": "109672000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Bad Kissingen",
+      "level": 2,
+      "start": 1796749200000,
+      "end": 1796806800000,
+      "description": "Es tritt leichter Frost bis -1 °C auf."
+    },
+    {
+      "district": "109181000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Landsberg am Lech",
+      "level": 2,
+      "start": 1796720400000,
+      "end": 1796792400000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "109181000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Landsberg am Lech",
       "level": 2,
       "start": 1796749200000,
       "end": 1796806800000,
@@ -5090,8 +5090,8 @@
       "title": "Amtliche WARNUNG vor MARKANTER GLÄTTE",
       "region": "Kreis Main-Spessart",
       "level": 3,
-      "start": 1796727600000,
-      "end": 1796799600000,
+      "start": 1796713200000,
+      "end": 1796770800000,
       "description": "Es besteht erhöhte Glättegefahr durch gefrierenden Regen."
     },
     {
@@ -5099,8 +5099,8 @@
       "title": "Amtliche WARNUNG vor MARKANTER GLÄTTE",
       "region": "Kreis Main-Spessart",
       "level": 3,
-      "start": 1796713200000,
-      "end": 1796770800000,
+      "start": 1796727600000,
+      "end": 1796799600000,
       "description": "Es besteht erhöhte Glättegefahr durch gefrierenden Regen."
     },
     {
@@ -8398,9 +8398,9 @@
       "description": "Es tritt leichter Frost zwischen 0 °C und -4 °C auf."
     }
   ],
-  "sourceTime": 1796735379000,
+  "sourceTime": 1796737234000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-08T13:15:39.313615+00:00",
-  "retrievedAt": "2026-12-08T13:15:39.313615+00:00",
+  "updated_at": "2026-12-08T13:50:18.471481+00:00",
+  "retrievedAt": "2026-12-08T13:50:18.471481+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

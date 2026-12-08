@@ -48,15 +48,35 @@ with zipfile.ZipFile(io.BytesIO(get(url,250000000))) as z:
         lat,lon=float(p['shape_pt_lat']),float(p['shape_pt_lon'])
         if not (-90<=lat<=90 and -180<=lon<=180): raise ValueError('coordinates')
         shapes[p['shape_id']].append((int(p['shape_pt_sequence']),[round(lon,5),round(lat,5)]))
-    features=[]
+    # Simplify display geometry only, retaining the original endpoints and route IDs.
+    # Tolerance 0.00006 degrees (roughly 4–7 m in this region).
+    def simplify(points, tolerance=0.00006):
+        if len(points)<3: return points
+        keep={0,len(points)-1}; stack=[(0,len(points)-1)]; tol2=tolerance*tolerance
+        while stack:
+            a,b=stack.pop(); x,y=points[a]; dx=points[b][0]-x; dy=points[b][1]-y; length=dx*dx+dy*dy
+            best=tol2; idx=None
+            for i in range(a+1,b):
+                px,py=points[i]; t=max(0,min(1,((px-x)*dx+(py-y)*dy)/length)) if length else 0
+                dist=(px-x-t*dx)**2+(py-y-t*dy)**2
+                if dist>best: best=dist; idx=i
+            if idx is not None: keep.add(idx); stack.extend(((a,idx),(idx,b)))
+        return [points[i] for i in sorted(keep)]
+    features=[]; seen=set()
     for sid,points in shapes.items():
         coords=[p for _,p in sorted(points)]
         if len(coords)<2: continue
+        coords=simplify(coords)
+        signature=tuple(map(tuple,coords))
         for rid in sorted(associations[sid]):
+            key=(rid,signature)
+            if key in seen: continue
+            seen.add(key)
             r=routes[rid]; features.append({'type':'Feature','geometry':{'type':'LineString','coordinates':coords},'properties':{'route_id':rid,'name':r['name'],'kind':r['kind']}})
     if not (routes and stops and features) or len(routes)>10000 or len(stops)>50000 or len(features)>30000: raise ValueError('incomplete or excessive network')
-    data=dict(source='VVS',license='CC BY 4.0',checked_service_date=today,retrieved_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),routes=list(routes.values()),stops=stops,features=features)
+    data=dict(source='VVS',license='CC BY 4.0',checked_service_date=today,geometry_tolerance_degrees=0.00006,retrieved_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),routes=list(routes.values()),stops=stops,features=features)
     out=json.dumps(data,ensure_ascii=False,separators=(',',':'))
-    if len(out.encode())>30000000: raise ValueError('snapshot exceeds limit')
+    print('Snapshot bytes:',len(out.encode()),flush=True)
+    if len(out.encode())>30000000: raise ValueError('snapshot exceeds limit after display geometry simplification')
     path=pathlib.Path('stuttgart-netz.json'); tmp=path.with_suffix('.tmp');tmp.write_text(out,encoding='utf-8');tmp.replace(path)
     print(f'{len(routes)} routes, {len(stops)} stops, {len(features)} shapes')

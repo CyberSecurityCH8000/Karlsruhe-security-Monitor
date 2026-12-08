@@ -1,0 +1,58 @@
+name: Deutschlandweite Verkehrsmeldungen aktualisieren
+on:
+  schedule:
+    - cron: '6,21,36,51 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/national-traffic.yml'
+      - 'scripts/refresh_national_traffic.py'
+permissions:
+  contents: write
+concurrency:
+  group: national-traffic-publish
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GTFS realtime bindings
+        run: python -m pip install 'gtfs-realtime-bindings==1.0.0'
+      - name: Fetch and verify fresh upstream data
+        run: python scripts/refresh_national_traffic.py
+      - name: Publish verified snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add traffic/national-alerts.json.gz
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh verified nationwide transport alerts"
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 2))
+          done
+          exit 1
+      - name: Verify published source timestamp
+        run: |
+          git fetch origin main
+          git show origin/main:traffic/national-alerts.json.gz > /tmp/alerts.gz
+          python - <<'PY'
+          import gzip, json, datetime as dt
+          with gzip.open('/tmp/alerts.gz','rt') as f: d=json.load(f)
+          for key in ('sourceTime','retrievedAt'):
+              age=(dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(d[key].replace('Z','+00:00'))).total_seconds()
+              print(key, age)
+              if not -60 <= age <= 1800: raise SystemExit('Published snapshot stale or future')
+          PY

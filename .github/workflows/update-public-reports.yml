@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: karlsruhe-monitor-data-publish
+  group: karlsruhe-monitor-traffic-publish
   cancel-in-progress: false
 jobs:
   update:

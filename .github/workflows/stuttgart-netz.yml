@@ -1,8 +1,13 @@
 name: Stuttgart VVS Soll-Netz
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stuttgart-netz.yml'
+      - 'scripts/update-stuttgart-netz.py'
   schedule:
-    - cron: '21 3 * * *'
+    - cron: '21 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -14,7 +19,14 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/update-stuttgart-netz.py
+      - name: Validate code and refresh stale or absent snapshot
+        run: |
+          python3 -m py_compile scripts/update-stuttgart-netz.py
+          if python3 -c 'import json,datetime; d=json.load(open("stuttgart-netz.json")); assert d["source"]=="VVS" and d["routes"] and d["stops"] and d["features"]; assert 0 <= (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(d["retrieved_at"])).total_seconds() < 23*3600'; then
+            echo "Valid daily snapshot already present"
+          else
+            python3 scripts/update-stuttgart-netz.py
+          fi
       - name: Publish validated snapshot
         run: |
           git config user.name "github-actions[bot]"

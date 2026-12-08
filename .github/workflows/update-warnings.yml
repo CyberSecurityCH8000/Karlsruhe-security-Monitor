@@ -28,7 +28,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: karlsruhe-monitor-data-publish
+  group: karlsruhe-monitor-security-publish
   cancel-in-progress: false
 jobs:
   update:

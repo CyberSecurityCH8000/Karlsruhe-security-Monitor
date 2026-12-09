@@ -1,44 +1,44 @@
 {
   "warnings": [
     {
-      "id": "dwd.2.49.0.0.276.0.DWD.PVW.1796814000000.274cd6ac-f8a2-4f3d-bce1-6bb3a5a6bd85.MUL",
+      "id": "dwd.2.49.0.0.276.0.DWD.PVW.1796819340000.fa0f79d5-e4da-411a-a759-63c2eceef640.MUL",
       "payload": {
         "version": 23,
         "type": "ALERT",
-        "id": "dwd.2.49.0.0.276.0.DWD.PVW.1796814000000.274cd6ac-f8a2-4f3d-bce1-6bb3a5a6bd85.MUL",
-        "hash": "d9831d735c1900ebe44f33b5204070d331db4ddfdcb05be4b622e448f7e65b09",
+        "id": "dwd.2.49.0.0.276.0.DWD.PVW.1796819340000.fa0f79d5-e4da-411a-a759-63c2eceef640.MUL",
+        "hash": "b6b34f56ac39ba610edae20699f55cdb6965e1520eca152432f073be998c1df7",
         "data": {
-          "headline": "Amtliche WARNUNG vor MARKANTER GLÄTTE",
+          "headline": "AUFHEBUNG der WARNUNG vor MARKANTER GLÄTTE",
           "provider": "DWD",
           "severity": "Moderate",
           "urgency": "Immediate",
-          "msgType": "Update",
+          "msgType": "Cancel",
           "area": {
             "type": "ZGEM",
-            "data": "10773,10780+24,10835+3,10840,10847+11,10864,10866+1,10869,10877+4,10887+2,10891,10899+2,10948,10950+1,10956+7,10997+2,11002+8,11037+1,11041+17"
+            "data": "10773,10780+24,10835+3,10840,10847+11,10864,10866+1,10869,10877+4,10887+2,10891,10899+2,10948,10950+1,10957+1,10960,10997+1,11002+1,11047,11049+3,11057+1"
           },
           "valid": true
         }
       },
       "i18nTitle": {
-        "de": "Amtliche WARNUNG vor MARKANTER GLÄTTE",
-        "en": "Official WARNING of SIGNIFICANT ICY SURFACES",
-        "ar": "تحذير رسمي من خطر كبير من الانزلاق",
-        "es": "AVISO oficial por MARCADAS SUPERFICIES RESBALADIZAS",
-        "fr": "ALERTE officielle d'INTEMPÉRIES pour VERGLAS MARQUÉ",
-        "pl": "Oficjalne OSTRZEŻENIE METEOROLOGICZNE (2. STOPNIA) przed ZNACZNYM OBLODZENIEM",
-        "ru": "Официальное метеорологическое предупреждение (уровень 2): Значительный Гололедица",
-        "tr": "BUZLU YÜZEYLERE karşı resmi UYARI"
+        "de": "AUFHEBUNG der WARNUNG vor MARKANTER GLÄTTE",
+        "en": "Cancellation of Official WARNING of SIGNIFICANT ICY SURFACES",
+        "ar": "إلغاء تحذير رسمي من خطر كبير من الانزلاق",
+        "es": "Cancelación de AVISO oficial por MARCADAS SUPERFICIES RESBALADIZAS",
+        "fr": "Annulation de ALERTE officielle d'INTEMPÉRIES pour VERGLAS MARQUÉ",
+        "pl": "Anulowanie Oficjalne OSTRZEŻENIE METEOROLOGICZNE (2. STOPNIA) przed ZNACZNYM OBLODZENIEM",
+        "ru": "Отмена Официальное метеорологическое предупреждение (уровень 2): Значительный Гололедица",
+        "tr": "İptali BUZLU YÜZEYLERE karşı resmi UYARI"
       },
-      "sent": "2026-12-09T11:59:11+01:00",
+      "sent": "2026-12-09T13:28:15+01:00",
       "onset": "2026-12-09T06:00:00+01:00",
-      "expires": "2026-12-09T14:00:00+01:00",
-      "effective": "2026-12-09T12:00:00+01:00"
+      "expires": "2026-12-09T13:29:00+01:00",
+      "effective": "2026-12-09T13:29:00+01:00"
     }
   ],
   "sourceTime": null,
   "scope": "Karlsruhe (ARS 082120000000), keine bundesweite NINA-Abdeckung",
-  "updated_at": "2026-12-09T11:50:12.634635+00:00",
-  "retrievedAt": "2026-12-09T11:50:12.634635+00:00",
+  "updated_at": "2026-12-09T12:30:51.133745+00:00",
+  "retrievedAt": "2026-12-09T12:30:51.133745+00:00",
   "source": "https://warnung.bund.de/api31/dashboard/082120000000.json"
 }

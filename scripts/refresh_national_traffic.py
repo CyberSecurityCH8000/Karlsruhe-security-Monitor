@@ -1,6 +1,7 @@
 """Publish a verified GTFS-DE ServiceAlerts snapshot; never renew stale data."""
 import datetime as dt
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,7 @@ from google.transit import gtfs_realtime_pb2 as pb
 URL = "https://realtime.gtfs.de/realtime-free.pb"
 DOC = "https://www.gtfs.de/de/realtime/"
 OUT = Path("traffic/national-alerts.json.gz")
+STATUS = Path("traffic/national-source-status.json")
 MODES = {0:"Tram", 1:"U-Bahn", 2:"Zug", 3:"Bus", 5:"Tram", 6:"Unbekannt", 7:"Unbekannt", 11:"Bus", 12:"Zug"}
 
 def iso(timestamp):
@@ -81,6 +83,16 @@ def main():
     tmp=OUT.with_suffix(".tmp")
     tmp.write_bytes(gzip.compress(data,mtime=0))
     os.replace(tmp,OUT)
+    # This small, same-publication-group sidecar is for pg_net's JSON-only
+    # watchdog. Its clocks come from the validated feed, never a heartbeat.
+    status = {"schemaVersion":1,"sourceTime":snapshot["sourceTime"],
+        "retrievedAt":snapshot["retrievedAt"],"items":len(snapshot["items"]),
+        "sha256":hashlib.sha256(OUT.read_bytes()).hexdigest(),
+        "snapshot":"traffic/national-alerts.json.gz",
+        "verification":"decoded-gzip-at-publish; watchdog checks metadata only"}
+    tmp_status = STATUS.with_suffix(".tmp")
+    tmp_status.write_text(json.dumps(status,separators=(",",":")),encoding="utf-8")
+    os.replace(tmp_status,STATUS)
     print(f"Verified source {snapshot['sourceTime']}; {len(snapshot['items'])} alerts")
 
 if __name__=="__main__":

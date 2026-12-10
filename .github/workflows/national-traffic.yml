@@ -8,6 +8,8 @@ on:
     paths:
       - '.github/workflows/national-traffic.yml'
       - 'scripts/refresh_national_traffic.py'
+      - 'tests/test_national_metadata.py'
+      - 'tests/test_national_watchdog_publication.py'
 permissions:
   contents: write
 concurrency:
@@ -27,7 +29,7 @@ jobs:
       - name: Install GTFS realtime bindings
         run: python -m pip install 'gtfs-realtime-bindings==1.0.0'
       - name: Fetch and verify fresh upstream data
-        run: python -m unittest discover -s tests -p test_national_watchdog_publication.py -v
+        run: python -m unittest discover -s tests -p 'test_national_*.py' -v
       - name: Fetch current upstream feed
         run: python scripts/refresh_national_traffic.py
       - name: Publish verified snapshot

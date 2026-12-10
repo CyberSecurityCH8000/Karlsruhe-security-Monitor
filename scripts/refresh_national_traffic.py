@@ -4,6 +4,8 @@ import gzip
 import hashlib
 import json
 import os
+import re
+from html import unescape
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -30,6 +32,19 @@ def mode_for(n):
     if 400 <= n < 500 or 500 <= n < 600: return "U-Bahn"
     return "Unbekannt"
 
+def is_metadata_only(title, description):
+    # GTFS-RT ServiceAlerts also carry attribution and vehicle amenities.
+    # Exclude only recognised metadata; never infer that an unknown alert is safe.
+    def plain(s):
+        return ' '.join(unescape(re.sub(r'<[^>]*>', ' ', s)).casefold().split())
+    title, description = plain(title), plain(description)
+    text = title+' '+description
+    if re.search(r'ausf[aä]ll|entf[aä]ll|sperr|st[oö]r|umleit|versp[aä]t|ersatzverkehr|unterbrech|defekt|nicht verf[uü]gbar|außer betrieb', text):
+        return False
+    def known(s):
+        return not s or s.startswith('echtzeitdaten aufbereitet von gtfs.de') or bool(re.fullmatch(r'(?:linie [^:]+: )?(?:wlan verf[uü]gbar|klimaanlage|rollstuhlgeeignet|niederflur(?:bus)?(?:, f[uü]r rollstuhlfahrer geeignet)?|solobus|gelenkbus|stadtbahn|bus)', s))
+    return known(title) and known(description)
+
 def build(feed, now):
     if not feed.IsInitialized() or not feed.header.HasField("timestamp"):
         raise ValueError("Missing or invalid GTFS-RT header")
@@ -46,6 +61,7 @@ def build(feed, now):
         seen.add(entity.id)
         title, description = translation(a.header_text), translation(a.description_text)
         if not (title or description): continue
+        if is_metadata_only(title, description): continue
         periods = [{"start":iso(p.start) if p.HasField("start") else None, "end":iso(p.end) if p.HasField("end") else None} for p in a.active_period]
         if any(p["start"] and p["end"] and p["start"]>p["end"] for p in periods):
             raise ValueError("Invalid alert period")

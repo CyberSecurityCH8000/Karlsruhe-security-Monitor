@@ -34,6 +34,7 @@ const source=fs.readFileSync('kvv-departures.js','utf8');a.match(source,/credent
  sandbox.CustomEvent=class{constructor(type,opts){this.type=type;this.detail=opts.detail}};
  sandbox.window={dispatchEvent:e=>liveEvents.push(e)};
  sandbox.fetch=async (url,options)=>{
+  if(String(url).includes('supabase.co/'))throw Error('server fixture unavailable');
   if(String(url).startsWith('https://projekte.kvv-efa.de/')){
    directCalls++;a.equal(options.credentials,'omit');a.equal(options.redirect,'error');
    return{ok:true,url,headers:{get:()=> 'text/html'},text:async()=>'<html>fixture</html>'};
@@ -45,6 +46,16 @@ const source=fs.readFileSync('kvv-departures.js','utf8');a.match(source,/credent
  operatorTime='2026-12-04T15:02:18';await reload();
  a.equal(directCalls,2);a.equal(archiveCalls,1);a.equal(liveEvents.at(-1).detail,null);a.match(status.textContent,/ARCHIVSTAND/);
  operatorTime='2026-12-04T16:02:18';await reload();a.match(status.textContent,/Direkt vom KVV/);
+
+ // Exercise the new server path through the same refresh and UI, with synthetic fixtures.
+ let serverCalls=0;const board=structuredClone(production);
+ sandbox.fetch=async(url,options)=>{if(String(url).includes('supabase.co/')){serverCalls++;a.equal(options.credentials,'omit');a.equal(options.redirect,'error');return {ok:true,url,json:async()=>[{id:'kvv:7000408',result:'ok',checked_at:production.retrievedAt,retrieved_at:production.retrievedAt,payload:structuredClone(board)}]}}throw Error('Fallback blocked in fixture')};
+ await reload();a.match(status.textContent,/Serverabruf vom KVV/);a.match(text(body),/\+6 Min/);a.equal(serverCalls,1);
+ wall+=180001;await reload();a.match(status.textContent,/ARCHIVSTAND/);a.match(text(body),/Historischer Stand/);
+ sandbox.navigator.onLine=false;events.offline();a.match(status.textContent,/OFFLINEARCHIV/);
+ sandbox.navigator.onLine=true;wall=Date.parse('2026-12-04T15:02:30Z');await reload();a.match(status.textContent,/Serverabruf vom KVV/);
+ board.items[1].delayMinutes=0;await reload();a.match(status.textContent,/bleibt erhalten/);a.match(text(body),/\+6 Min/);
+ console.log('PASS server cache path: genuine schema validation, current data, calculated delay, expiry, offline/invalid retention and recovery (simulated requests).');
  console.log('PASS direct KVV path: operator DOM fields, Berlin time, calculated delay, actual live refresh, stale-source rejection and archive fallback (simulated DOM).');
 
 console.log('PASS actual KVV departures UI: predictions vs schedule, cancellation, >=5 filter, 12 malformed cases, age expiry, offline/error last-good, replay/race guards, text-only rendering, both views and SW; simulated DOM, not device E2E.');

@@ -42,7 +42,12 @@ def is_metadata_only(title, description):
     if re.search(r'ausf[aä]ll|entf[aä]ll|sperr|st[oö]r|umleit|versp[aä]t|ersatzverkehr|unterbrech|defekt|nicht verf[uü]gbar|außer betrieb', text):
         return False
     def known(s):
-        amenities = {'stufenloses fahrzeug','wlan','wc','klimaanlage'}
+        amenities = {'stufenloses fahrzeug','wlan','wc','klimaanlage',
+            'niederflurfahrzeug','behindertengerecht','kleinbus',
+            'fahrradmitnahme reservierungspflichtig',
+            'komfort check-in verfügbar - wenn möglich bitte einchecken',
+            'fahrradreservierung unter 030 2970 oder in reisezentren + db agenturen',
+            'deutschlandticket gültig (ohne mitnahmeregelung)','teilstrecke nur 2.kl.'}
         return not s or s.startswith('echtzeitdaten aufbereitet von gtfs.de') or all(part.strip() in amenities for part in s.split(',')) or bool(re.fullmatch(r'(?:linie [^:]+: )?(?:wlan verf[uü]gbar|klimaanlage|rollstuhlgeeignet|niederflur(?:bus)?(?:, f[uü]r rollstuhlfahrer geeignet)?|solobus|gelenkbus|stadtbahn|bus)', s))
     return known(title) and known(description)
 

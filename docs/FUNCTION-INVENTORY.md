@@ -77,3 +77,10 @@ Weitere offene Grenzen: vollständiger Feuerwehr-/Versorgungsausfallfeed,16-Län
 
 
 10.12., 10:45 Uhr: Drei verifizierte rnv-Hinweise in beiden öffentlichen Ansichten und Listenfilter über Beschriftung tatsächlich geprüft (984fbaa, Pages48516221890). Offline-/Fehlererhalt im Serviceworker-Vertragstest und CI bestanden, keine neue Geräteabnahme. GDACS nach einmaligem Wiederanlauf wieder frisch; Berlin-Demonstrationen weiter HTTP429, letzter erfolgreicher Abruf10:20:10. Daher keine vollständige Quellenabnahme trotz erfolgreichem Pages48516633422. Bestehende Julia-MP4 technisch47,852s/720p/AAC geprüft, keine Produktion oder Push. Heutige VVS-Serviceprüfung und VRN-Netzexport bleiben offen. Alle ursprünglichen37Prüfbereiche/13Lücken bleiben erhalten; neue Teilnachweise im Tagesprotokoll.
+
+
+## Neue Teilnachweise 10.12.2026 · 11-Uhr-Prüfung
+
+VVS-Tagesgültigkeitslücke tatsächlich repariert: Kalender-Wochentag und Ausnahmen, aktive referenzierte Fahrten, Berliner Tagesgrenze;7Python-Tests und8Prüfungen der tatsächlichen UI-Funktion bestanden. Frischer öffentlicher Snapshot11:04:58,Verkehrstag20261210,268aktive Kalender/30816Fahrten. Beide UIs zeigen diesen Verkehrstag;Soll-S-Bahnfilter und reale VVS-Geometrien auf Straße/Hybrid visuell geprüft. EFA-BW-iframe tatsächlich gelesen,Stand11:06,S3+10Minuten. Kein Nachweis einer vollständigen unabhängigen Echtzeit-API oder Geräteabnahme. Commits4360d0d/55bde7f.
+
+Nationaler tatsächlicher Metadatenfehler repariert: reine Fahrzeugausstattung und Attribution werden eng gefiltert,unbekannte Hinweise und echte Störungen bleiben erhalten.3neue und4bestehende Python-Tests lokal/CI erfolgreich;öffentlicherGzip/Hash/Uhrennachweis nach Commit75c6280 undPages48522377469. Unabhängiger Watchdog-Dispatch10:50 fürnational/kvv/security mit erfolgreichem Datennachlauf nachgewiesen;Berlin429vorübergehend wiederhergestellt. Archiv-KVVälter3Minuten bleibt ausdrücklich veraltet,auch beiok:true;Browserdirektpfad getrennt. Keine vollständige Hintergrund-KVV-/GPS-/Pushabnahme. Details und verbleibende13Lücken/37Bereiche im docs/master-run-20261210-1100.md,keine kosmetische Hochstufung.

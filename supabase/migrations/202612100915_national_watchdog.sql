@@ -132,8 +132,11 @@ begin
       age:=t-(d->>'sourceTime')::timestamptz;
       if age is null or age<interval '-1 minute' or age>=interval '30 minutes'
          or stamp<t-interval '30 minutes' or stamp>t+interval '1 minute'
-         or d->>'snapshot' IS DISTINCT FROM 'traffic/national-alerts.json.gz'
-         or coalesce(d->>'sha256','') !~ '^[0-9a-f]{64}
+         or (d->>'snapshot') IS DISTINCT FROM 'traffic/national-alerts.json.gz'
+         or coalesce(d->>'sha256','') !~ '^[0-9a-f]{64}$'
+         or jsonb_typeof(d->'items') IS DISTINCT FROM 'number'
+         then errors:=array_append(errors,'national source/metadata stale or invalid'); end if;
+     elsif p.target='security' then
       foreach k in array array['nina','nina-national','dwd','gdacs','travel','cyber','demonstrations','cert-bund','pegel-maxau','utility-publications','kvv-departures'] loop
        s:=d->'sources'->k;
        age:=t-(s->>'lastSuccessfulAt')::timestamptz;
@@ -162,39 +165,7 @@ begin
  end loop;
 end;
 $function$
-
-         or jsonb_typeof(d->'items') IS DISTINCT FROM 'number'
-         then errors:=array_append(errors,'national source/metadata stale or invalid'); end if;
-     elsif p.target='security' then
-      foreach k in array array['nina','nina-national','dwd','gdacs','travel','cyber','demonstrations','cert-bund','pegel-maxau','utility-publications','kvv-departures'] loop
-       s:=d->'sources'->k;
-       age:=t-(s->>'lastSuccessfulAt')::timestamptz;
-       age_limit:=case when k='kvv-departures' then interval '3 minutes' else interval '60 minutes' end;
-       if (s->'ok') is distinct from 'true'::jsonb or age is null or age<interval '-5 minutes' or age>age_limit then errors:=array_append(errors,k); 
-       elsif k='kvv-departures' then
-        age:=t-(s->>'sourceTime')::timestamptz;
-        if age is null or age<interval '-5 minutes' or age>interval '3 minutes' then errors:=array_append(errors,k||':sourceTime'); end if;
-       end if;
-      end loop;
-     else
-      age:=t-(d->>'lastSuccessfulAt')::timestamptz;
-      if (d->'ok') is distinct from 'true'::jsonb or (d->'partial') is distinct from 'false'::jsonb or age is null or age<interval '-5 minutes' or age>interval '60 minutes' then errors:=array_append(errors,'kvv'); end if;
-     end if;
-     update soc_watchdog.probes set checked_at=t,published_at=stamp,result=case when cardinality(errors)=0 then 'ok' else 'stale_or_error' end,detail=array_to_string(errors,', ') where target=p.target;
-    exception when others then
-     update soc_watchdog.probes set checked_at=t,published_at=null,result='error',detail=left(sqlerrm,300) where target=p.target;
-    end;
-   elsif p.requested_at>clock_timestamp()-interval '2 minutes' then continue;
-   else
-    update soc_watchdog.probes set checked_at=clock_timestamp(),published_at=null,result='error',detail='No HTTP response' where target=p.target;
-   end if;
-  end if;
-  endpoint:=case when p.target='security' then 'source-status.json' else 'kvv-source-status.json' end;
-  update soc_watchdog.probes set request_id=net.http_get(url:='https://cybersecuritych8000.github.io/Karlsruhe-security-Monitor/'||endpoint||'?watchdog='||extract(epoch from clock_timestamp())::bigint,headers:='{"Cache-Control":"no-cache"}'::jsonb,timeout_milliseconds:=10000),requested_at=clock_timestamp() where target=p.target;
- end loop;
-end;
-$function$
-
+;
 CREATE OR REPLACE FUNCTION soc_watchdog.recover()
  RETURNS void
  LANGUAGE plpgsql
@@ -256,6 +227,6 @@ BEGIN
  END LOOP;
 END;
 $function$
-
+;
 INSERT INTO soc_watchdog.probes(target) VALUES('national') ON CONFLICT DO NOTHING;
 INSERT INTO soc_watchdog.recovery(target) VALUES('national') ON CONFLICT DO NOTHING;

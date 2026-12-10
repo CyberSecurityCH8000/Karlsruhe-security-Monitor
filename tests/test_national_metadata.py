@@ -13,11 +13,11 @@ except ModuleNotFoundError as e:
 
 class MetadataTests(unittest.TestCase):
     def test_exact_equipment_and_attribution_are_not_disruptions(self):
-        for text in ['Klimaanlage','NIEDERFLUR','Niederflurbus, für Rollstuhlfahrer geeignet','Rollstuhlgeeignet','Solobus','Stadtbahn','Bus','Linie S3: WLAN verfügbar','Echtzeitdaten aufbereitet von GTFS.de, bereitgestellt von DELFI']:
+        for text in ['Klimaanlage','NIEDERFLUR','Niederflurbus, für Rollstuhlfahrer geeignet','Rollstuhlgeeignet','Solobus','Stadtbahn','Bus','Linie S3: WLAN verfügbar','Echtzeitdaten aufbereitet von GTFS.de, bereitgestellt von DELFI','Stufenloses Fahrzeug, Klimaanlage','Stufenloses Fahrzeug, WLAN, WC, Klimaanlage']:
             with self.subTest(text=text):self.assertTrue(module.is_metadata_only(text,text))
 
     def test_equipment_faults_and_real_changes_are_preserved(self):
-        for title,body in [('Klimaanlage','Klimaanlage defekt'),('Niederflur','Aufzug außer Betrieb'),('Bus','Haltestelle entfällt wegen Bauarbeiten'),('WLAN nicht verfügbar',''),('Linie S3: WLAN verfügbar','Fahrt fällt aus'),('Umstieg in Frankfurt(Main)Hbf Richtung Karlsruhe Hbf erforderlich.',''),('Neue Verkehrsführung am Dornbusch','')]:
+        for title,body in [('Klimaanlage','Klimaanlage defekt'),('Niederflur','Aufzug außer Betrieb'),('Bus','Haltestelle entfällt wegen Bauarbeiten'),('WLAN nicht verfügbar',''),('Stufenloses Fahrzeug, WC außer Betrieb',''),('Linie S3: WLAN verfügbar','Fahrt fällt aus'),('Umstieg in Frankfurt(Main)Hbf Richtung Karlsruhe Hbf erforderlich.',''),('Neue Verkehrsführung am Dornbusch','')]:
             with self.subTest(title=title):self.assertFalse(module.is_metadata_only(title,body))
 
     def test_feed_build_uses_filter_and_keeps_source_clocks(self):

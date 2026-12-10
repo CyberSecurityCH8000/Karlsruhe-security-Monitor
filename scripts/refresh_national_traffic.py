@@ -42,7 +42,8 @@ def is_metadata_only(title, description):
     if re.search(r'ausf[aä]ll|entf[aä]ll|sperr|st[oö]r|umleit|versp[aä]t|ersatzverkehr|unterbrech|defekt|nicht verf[uü]gbar|außer betrieb', text):
         return False
     def known(s):
-        return not s or s.startswith('echtzeitdaten aufbereitet von gtfs.de') or bool(re.fullmatch(r'(?:linie [^:]+: )?(?:wlan verf[uü]gbar|klimaanlage|rollstuhlgeeignet|niederflur(?:bus)?(?:, f[uü]r rollstuhlfahrer geeignet)?|solobus|gelenkbus|stadtbahn|bus)', s))
+        amenities = {'stufenloses fahrzeug','wlan','wc','klimaanlage'}
+        return not s or s.startswith('echtzeitdaten aufbereitet von gtfs.de') or all(part.strip() in amenities for part in s.split(',')) or bool(re.fullmatch(r'(?:linie [^:]+: )?(?:wlan verf[uü]gbar|klimaanlage|rollstuhlgeeignet|niederflur(?:bus)?(?:, f[uü]r rollstuhlfahrer geeignet)?|solobus|gelenkbus|stadtbahn|bus)', s))
     return known(title) and known(description)
 
 def build(feed, now):

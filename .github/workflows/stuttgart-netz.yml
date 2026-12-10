@@ -8,6 +8,8 @@ on:
       - 'scripts/update-stuttgart-netz.py'
       - 'scripts/gtfs_service_date.py'
       - 'tests/test_gtfs_service_date.py'
+      - 'stuttgart-verkehr.js'
+      - 'tests/test-vvs-current.cjs'
   schedule:
     - cron: '21 * * * *'
 permissions:
@@ -25,6 +27,7 @@ jobs:
         run: |
           python3 -m py_compile scripts/update-stuttgart-netz.py
           python3 -m unittest discover -s tests -p test_gtfs_service_date.py -v
+          node tests/test-vvs-current.cjs
           if python3 scripts/gtfs_service_date.py stuttgart-netz.json; then
             echo "Valid daily snapshot already present"
           else

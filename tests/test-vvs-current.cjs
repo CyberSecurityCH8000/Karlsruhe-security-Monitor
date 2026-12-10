@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('stuttgart-verkehr.js','utf8');
+const start=source.indexOf('function currentService('),end=source.indexOf('\nfunction render()',start);
+assert(start>=0&&end>start,'actual UI date classifier must exist');
+const current=vm.runInNewContext('('+source.slice(start,end)+')');
+const now=Date.parse('2026-12-10T10:00:00Z');
+const d={checked_service_date:'20261210',retrieved_at:'2026-12-10T09:00:00Z',active_service_count:268,active_trip_count:30816};
+assert.equal(current(d,now),true);
+assert.equal(current({...d,checked_service_date:'20261209'},now),false);
+assert.equal(current({...d,active_trip_count:0},now),false);
+assert.equal(current({...d,active_service_count:true},now),false);
+assert.equal(current({...d,retrieved_at:'2026-12-10T10:01:00Z'},now),false);
+assert.equal(current({...d,retrieved_at:'2026-12-09T11:00:00Z'},now),false);
+assert.equal(current({...d,retrieved_at:'2026-12-10T22:58:00Z'},Date.parse('2026-12-10T23:01:00Z')),false);
+assert.equal(current({...d,checked_service_date:'20261211',retrieved_at:'2026-12-10T23:00:00Z'},Date.parse('2026-12-10T23:01:00Z')),true);
+console.log('PASS 8 actual VVS UI service-day/age assertions');

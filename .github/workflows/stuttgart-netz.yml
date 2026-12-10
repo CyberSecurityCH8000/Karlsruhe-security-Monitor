@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/stuttgart-netz.yml'
       - 'scripts/update-stuttgart-netz.py'
+      - 'scripts/gtfs_service_date.py'
+      - 'tests/test_gtfs_service_date.py'
   schedule:
     - cron: '21 * * * *'
 permissions:
@@ -22,11 +24,13 @@ jobs:
       - name: Validate code and refresh stale or absent snapshot
         run: |
           python3 -m py_compile scripts/update-stuttgart-netz.py
-          if python3 -c 'import json,datetime; d=json.load(open("stuttgart-netz.json")); assert d["source"]=="VVS" and d["routes"] and d["stops"] and d["features"]; assert 0 <= (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(d["retrieved_at"])).total_seconds() < 23*3600'; then
+          python3 -m unittest discover -s tests -p test_gtfs_service_date.py -v
+          if python3 scripts/gtfs_service_date.py stuttgart-netz.json; then
             echo "Valid daily snapshot already present"
           else
             python3 scripts/update-stuttgart-netz.py
           fi
+          python3 scripts/gtfs_service_date.py stuttgart-netz.json
       - name: Publish validated snapshot
         run: |
           git config user.name "github-actions[bot]"

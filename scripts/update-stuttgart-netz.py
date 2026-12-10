@@ -1,5 +1,6 @@
 import csv, io, json, zipfile, urllib.request, urllib.parse, datetime, pathlib, collections, time
 from zoneinfo import ZoneInfo
+from gtfs_service_date import active_services, validate_snapshot
 def get_once(url,limit):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Karlsruhe-Security-Monitor/1.0 (VVS GTFS)'}),timeout=90) as r:
         if urllib.parse.urlsplit(r.geturl()).scheme!='https': raise ValueError('insecure redirect')
@@ -26,12 +27,9 @@ with zipfile.ZipFile(io.BytesIO(get(url,250000000))) as z:
         if t==2 or 100<=t<=199:
             return 's' if (n.startswith('S') and n[1:].strip().isdigit()) or t==109 else 'rail'
         return 'other'
-    today=datetime.datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y%m%d')
-    active=False
-    if 'calendar.txt' in z.namelist():
-        active=any(r['start_date']<=today<=r['end_date'] for r in rows('calendar.txt'))
-    if not active and 'calendar_dates.txt' in z.namelist():
-        active=any(r['date']==today and r['exception_type']=='1' for r in rows('calendar_dates.txt'))
+    service_date=datetime.datetime.now(ZoneInfo('Europe/Berlin')).date()
+    today=service_date.strftime('%Y%m%d')
+    active=active_services(rows,z.namelist(),service_date)
     if not active: raise ValueError('GTFS has no current service date')
     routes={r['route_id']:{'id':r['route_id'],'name':r.get('route_short_name') or r.get('route_long_name') or r['route_id'],'long':r.get('route_long_name',''),'kind':kind(r)} for r in rows('routes.txt')}
     stops=[]
@@ -40,8 +38,11 @@ with zipfile.ZipFile(io.BytesIO(get(url,250000000))) as z:
         except (ValueError,TypeError): continue
         if -90<=lat<=90 and -180<=lon<=180 and s.get('stop_name'): stops.append(dict(name=s['stop_name'],lat=round(lat,5),lon=round(lon,5)))
     associations=collections.defaultdict(set)
+    active_trip_count=0
     for t in rows('trips.txt'):
+        if t.get('service_id') in active and t['route_id'] in routes: active_trip_count+=1
         if t.get('shape_id') and t['route_id'] in routes: associations[t['shape_id']].add(t['route_id'])
+    if not active_trip_count: raise ValueError('GTFS has no active trips for current service date')
     shapes=collections.defaultdict(list)
     for p in rows('shapes.txt'):
         if p['shape_id'] not in associations: continue
@@ -74,7 +75,8 @@ with zipfile.ZipFile(io.BytesIO(get(url,250000000))) as z:
             seen.add(key)
             r=routes[rid]; features.append({'type':'Feature','geometry':{'type':'LineString','coordinates':coords},'properties':{'route_id':rid,'name':r['name'],'kind':r['kind']}})
     if not (routes and stops and features) or len(routes)>10000 or len(stops)>50000 or len(features)>30000: raise ValueError('incomplete or excessive network')
-    data=dict(source='VVS',license='CC BY 4.0',checked_service_date=today,geometry_tolerance_degrees=0.00006,retrieved_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),routes=list(routes.values()),stops=stops,features=features)
+    data=dict(source='VVS',license='CC BY 4.0',checked_service_date=today,active_service_count=len(active),active_trip_count=active_trip_count,geometry_tolerance_degrees=0.00006,retrieved_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),routes=list(routes.values()),stops=stops,features=features)
+    validate_snapshot(data)
     out=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     print('Snapshot bytes:',len(out.encode()),flush=True)
     if len(out.encode())>30000000: raise ValueError('snapshot exceeds limit after display geometry simplification')

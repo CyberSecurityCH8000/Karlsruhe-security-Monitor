@@ -43,7 +43,7 @@ function validate(d){
     if(!row.querySelector('.std3_cancelled')||attr('rtime')!=='NaNNaN')throw Error('EFA cancellation mismatch');
     status='cancelled';
    }else if(current){
-    const encoded=/^(\d{8})(\d{1,2})\.00(\d{0,2})\.00$/.exec(attr('rtime'));
+    const encoded=/^(\d{8})(\d{0,2})\.00(\d{0,2})\.00$/.exec(attr('rtime'));
     if(!encoded||Number(encoded[2])!==Number(current.slice(0,2))||Number(encoded[3]||0)!==Number(current.slice(3,5)))throw Error('EFA prediction mismatch');
     expectedAt=moment(encoded[1],current);delayMinutes=(Date.parse(expectedAt)-Date.parse(plannedAt))/60000;status='prediction';
    }

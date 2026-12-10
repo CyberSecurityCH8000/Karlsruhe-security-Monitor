@@ -17,6 +17,13 @@ class Departures(unittest.TestCase):
   # Keep the fixture departure close enough for the bounded delay guard.
   raw=raw.replace(b'>16:16<',b'>18:56<')
   d=k.parse(raw,NOW);i=next(i for i in d['items'] if i['status']=='prediction');self.assertEqual(i['expectedAt'],'2026-12-04T19:00:00+01:00');self.assertEqual(i['delayMinutes'],4)
+ def test_actual_midnight_hour_omission(self):
+  for raw_time,display in [('20261205.005.00','00:05'),('20261205.00.00','00:00'),('202612050.005.00','00:05')]:
+   raw=self.raw().replace(b'2026120416.0017.00',raw_time.encode()).replace(b'16:17',display.encode()).replace(b'>16:16<',b'>23:56<')
+   item=next(i for i in k.parse(raw,NOW)['items'] if i['status']=='prediction')
+   self.assertEqual(item['expectedAt'],'2026-12-05T'+display+':00+01:00')
+  raw=self.raw().replace(b'2026120416.0017.00',b'20261205.005.00')
+  with self.assertRaises(ValueError):k.parse(raw,NOW)
  def test_reject_conflicting_encoded_prediction(self):
   with self.assertRaises(ValueError):k.parse(self.raw().replace(b'2026120416.0017.00',b'2026120418.0017.00'),NOW)
  def test_reject_stale_future_and_dst(self):

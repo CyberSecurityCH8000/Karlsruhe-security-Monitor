@@ -47,6 +47,7 @@ const source=fs.readFileSync('kvv-departures.js','utf8');a.match(source,/credent
  a.equal(directCalls,2);a.equal(archiveCalls,1);a.equal(liveEvents.at(-1).detail,null);a.match(status.textContent,/ARCHIVSTAND/);
  operatorTime='2026-12-04T16:02:18';await reload();a.match(status.textContent,/Direkt vom KVV/);
 
+ const operatorFetch23=sandbox.fetch;
  // Exercise the new server path through the same refresh and UI, with synthetic fixtures.
  let serverCalls=0;const board=structuredClone(production);
  sandbox.fetch=async(url,options)=>{if(String(url).includes('supabase.co/')){serverCalls++;a.equal(options.credentials,'omit');a.equal(options.redirect,'error');return {ok:true,url,json:async()=>[{id:'kvv:7000408',result:'ok',checked_at:production.retrievedAt,retrieved_at:production.retrievedAt,payload:structuredClone(board)}]}}throw Error('Fallback blocked in fixture')};
@@ -57,6 +58,19 @@ const source=fs.readFileSync('kvv-departures.js','utf8');a.match(source,/credent
  board.items[1].delayMinutes=0;await reload();a.match(status.textContent,/bleibt erhalten/);a.match(text(body),/\+6 Min/);
  console.log('PASS server cache path: genuine schema validation, current data, calculated delay, expiry, offline/invalid retention and recovery (simulated requests).');
  console.log('PASS direct KVV path: operator DOM fields, Berlin time, calculated delay, actual live refresh, stale-source rejection and archive fallback (simulated DOM).');
+
+ sandbox.fetch=operatorFetch23;
+ operatorTime='2026-12-04T23:58:00';wall=Date.parse('2026-12-04T22:58:30Z');
+ values.date='20261205';values.rtime='20261205.005.00';
+ fields['.std3_dm-time:not(.std3_realtime-column)'].textContent='00:01';
+ fields['.std3_realtime-column'].textContent='00:05';
+ await reload();a.match(status.textContent,/Direkt vom KVV/);a.match(text(body),/\+4 Min/);
+ a.match(text(body),/00:05/);
+ values.rtime='20261205.00.00';fields['.std3_realtime-column'].textContent='00:00';
+ await reload();a.match(status.textContent,/Direkt vom KVV/);
+ values.rtime='20261205.005.00';fields['.std3_realtime-column'].textContent='01:05';
+ await reload();a.equal(liveEvents.at(-1).detail,null);a.match(status.textContent,/ARCHIVSTAND/);
+ console.log('PASS midnight day rollover: omitted zero hour/minute accepted, displayed mismatch still rejected.');
 
 console.log('PASS actual KVV departures UI: predictions vs schedule, cancellation, >=5 filter, 12 malformed cases, age expiry, offline/error last-good, replay/race guards, text-only rendering, both views and SW; simulated DOM, not device E2E.');
 })().catch(e=>{console.error(e);process.exit(1)});

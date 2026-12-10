@@ -61,10 +61,10 @@ def parse(raw,now=None):
    status='cancelled'
   elif current:
    raw_time=a.get('data-rtime','')
-   encoded=re.fullmatch(r'(\d{8})(\d{1,2})\.00(\d{0,2})\.00',raw_time)
+   encoded=re.fullmatch(r'(\d{8})(\d{0,2})\.00(\d{0,2})\.00',raw_time)
    if not encoded:raise ValueError('Prediction date missing: raw='+repr(raw_time[:80])+'; displayed='+repr(current[:30]))
    expected=moment(encoded.group(1),current)
-   if int(encoded.group(2))!=expected.hour or int(encoded.group(3) or '0')!=expected.minute:raise ValueError('Encoded and displayed prediction disagree')
+   if int(encoded.group(2) or '0')!=expected.hour or int(encoded.group(3) or '0')!=expected.minute:raise ValueError('Encoded and displayed prediction disagree')
    delay=int((expected-planned).total_seconds()/60)
    if not -10<=delay<=180:raise ValueError('Implausible prediction delta')
    status='prediction'

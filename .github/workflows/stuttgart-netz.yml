@@ -7,6 +7,8 @@ on:
       - '.github/workflows/stuttgart-netz.yml'
       - 'scripts/update-stuttgart-netz.py'
       - 'scripts/gtfs_service_date.py'
+      - 'scripts/vvs_snapshot_status.py'
+      - 'tests/test_vvs_snapshot_status.py'
       - 'tests/test_gtfs_service_date.py'
       - 'stuttgart-verkehr.js'
       - 'tests/test-vvs-current.cjs'
@@ -27,6 +29,7 @@ jobs:
         run: |
           python3 -m py_compile scripts/update-stuttgart-netz.py
           python3 -m unittest discover -s tests -p test_gtfs_service_date.py -v
+          python3 -m unittest discover -s tests -p test_vvs_snapshot_status.py -v
           node tests/test-vvs-current.cjs
           if python3 scripts/gtfs_service_date.py stuttgart-netz.json; then
             echo "Valid daily snapshot already present"
@@ -34,11 +37,12 @@ jobs:
             python3 scripts/update-stuttgart-netz.py
           fi
           python3 scripts/gtfs_service_date.py stuttgart-netz.json
+          python3 scripts/vvs_snapshot_status.py stuttgart-netz.json stuttgart-source-status.json
       - name: Publish validated snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stuttgart-netz.json
+          git add stuttgart-netz.json stuttgart-source-status.json
           git diff --cached --quiet && exit 0
           git commit -m "Update VVS planned network snapshot"
           git pull --rebase

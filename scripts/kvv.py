@@ -2,6 +2,7 @@
 import concurrent.futures,datetime as dt,json,re,hashlib
 from html.parser import HTMLParser
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urljoin,urlparse
 HOSTS={'www.kvv.de','www.avg.info'}
 class Page(HTMLParser):
@@ -27,6 +28,19 @@ def safe(url,hosts=HOSTS):
  u=urlparse(url);return u.scheme=='https'and u.hostname in hosts and not u.username and not u.password
 TOKEN=r'(?:SEV(?:\s*\d{1,3}[A-Za-z]?)?|(?:ICE|ECE|MEX|IRE|RE|RB|NL|S|U|X|N)?\d{1,4}[A-Za-z]?|M)(?![\w])'
 GROUP=re.compile(r'\b(?:Linie(?:n|\(n\))?|Buslinien?|Tramlinien?)\s*:?\s*('+TOKEN+r'(?:\s*(?:,|/|\+|&|und)\s*'+TOKEN+r')*)',re.I)
+def publication_time(body):
+ # Only the operator's explicit dated clock. Never derive it from a validity window.
+ match=re.search(r"(?<![\d.])(\d{2}\.\d{2}\.\d{4}),\s*(\d{2}:\d{2})\s*Uhr\b",body[:700])
+ if not match:return None
+ try:
+  local=dt.datetime.strptime(' '.join(match.groups()),'%d.%m.%Y %H:%M')
+  zone=ZoneInfo('Europe/Berlin'); candidates=set()
+  for fold in (0,1):
+   value=local.replace(tzinfo=zone,fold=fold)
+   if value.astimezone(dt.timezone.utc).astimezone(zone).replace(tzinfo=None)==local:candidates.add(value.isoformat())
+  return next(iter(candidates)) if len(candidates)==1 else None
+ except ValueError:return None
+
 def notice_metadata(title,body):
  # The headline names affected lines; alternatives elsewhere are not silently added.
  match=GROUP.search(title)or GROUP.search(body)
@@ -35,7 +49,7 @@ def notice_metadata(title,body):
  window=re.search(r'\bVon \d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\s+Uhr bis \d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\s+Uhr',body)
  if not window:window=re.search(r'\bVom \d{2}\.\d{2}\.\d{4}\s+bis\s+(?:\d{2}\.\d{2}\.\d{4}|auf weiteres)',body)
  period=re.search(r'\bZeitraum\s*:\s*(.+?)(?=\s+(?:Entfall Stadtbahn|Ersatzverkehr|Grund\s*:|Ausnahmen(?:/Sonstiges)?\s*:|Sonstiges\s*:)|$)',body,re.I)
- return {'lines':lines,'lineProvenance':'Betroffene Linien laut Betreiberüberschrift'if GROUP.search(title)else'Betroffene Linien laut ausdrücklicher Linienangabe im Originaltext'if match else'Keine sichere Linienangabe',
+ return {'publicationAt':publication_time(body),'lines':lines,'lineProvenance':'Betroffene Linien laut Betreiberüberschrift'if GROUP.search(title)else'Betroffene Linien laut ausdrücklicher Linienangabe im Originaltext'if match else'Keine sichere Linienangabe',
   'listWindowText':window.group(0)if window else None,
   'validityText':period.group(1).strip()if period and len(period.group(1))<=700 else'Betriebszeitraum im vollständigen Originaltext; Listenfenster ist keine gesicherte Betriebszeitgrenze'}
 

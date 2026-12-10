@@ -1,7 +1,7 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from kvv import collect,refresh,notice_metadata,confirmed_resolution
+from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication_time
 class KVVTests(unittest.TestCase):
  def fetch(self,url):
   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4</a>'for i in range(3))+'</main>').encode()
@@ -106,3 +106,9 @@ class KVVTests(unittest.TestCase):
   d=collect(resolved);self.assertEqual(d['items'],[]);self.assertEqual(len(d['archive']),6)
   for x in d['archive']:
    self.assertEqual(x['lines'],['3','9','S2','S5','S51']);self.assertIn('Verspätungen und Fahrtausfällen',x['text']);self.assertIsNone(x['sourceTime'])
+
+ def test_publication_clock_is_explicit_not_validity_or_ambiguous_time(self):
+  self.assertEqual(publication_time('Verkehrsmeldungen 10.12.2026, 16:28 Uhr Linie S2: Verkehrsunfall'),'2026-12-10T16:28:00+01:00')
+  self.assertEqual(publication_time('10.07.2026, 16:28 Uhr Linie S2'),'2026-07-10T16:28:00+02:00')
+  for text in ['Von 10.12.2026 16:28 Uhr bis 10.12.2026 23:59 Uhr','Vom 13.12.2026 bis 28.02.2027','25.10.2026, 02:30 Uhr','29.03.2026, 02:30 Uhr','31.02.2026, 16:28 Uhr']:
+   with self.subTest(text=text):self.assertIsNone(publication_time(text))

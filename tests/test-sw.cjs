@@ -13,6 +13,12 @@ online=false;assert.equal((await (await request('warnings.json?v=3')).json()).up
 assert.equal(await request('api/private'),undefined);assert.equal(await request('https://push.example.test/subscription'),undefined);assert.equal(stored.size,1);
 online=true;mode='ok';const compressed=await request('traffic/national-alerts.json.gz?v=1');assert.equal(compressed.status,200);const gzKey=[...stored.keys()].find(k=>k.endsWith('traffic/national-alerts.json.gz'));assert.ok(gzKey);mode='bad';const restored=await request('traffic/national-alerts.json.gz?v=2');assert.equal(JSON.parse(require('node:zlib').gunzipSync(Buffer.from(await restored.arrayBuffer())).toString()).sourceTime,'original-feed');
 mode='ok';await request('traffic/route-archive.json.gz?v=1');const archiveKey=[...stored.keys()].find(k=>k.endsWith('traffic/route-archive.json.gz'));assert.ok(archiveKey);mode='bad';const restoredArchive=await request('traffic/route-archive.json.gz?v=2');assert.equal(JSON.parse(require('node:zlib').gunzipSync(Buffer.from(await restoredArchive.arrayBuffer())).toString()).sourceTime,'original-feed');
+// The new operator-notice route keeps its original saved timestamp on failures.
+online=true;mode='ok';await request('traffic/rnv-notices.json?v=1');
+assert.ok([...stored.keys()].some(k=>k.endsWith('/traffic/rnv-notices.json')));
+mode='bad';assert.equal((await (await request('traffic/rnv-notices.json?v=2')).json()).updated_at,'2026-12-02T15:00:00Z');
+online=false;assert.equal((await (await request('traffic/rnv-notices.json?offline=1')).json()).updated_at,'2026-12-02T15:00:00Z');
+console.log('PASS rnv notices: allowed public route, malformed/offline retention, original clock');
 // The root URL renders index.html. It must not overwrite lage.html offline.
 online=true;mode='ok';
 sandbox.fetch=async req=>{const path=new URL(req.url||req,origin).pathname;return new Response(path.endsWith('/lage.html')?'LAGE':'START',{headers:{'content-type':'text/html'}})};

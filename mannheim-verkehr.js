@@ -24,6 +24,39 @@ const filter=el('select');filter.setAttribute('aria-label','Abfahrten filtern');
 const quick=el('div');quick.style.cssText='display:flex;flex-wrap:wrap;gap:7px;margin:10px 0';for(const name of ['Mannheim Hauptbahnhof','Mannheim Paradeplatz','Mannheim Wasserturm','Mannheim Käfertal Bahnhof','Ludwigshafen Hauptbahnhof','Heidelberg Hauptbahnhof','Karlsruhe Hauptbahnhof']){const b=el('button',name);b.type='button';b.onclick=()=>{input.value=name;find()};quick.append(b)}
 const body=el('div');body.style.overflowX='auto';const links=el('div');links.style.cssText='display:flex;flex-wrap:wrap;gap:10px';for(const [t,u] of [['rnv Verkehrsmeldungen','https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/'],['VRN Störungen / Ersatzverkehr','https://www.vrn.de/verkehrsinformationen/'],['Offizielle Liniennetzpläne','https://www.rnv-online.de/fahrtinfo/liniennetzplaene/plaene-herunterladen/'],['Mannheim Hbf · DB Abfahrten','https://db.info/mannheim-hbf/fahrplan'],['VRN Verbindungsauskunft','https://www.vrn.de/'],['DB Reiseauskunft Karlsruhe–Mannheim','https://www.bahn.de/'],['Datenquelle VRN Open Service',source],['VRN Echtzeitfeed (Bus/Tram)','https://opendata.vrn.de/datasets/vrn-und-rnn-gtfs-realtime-echtzeitfahrplandaten'],['VRN amtliche Störmeldungen (EMS)','https://opendata.vrn.de/datasets/stoermeldungen']]){const a=link(t,u);a.style.color='#f5dfac';links.append(a)}
 form.append(input,search,reload);panel.append(heading,el('p','Abfahrtstafel für auswählbare Haltestellen: Bus, Straßenbahn, S-Bahn, Regional- und Fernzug soweit vom VRN geliefert. Sieben Schwerpunkt-Haltestellen werden unabhängig von der App serverseitig alle 1–2 Minuten abgefragt. Die geöffnete App lädt den letzten geprüften Stand jede Minute. Weitere Haltestellen nur bei verfügbarem VRN-Direktabruf. Prognosen nur sofern tatsächlich geliefert; keine garantierte Echtzeitabdeckung oder GPS-Ortung. Datenquelle VRN, DL-DE BY 2.0.'),form,quick,select,filter,status,body,links);
+// Published operator facts remain separate from departures and network geometry.
+const notices=el('section');notices.id='rnv-notices';notices.append(el('h3','Geprüfte rnv-Verkehrsmeldungen'));
+const noticeToggle=el('input');noticeToggle.type='checkbox';noticeToggle.checked=true;
+const noticeLabel=el('label',' Bauhinweise anzeigen');noticeLabel.prepend(noticeToggle);
+const noticeStatus=el('p','Geprüfte Bauhinweise werden geladen …');noticeStatus.setAttribute('role','status');
+const noticeList=el('div');notices.append(noticeLabel,noticeStatus,noticeList);panel.append(notices);
+let noticeData=null,noticeFailed=false,noticeBusy=false;
+const noticeKey='soc-rnv-notices-v1';
+function validNotices(d){
+ if(d?.schemaVersion!==1||!Number.isFinite(Date.parse(d.checkedAt))||Date.parse(d.checkedAt)>Date.now()+60000||!Array.isArray(d.items)||d.items.length>200)return false;
+ const ids=new Set();
+ return d.items.every(x=>{let u;try{u=new URL(x.sourceUrl)}catch{return false}
+  if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||!Array.isArray(x.lines)||!x.lines.every(v=>typeof v==='string')||!Array.isArray(x.details)||!x.details.every(v=>typeof v==='string')||typeof x.period!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.validThrough)||!Number.isFinite(Date.parse(x.checkedAt))||Date.parse(x.checkedAt)>Date.now()+60000||x.geometry!==null||x.gps!==false||u.protocol!=='https:'||!['www.rnv-online.de','www.vrn.de'].includes(u.hostname))return false;
+  ids.add(x.id);return true;});
+}
+function renderNotices(){
+ noticeList.hidden=!noticeToggle.checked;
+ if(!noticeData){noticeStatus.textContent='Kein geprüfter Hinweisstand verfügbar; rnv-Originalquelle unten prüfen. Keine Entwarnung.';return}
+ const age=Math.max(0,Math.floor((Date.now()-Date.parse(noticeData.checkedAt))/60000));
+ noticeStatus.textContent=(noticeFailed||navigator.onLine===false||age>=60?'Archivstand · ':'Geprüfter Hinweisstand · ')+new Date(noticeData.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Abrufalter '+age+' Min. Veröffentlichung im Original teils ohne Uhrzeit. Keine vollständige Meldungsabdeckung oder Umleitungsgeometrie.';
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'}),oldOpened=new Set(Array.from(noticeList.querySelectorAll('details[open]')).map(n=>n.dataset.id));
+ noticeList.replaceChildren();
+ for(const x of noticeData.items){const d=el('details');d.dataset.id=x.id;d.open=oldOpened.has(x.id);d.append(el('summary',(today>x.validThrough?'Vergangenes Planfenster · ':'')+x.title),el('p','Linien '+x.lines.join(', ')+' · '+x.period));for(const t of x.details)d.append(el('p',t));d.append(el('p','Prüfung '+new Date(x.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Ein abgelaufenes Planfenster bestätigt keine Wiederaufnahme.'),link('rnv-Original mit vollständigen Richtungsdetails',x.sourceUrl));noticeList.append(d)}
+}
+async function refreshNotices(){
+ if(noticeBusy||navigator.onLine===false)return;noticeBusy=true;const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+ try{const u=new URL('traffic/rnv-notices.json',location.href);const r=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctl.signal});if(!r.ok||new URL(r.url).origin!==u.origin)throw Error('Meldungsabruf');const raw=await r.text();if(raw.length>2000000)throw Error('Meldungsgröße');const next=JSON.parse(raw);if(!validNotices(next)||noticeData&&Date.parse(next.checkedAt)<Date.parse(noticeData.checkedAt))throw Error('Meldungsstand');noticeData=next;noticeFailed=false;try{localStorage.setItem(noticeKey,JSON.stringify(next))}catch{}}
+ catch{noticeFailed=true}finally{clearTimeout(timer);noticeBusy=false;renderNotices()}
+}
+noticeToggle.onchange=renderNotices;
+try{const d=JSON.parse(localStorage.getItem(noticeKey)||'null');if(validNotices(d)){noticeData=d;noticeFailed=true}}catch{}
+renderNotices();refreshNotices();setInterval(()=>{if(!document.hidden){renderNotices();refreshNotices()}},300000);
+addEventListener('offline',()=>{noticeFailed=true;renderNotices()});addEventListener('online',refreshNotices);
 const anchor=document.getElementById('kvv-departures')||document.getElementById('kvv-ticker');if(anchor)anchor.after(panel);else main.append(panel);
 let selected=null, data=null, pending=0, busy=false, failed=false,retryAt=0,failures=0,via='';const key='soc-vrn-board-v1:';
 const clean=x=>typeof x==='string'?x.trim().slice(0,250):'';

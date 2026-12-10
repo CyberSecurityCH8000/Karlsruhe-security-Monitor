@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T09:32:49.128246+00:00",
+  "coverage": "Drei manuell gegen offizielle rnv-Originale geprüfte Bauhinweise für Mannheim; keine vollständige Betreiberabdeckung oder Live-Ortung.",
+  "license": "Eigene sachliche Zusammenfassung; Rechte der Originalveröffentlichungen bei rnv.",
+  "items": [
+    {
+      "id": "rnv-hafenstrasse",
+      "operator": "rnv",
+      "category": "Baustelle",
+      "publicationTime": null,
+      "checkedAt": "2026-12-10T09:32:35.779998+00:00",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-hafenstrasse-1/",
+      "sourceSha256": "d1ee4b38c591476f8eb9891a27353620f295cb50ba8ea462804c2398d09a3b5e",
+      "geometry": null,
+      "gps": false,
+      "title": "Mannheim Hafenstraße: Umleitungen Bus 60, 61 und 62",
+      "lines": [
+        "60",
+        "61",
+        "62"
+      ],
+      "validFrom": "2026-12-10",
+      "validThrough": "2026-12-11",
+      "precision": "day",
+      "period": "10.–11.12.2026; genaue Anfangs- und Enduhrzeit nicht veröffentlicht.",
+      "details": [
+        "60 Richtung Fernmeldeturm und 61 Richtung Pfalzplatz: Teufelsbrücke/Akademiestraße entfallen. Ersatzweise Verbindungskanal und Handelshafen/Jungbusch Bf; Popakademie an Ersatzhalt Neckarvorlandstraße.",
+        "60 Richtung Pfeifferswörth und 61 Richtung Wohlgelegen EKZ: Akademiestraße, Teufelsbrücke und Popakademie entfallen; Verbindungskanal und Handelshafen/Jungbusch Bf zusätzlich.",
+        "62 Richtung Mühlauhafen: Popakademie, Teufelsbrücke und Akademiestraße entfallen; Verbindungskanal zusätzlich. Richtung Kurpfalzbrücke: Verbindungskanal, Handelshafen/Jungbusch Bf, Akademiestraße und Teufelsbrücke entfallen; Popakademie am Ersatzhalt Neckarvorlandstraße."
+      ]
+    },
+    {
+      "id": "rnv-breite-strasse",
+      "operator": "rnv",
+      "category": "Baustelle",
+      "publicationTime": null,
+      "checkedAt": "2026-12-10T09:32:43.554587+00:00",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/kurzfristige-sperrung-der-breiten-strasse/",
+      "sourceSha256": "1f03c675d4d841a916de64d588bd0549f26fff364553e68ea96bd44e52b51813",
+      "geometry": null,
+      "gps": false,
+      "title": "Breite Straße: Richtung Abendakademie seit 10.12., etwa 7 Uhr gesperrt",
+      "lines": [
+        "1",
+        "3",
+        "4",
+        "4A",
+        "5",
+        "7"
+      ],
+      "validFrom": "2026-12-10",
+      "validThrough": "2026-12-12",
+      "precision": "approximate-hours",
+      "period": "10.12., etwa 07 Uhr bis 12.12.2026, etwa 07 Uhr; angekündigtes Zeitfenster, keine bestätigte Wiederaufnahme.",
+      "details": [
+        "Richtung Schönau (1), Sandhofen (3), Waldfriedhof/Käfertaler Wald (4/4A), Edingen/Heidelberg (5) und Vogelstang (7) entfallen Marktplatz und Abendakademie.",
+        "Umleitung über MA Rathaus/rem, Rheinstraße, Dalbergstraße, MVV-Hochhaus und Kurpfalzbrücke; bei 5/7 zusätzlich Kurpfalzbrücke Ost. Das frühere Gegenrichtungsfenster endete planmäßig am 10.12., etwa 07 Uhr; keine technische Freigabe daraus ableiten."
+      ]
+    },
+    {
+      "id": "rnv-feudenheim",
+      "operator": "rnv",
+      "category": "Baustelle",
+      "publicationTime": null,
+      "checkedAt": "2026-12-10T09:32:49.128246+00:00",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-hauptstrasse-feudenheim/",
+      "sourceSha256": "06ca209f1375ceeb6b8698a8d95070c0e8b1dd2099170a350773e30763bc8146",
+      "geometry": null,
+      "gps": false,
+      "title": "Feudenheim Linie 2: Sperrung bis voraussichtlich 11.12., 6 Uhr verlängert",
+      "lines": [
+        "2",
+        "SEV"
+      ],
+      "validFrom": "2026-12-07",
+      "validThrough": "2026-12-11",
+      "precision": "approximate-hours",
+      "period": "07.12., etwa 09 Uhr bis voraussichtlich 11.12.2026, etwa 06 Uhr; zuvor 10.12. angekündigt.",
+      "details": [
+        "Linie 2 fährt verkürzt zwischen Neckarstadt West und Neckarplatt. Ersatzbusse verbinden Neckarplatt und Feudenheim.",
+        "Richtung Feudenheim entfällt Neckarstraße, dafür Halt Feudenheim Kreuz. Ersatzbus Richtung Neckarplatt fährt ungefähr drei Minuten vor der planmäßigen Abfahrt."
+      ]
+    }
+  ]
+}

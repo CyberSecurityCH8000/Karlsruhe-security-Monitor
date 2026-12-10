@@ -1,92 +1,92 @@
 {
-  "checkedAt": "2026-12-10T03:45:59.906953+00:00",
+  "checkedAt": "2026-12-10T04:20:16.530691+00:00",
   "sources": {
     "nina": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:56.047031+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:56.047031+00:00",
+      "checkedAt": "2026-12-10T04:20:13.646913+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:13.646913+00:00",
       "source": "https://warnung.bund.de/api31/dashboard/082120000000.json",
       "sourceTime": null,
       "file": "warnings.json"
     },
     "dwd": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:57.065604+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:57.065604+00:00",
+      "checkedAt": "2026-12-10T04:20:14.381489+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:14.381489+00:00",
       "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
-      "sourceTime": 1796874336000,
+      "sourceTime": 1796876276000,
       "file": "germany.json"
     },
     "gdacs": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:59.905935+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:59.905935+00:00",
+      "checkedAt": "2026-12-10T04:20:16.529149+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:16.529149+00:00",
       "source": "https://www.gdacs.org/xml/rss.xml",
-      "sourceTime": "2026-12-10T03:45:04+00:00",
+      "sourceTime": "2026-12-10T04:15:03+00:00",
       "file": "global-disasters.json"
     },
     "travel": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:56.938905+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:56.938905+00:00",
+      "checkedAt": "2026-12-10T04:20:14.937351+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:14.937351+00:00",
       "source": "https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml",
       "sourceTime": null,
       "file": "travel-updates.json"
     },
     "cyber": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:57.347542+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:57.347542+00:00",
+      "checkedAt": "2026-12-10T04:20:14.592155+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:14.592155+00:00",
       "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "sourceTime": "2026-12-09T20:16:27.4496Z",
       "file": "cyber-warnings.json"
     },
     "demonstrations": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:58.394970+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:58.394970+00:00",
+      "checkedAt": "2026-12-10T04:20:16.303202+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:16.303202+00:00",
       "source": "https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/",
       "sourceTime": null,
       "file": "demonstrations.json"
     },
     "nina-national": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:57.669113+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:57.669113+00:00",
+      "checkedAt": "2026-12-10T04:20:14.477683+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:14.477683+00:00",
       "source": "https://warnung.bund.de/api31/mowas/mapData.json",
       "sourceTime": null,
       "file": "nina-national.json"
     },
     "cert-bund": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:55.277326+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:55.277326+00:00",
+      "checkedAt": "2026-12-10T04:20:13.396305+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:13.396305+00:00",
       "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
       "sourceTime": "2026-12-09T13:46:25+00:00",
       "file": "cert-bund.json"
     },
     "pegel-maxau": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:54.891946+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:54.891946+00:00",
+      "checkedAt": "2026-12-10T04:20:13.331461+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:13.331461+00:00",
       "source": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/MAXAU/W/currentmeasurement.json",
-      "sourceTime": "2026-12-10T03:30:00+00:00",
+      "sourceTime": "2026-12-10T04:15:00+00:00",
       "file": "pegel-maxau.json"
     },
     "utility-publications": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:55.857884+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:55.857884+00:00",
+      "checkedAt": "2026-12-10T04:20:13.900534+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:13.900534+00:00",
       "source": "https://www.netzservice-swka.de/netze/fuer-verbraucher/stoerungsmeldung.php",
       "sourceTime": null,
       "file": "utility-publications.json"
     },
     "kvv-departures": {
       "ok": true,
-      "checkedAt": "2026-12-10T03:45:55.719582+00:00",
-      "lastSuccessfulAt": "2026-12-10T03:45:55.719582+00:00",
+      "checkedAt": "2026-12-10T04:20:13.806485+00:00",
+      "lastSuccessfulAt": "2026-12-10T04:20:13.806485+00:00",
       "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1",
-      "sourceTime": "2026-12-10T04:45:54+01:00",
+      "sourceTime": "2026-12-10T05:20:13+01:00",
       "file": "kvv-departures.json"
     }
   }

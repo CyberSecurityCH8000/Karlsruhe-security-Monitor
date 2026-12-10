@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "title": "[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889",
+      "published": "2026-12-10T13:21:25+00:00"
+    },
+    {
+      "title": "[NEU] [hoch] Portainer: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5195",
+      "published": "2026-12-10T13:01:27+00:00"
+    },
+    {
+      "title": "[NEU] [mittel] PJSIP: Schwachstelle ermöglicht Denial of Service",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5194",
+      "published": "2026-12-10T13:01:27+00:00"
+    },
+    {
+      "title": "[UPDATE] [mittel] GNU libc: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5114",
+      "published": "2026-12-10T13:01:26+00:00"
+    },
+    {
+      "title": "[UPDATE] [mittel] Red Hat Enterprise Linux (glib2, zstd): Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5020",
+      "published": "2026-12-10T13:01:26+00:00"
+    },
+    {
+      "title": "[NEU] [mittel] Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5193",
+      "published": "2026-12-10T13:01:25+00:00"
+    },
+    {
+      "title": "[UPDATE] [mittel] Red Hat Enterprise Linux (mod_auth_mellon): Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-1389",
+      "published": "2026-12-10T13:01:25+00:00"
+    },
+    {
       "title": "[UPDATE] [hoch] Red Hat Enterprise Linux (flatpak): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5125",
       "published": "2026-12-10T12:42:01+00:00"
@@ -441,11 +476,6 @@
       "published": "2026-12-10T11:56:25+00:00"
     },
     {
-      "title": "[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889",
-      "published": "2026-12-10T11:11:25+00:00"
-    },
-    {
       "title": "[UPDATE] [hoch] Wazuh: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5155",
       "published": "2026-12-10T10:54:43+00:00"
@@ -469,41 +499,11 @@
       "title": "[UPDATE] [hoch] ProFTPD: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4995",
       "published": "2026-12-10T10:54:39+00:00"
-    },
-    {
-      "title": "[UPDATE] [mittel] ProFTPD: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5029",
-      "published": "2026-12-10T10:54:39+00:00"
-    },
-    {
-      "title": "[UPDATE] [hoch] Exim: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Administratorrechten",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4927",
-      "published": "2026-12-10T10:54:38+00:00"
-    },
-    {
-      "title": "[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5040",
-      "published": "2026-12-10T10:54:38+00:00"
-    },
-    {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4956",
-      "published": "2026-12-10T10:54:37+00:00"
-    },
-    {
-      "title": "[UPDATE] [hoch] Red Hat Satellite (python3.12, openvox-agent: ruby): Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4817",
-      "published": "2026-12-10T10:54:36+00:00"
-    },
-    {
-      "title": "[UPDATE] [hoch] IBM Concert: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4738",
-      "published": "2026-12-10T10:54:15+00:00"
     }
   ],
-  "sourceTime": "2026-12-10T12:42:01+00:00",
+  "sourceTime": "2026-12-10T13:21:25+00:00",
   "scope": "CERT-Bund WID: veröffentlichte Schwachstellenhinweise, keine lokalen Angriffsmeldungen",
-  "updated_at": "2026-12-10T12:45:49.174421+00:00",
-  "retrievedAt": "2026-12-10T12:45:49.174421+00:00",
+  "updated_at": "2026-12-10T13:25:22.168237+00:00",
+  "retrievedAt": "2026-12-10T13:25:22.168237+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

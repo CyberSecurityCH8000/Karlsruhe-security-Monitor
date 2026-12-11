@@ -73,17 +73,43 @@ def publication_time(raw, url, now):
         raise ValueError('No unambiguous matching NewsArticle publication time')
     return found[0]
 
-def enrich_newest(entries, fetch, now, limit=3):
-    """At most three missing timestamps; failed details stay explicitly unknown."""
+def enrich_newest(entries, fetch, now, limit=3, previous=None):
+    """Keep matching verified dates, then spend the same three-request budget."""
+    cached = {}
+    for old in previous if isinstance(previous, list) else []:
+        if not isinstance(old, dict) or old.get('category') != 'polizei' or not isinstance(old.get('published'), str) or not isinstance(old.get('url'), str) or not isinstance(old.get('title'), str):
+            continue
+        if not re.fullmatch(r'https://www\.presseportal\.de/blaulicht/pm/110972/\d+', old.get('url', '')):
+            continue
+        try:
+            stamp = dt.datetime.fromisoformat(old['published'].replace('Z', '+00:00'))
+            if stamp.tzinfo is None or stamp > now.astimezone(dt.timezone.utc) + dt.timedelta(minutes=5):
+                continue
+        except (ValueError, TypeError, AttributeError):
+            continue
+        key = (old['url'], old.get('title'))
+        if key in cached and (cached[key] is None or cached[key]['published'] != old['published']):
+            cached[key] = None
+        elif key not in cached:
+            cached[key] = old
     checked = 0
     for entry in entries:
         if entry.get('published') is not None:
             continue
+        old = cached.get((entry.get('url'), entry.get('title')))
+        if old:
+            entry['published'] = old['published']
+            entry['publicationTimeSource'] = 'previously-verified-original-or-feed'
+            # This is the saved snapshot's date, never a new original check time.
+            if old.get('publicationTimeFromSnapshotAt') or old.get('retrievedAt'):
+                entry['publicationTimeFromSnapshotAt'] = old.get('publicationTimeFromSnapshotAt') or old['retrievedAt']
+            continue
         if checked >= limit:
-            break
+            continue
         checked += 1
         try:
             entry['published'] = publication_time(fetch(entry['url']), entry['url'], now)
+            entry['publicationTimeSource'] = 'official-article'
         except Exception as exc:
             print('Police publication time remains unknown:', entry['url'], type(exc).__name__)
     return entries

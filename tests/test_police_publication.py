@@ -13,6 +13,30 @@ def article(stamp='2026-12-11T10:04:42', url=URL):
 def raw(data):
     return ('<script type="application/ld+json">'+json.dumps(data)+'</script>').encode()
 class PoliceTimeTests(unittest.TestCase):
+    def test_verified_date_survives_without_new_request_and_keeps_provenance(self):
+        old={'category':'polizei','url':URL,'title':'Same title','published':'2026-12-11T09:04:42+00:00','retrievedAt':'2026-12-11T10:00:00Z'}
+        entries=[dict(old,published=None)]
+        result=enrich_newest(entries,lambda _:self.fail('Known publication must not be fetched again'),NOW,previous=[old])
+        self.assertEqual(result[0]['published'],old['published']);self.assertEqual(result[0]['publicationTimeFromSnapshotAt'],old['retrievedAt'])
+        again=enrich_newest([dict(old,published=None)],lambda _:self.fail('Retained date must remain usable'),NOW,previous=[dict(result[0],retrievedAt='2026-12-11T10:50:00Z')])
+        self.assertEqual(again[0]['publicationTimeFromSnapshotAt'],old['retrievedAt'])
+    def test_reused_dates_do_not_consume_three_new_detail_requests(self):
+        old={'category':'polizei','url':URL,'title':'known','published':'2026-12-11T09:04:42+00:00'}
+        entries=[dict(old,published=None)]+[{'category':'polizei','url':URL,'title':str(i),'published':None} for i in range(5)]
+        calls=[]
+        def fetch(url):calls.append(url);return raw(article())
+        result=enrich_newest(entries,fetch,NOW,previous=[old]);self.assertEqual(len(calls),3);self.assertEqual(sum(bool(x['published']) for x in result),4)
+    def test_title_category_bad_time_or_conflicting_cache_is_not_reused(self):
+        old={'category':'polizei','url':URL,'title':'same','published':'2026-12-11T09:04:42+00:00'}
+        for previous in [[dict(old,title='changed')],[dict(old,category='verkehr')],[dict(old,published='bad')],[dict(old,published='2026-12-12T10:00:00Z')],[dict(old,published='2026-12-11T10:00:00')],[old,dict(old,published='2026-12-11T09:05:00Z'),old],[None,{'category':'polizei','published':5}]]:
+            calls=[]
+            def fetch(url):calls.append(url);raise TimeoutError()
+            result=enrich_newest([dict(old,published=None)],fetch,NOW,previous=previous)
+            self.assertEqual(len(calls),1);self.assertIsNone(result[0]['published'])
+    def test_later_cached_rows_survive_even_after_budget_exhausted(self):
+        old={'category':'polizei','url':URL,'title':'last','published':'2026-12-11T09:04:42+00:00'}
+        entries=[{'url':URL,'title':str(i),'published':None} for i in range(3)]+[dict(old,published=None)]
+        result=enrich_newest(entries,lambda _:raw(article()),NOW,previous=[old]);self.assertEqual(result[-1]['published'],old['published'])
     def test_exact_article_date_in_berlin_winter_and_summer(self):
         self.assertEqual(publication_time(raw(article()),URL,NOW),'2026-12-11T09:04:42+00:00')
         self.assertEqual(publication_time(raw(article('2026-07-11T10:04:42')),URL,NOW),'2026-07-11T08:04:42+00:00')

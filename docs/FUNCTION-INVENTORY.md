@@ -157,3 +157,8 @@ GDACS-Timeout erkannt,kompatiblen Job einmal autorisiert wiederholt und echte ö
 Polizei-Veröffentlichungszeit im Newsroom-Fallback für höchstens drei neueste fehlende Daten über exakte Originalartikel ergänzt; sechs neue Tests sowie echter Nordstadt-Originalzeitnachweis erfolgreich. Öffentliche Nachabnahme im [12-Uhr-Protokoll](master-run-20261211-1200.md) fortführen. Private Version118 mit98Hinweisen und frischen Nationaldaten erfolgreich veröffentlicht und unabhängig bytegleich. Drei rnv-Originale12:09:39 hashgleich erneut geprüft. Alle37Bereiche und offenen Abnahmen bleiben erhalten; kein Status allein aufgrund programmierter Funktion hochgestuft.
 
 Nachabnahme12:20: Reparaturf375181 tatsächlich live in beiden Ansichten, drei Originalzeiten. CI94Python-Tests und vorhandeneJS-/Offline-Checks sowie Polizei-/KVV-Lauf erfolgreich; Pages48771575937 und echteDateienbestätigt. BestehendeJulia06.12. Originaldatei47,852s/720p/AAC und completed-Anbieterjob geprüft, keine neueProduktion. 37Bereiche bleiben mit allen Restlücken erhalten; vollständigePush-/GPS-/Geräte-/Migration-/GTFS-Aktivierungsabnahme offen. Details im12-Uhr-Protokoll.
+
+
+### Lauf 11.12.2026, 13 Uhr – begrenzte Fortschritte
+
+Polizei-Veröffentlichungszeiten über identische Original-URL/Titel aus zuvor geprüftem Snapshot erhalten; drei neue direkte Originalabrufe bestätigen jetzt sechs statt drei Zeiten. Vier neue Tests, insgesamt zehn Zeitparser- und drei Snapshot-Tests lokal bestanden. Öffentliche Nachabnahme im [13-Uhr-Protokoll](master-run-20261211-1300.md) fortführen. PrivateS5/S51-Liste14Ausfälle bis23:06 bei widersprüchlichemAVG-Kopf18Uhr;kein Endeerfunden. GTFS-AktivierungHTTP403 undübrigeLücken aller37Bereiche bleibenoffen.

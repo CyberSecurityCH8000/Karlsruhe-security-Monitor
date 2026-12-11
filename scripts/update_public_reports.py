@@ -77,7 +77,11 @@ def police_fallback():
     results = list({entry["url"]:entry for entry in parser.entries}.values())[:35]
     if not results: raise ValueError("No verified Karlsruhe police article links on newsroom page")
     from police_publication import enrich_newest
-    return enrich_newest(results, get, NOW)
+    try:
+        previous = json.loads(pathlib.Path('public-reports.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError, TypeError):
+        previous = {}
+    return enrich_newest(results, get, NOW, previous=previous.get('items', []))
 
 items=[];sources={}
 try:

@@ -44,11 +44,14 @@ def is_metadata_only(title, description):
     def known(s):
         amenities = {'stufenloses fahrzeug','wlan','wc','klimaanlage',
             'niederflurfahrzeug','behindertengerecht','kleinbus',
+            'niederflurwagen','niederflurabteil','niederflur-busg',
+            'niederflurfahrzeug / rollstuhlgeeignet',
+            'niederflurfahrzeug, soweit verfügbar','fahrzeug behindertengerecht',
             'fahrradmitnahme reservierungspflichtig',
             'komfort check-in verfügbar - wenn möglich bitte einchecken',
             'fahrradreservierung unter 030 2970 oder in reisezentren + db agenturen',
             'deutschlandticket gültig (ohne mitnahmeregelung)','teilstrecke nur 2.kl.'}
-        return not s or s.startswith('echtzeitdaten aufbereitet von gtfs.de') or all(part.strip() in amenities for part in s.split(',')) or bool(re.fullmatch(r'(?:linie [^:]+: )?(?:wlan verf[uü]gbar|klimaanlage|rollstuhlgeeignet|niederflur(?:bus)?(?:, f[uü]r rollstuhlfahrer geeignet)?|solobus|gelenkbus|stadtbahn|bus)', s))
+        return not s or s in amenities or s.startswith('echtzeitdaten aufbereitet von gtfs.de') or all(part.strip() in amenities for part in s.split(',')) or bool(re.fullmatch(r'(?:linie [^:]+: )?(?:wlan verf[uü]gbar|klimaanlage|rollstuhlgeeignet|niederflur(?:bus)?(?:, f[uü]r rollstuhlfahrer geeignet)?|solobus|gelenkbus|stadtbahn|bus)', s))
     return known(title) and known(description)
 
 def build(feed, now):

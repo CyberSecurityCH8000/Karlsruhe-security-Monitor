@@ -12,6 +12,23 @@ except ModuleNotFoundError as e:
     raise unittest.SkipTest('GTFS bindings are required in national-traffic.yml')
 
 class MetadataTests(unittest.TestCase):
+    def test_observed_positive_equipment_variants(self):
+        for text in ['Niederflurwagen', 'Niederflurabteil', 'Niederflur-BusG',
+                     'Niederflurfahrzeug / Rollstuhlgeeignet',
+                     'Niederflurfahrzeug, soweit verfügbar', 'Fahrzeug behindertengerecht']:
+            with self.subTest(text=text):
+                self.assertTrue(module.is_metadata_only(text, text))
+                self.assertFalse(module.is_metadata_only(text, 'Fahrt fällt aus'))
+
+    def test_accessibility_restrictions_and_unknown_suffixes_survive(self):
+        for text in ['Universaltoilette fehlt', 'Nicht barrierefreies Fahrzeug, WLAN',
+                     'Kein behindertengerechtes WC im Zug',
+                     'Niederflurwagen defekt', 'Niederflurabteil gesperrt',
+                     'Niederflurfahrzeug, soweit verfügbar; Ersatzverkehr',
+                     'Niederflurwagen: unbekannte Einschränkung']:
+            with self.subTest(text=text):
+                self.assertFalse(module.is_metadata_only(text, text))
+
     def test_exact_equipment_and_attribution_are_not_disruptions(self):
         for text in ['Klimaanlage','NIEDERFLUR','Niederflurbus, für Rollstuhlfahrer geeignet','Rollstuhlgeeignet','Solobus','Stadtbahn','Bus','Linie S3: WLAN verfügbar','Echtzeitdaten aufbereitet von GTFS.de, bereitgestellt von DELFI','Stufenloses Fahrzeug, Klimaanlage','Stufenloses Fahrzeug, WLAN, WC, Klimaanlage']:
             with self.subTest(text=text):self.assertTrue(module.is_metadata_only(text,text))

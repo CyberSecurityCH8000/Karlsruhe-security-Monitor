@@ -127,3 +127,8 @@ GTFS-Neubau nach reproduziertem Sortier-Speicherfehler auf begrenzte Abfragen um
 ## Neuer Teilnachweis Versorgung · 11.12.2026
 
 Vorher nur Netzservice-Teaser, jetzt begrenzt auch geprüfte aktuelle Originalartikel in der bestehenden Pipeline. Tatsächlicher Detailabruf04:37:58 belegt Teilwiederherstellung Bergwald/Wolfartsweier um22:23 und laufende vollständige Behebung; keine Entwarnung oder künstliche Quellenzeit. Acht Python-Tests und bestehende UI-/Offline-/Fehler-/Erhaltungsprüfungen mit realem Datensatz erfolgreich. Warnungsworkflow48707400304 mit gesamten vorhandenen Regressionen erfolgreich, Pages48707539636 erfolgreich. Öffentliche JSON tatsächlich geladen und in beiden echten Browseransichten vollständiger Originaltext/Abruf04:39:31 gelesen. Dieser konkrete Datenpfad abgenommen;37 Bereiche und Gesamt-/Gerätegrenzen unverändert erhalten. [Änderungen und Grenzen](master-run-20261211-0435.md).
+
+
+## Tatsächliche Teilnachweise 11.12.2026 · 05 Uhr
+
+Drei rnv-Originale vollständig neu abgerufen und exakt roh-bytegleich bestätigt; echte Prüfzeiten in der bestehenden Datei nachgeführt, keine Ereigniszeit/Geometrie/Entwarnung verändert. Mannheim-Filter im echten Browser auf reale +12-Minuten-Prognose und Ausfall angewendet; KVV-Serverdaten in beiden UIs sowie direkte Betreiberantwort/CORS/40geparste Fahrten geprüft. Stuttgarter Originaliframe05:02 und gerenderte OSM-Karte gelesen. Kein Gesamt-/Geräteabschluss,keine kosmetische Hochstufung. Private GTFS-Aktivierung weiterhin HTTP403-Blocker,aktives Manifest bis12.12. erneut gelesen. [Prüfprotokoll](master-check-20261211-0500.md).

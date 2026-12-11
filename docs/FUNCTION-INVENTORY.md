@@ -145,3 +145,8 @@ VRN-Nachtrag06:26:Sechs Tafeln213Sekunden alt erkannt;native Migration2026121105
 ## Tatsächliche Teilnachweise 11.12.2026 · 10 Uhr
 
 Warnungsworkflow unterscheidet früheren Fehler von nachweislich erfolgreicher Wiederherstellung;16 ausgeführte Shell-Fälle,echter Fehlererhalt bei Berlin429 und erfolgreicher einmaliger Retry mit vollständiger vorhandener CI belegt. Heutiger öffentlicher Straßenexport aus bereits geprüften sechs Originalfeeds mit unveränderter00:06-Quellenzeit,Originalgeometrien und zwei Exporttests. PrivateVersion116/neue regionaleDetails,weitere echteKVV/VRN- undStuttgart-Originaltafelprüfung. Keine Hochstufung der37Bereiche;GTFS-Aktivierung bis12.12. bleibtHTTP403-Blocker. [Alle Änderungen, Tests und Grenzen](master-run-20261211-1000.md).
+
+
+## Tatsächliche Teilnachweise 11.12.2026 · 11 Uhr
+
+GDACS-Timeout erkannt,kompatiblen Job einmal autorisiert wiederholt und echte öffentliche Wiederherstellung sowie Watchdog11:05alleok bestätigt. Fetcher wiederholt nur den exaktenGDACS-Endpunkt nach nachgewiesenemTimeout einmal;HTTP429/403/503,DNS,Schema/Größenfehler und andereQuellen unverändert. Sechs neueTests,88Python-Tests und vorhandeneJS-/Offline-CI bestanden;Pages48759655108erfolgreich. PrivateVersion117/neueS4-Liste und archivierteentfernteS1/S11-Quelle mit97regionalenHinweisen,echterGzip-/Rohcache-QAundbytegleichemReadback. BeideBrowseransichten/KartenundEFA-BW-Originaltafelngeprüft;keineStatushochstufungder37Bereiche. NetzserviceZeitwiderspruch11:20gegenAbrufvor11:03undfehlendeautomatischePolizei-Publikationszeitbleibenoffen. [Protokoll](master-run-20261211-1100.md).

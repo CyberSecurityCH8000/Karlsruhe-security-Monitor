@@ -137,3 +137,6 @@ Drei rnv-Originale vollständig neu abgerufen und exakt roh-bytegleich bestätig
 ## Tatsächliche Reparatur 11.12.2026 · 06 Uhr
 
 BSI/CERT-Bund-Modul vom WID-Teilfeed auf drei tatsächlich geprüfte amtliche Feeds erweitert:100WID/30BürgerCERT/30BITS mit getrennten Original-/Abrufzeiten,keine künstlichen Uhren. Sechs Python-Tests,einschließlich aller Teilfehlerpositionen/atomarem Erhalt,erweiterte UI-/Offline-/Uhren-/Races- und bestehende SW-Tests erfolgreich. Echter Abruf06:09:45 mit160Einträgen. Neue Metadatenvalidierung und Cachev20. Status der37Bereiche vor CI-/Live-Abnahme unverändert. Neue S1/S11-Fahrtausfallliste aus05:33Original erhalten,unklare Schreibweise09;05 nicht still korrigiert. [Änderungsprotokoll](master-run-20261211-0600.md).
+
+
+VRN-Nachtrag06:26:Sechs Tafeln213Sekunden alt erkannt;native Migration20261211052127 korrigiert nur Fälligkeitsjitter. Sechs SQL-Fälle,regulärer Nachlauf auf06:25 und alle sieben Tafeln100Sekunden alt sowie echte Ludwigshafen-Anzeige89Sekunden belegt. Keine Gesamt-/GPS-/Push-/Gerätehochstufung. [Protokoll](master-run-20261211-0600.md).

@@ -150,3 +150,8 @@ Warnungsworkflow unterscheidet früheren Fehler von nachweislich erfolgreicher W
 ## Tatsächliche Teilnachweise 11.12.2026 · 11 Uhr
 
 GDACS-Timeout erkannt,kompatiblen Job einmal autorisiert wiederholt und echte öffentliche Wiederherstellung sowie Watchdog11:05alleok bestätigt. Fetcher wiederholt nur den exaktenGDACS-Endpunkt nach nachgewiesenemTimeout einmal;HTTP429/403/503,DNS,Schema/Größenfehler und andereQuellen unverändert. Sechs neueTests,88Python-Tests und vorhandeneJS-/Offline-CI bestanden;Pages48759655108erfolgreich. PrivateVersion117/neueS4-Liste und archivierteentfernteS1/S11-Quelle mit97regionalenHinweisen,echterGzip-/Rohcache-QAundbytegleichemReadback. BeideBrowseransichten/KartenundEFA-BW-Originaltafelngeprüft;keineStatushochstufungder37Bereiche. NetzserviceZeitwiderspruch11:20gegenAbrufvor11:03undfehlendeautomatischePolizei-Publikationszeitbleibenoffen. [Protokoll](master-run-20261211-1100.md).
+
+
+### Lauf 11.12.2026, 12 Uhr – neue begrenzte Nachweise
+
+Polizei-Veröffentlichungszeit im Newsroom-Fallback für höchstens drei neueste fehlende Daten über exakte Originalartikel ergänzt; sechs neue Tests sowie echter Nordstadt-Originalzeitnachweis erfolgreich. Öffentliche Nachabnahme im [12-Uhr-Protokoll](master-run-20261211-1200.md) fortführen. Private Version118 mit98Hinweisen und frischen Nationaldaten erfolgreich veröffentlicht und unabhängig bytegleich. Drei rnv-Originale12:09:39 hashgleich erneut geprüft. Alle37Bereiche und offenen Abnahmen bleiben erhalten; kein Status allein aufgrund programmierter Funktion hochgestuft.

@@ -76,7 +76,8 @@ def police_fallback():
         visit(nodes)
     results = list({entry["url"]:entry for entry in parser.entries}.values())[:35]
     if not results: raise ValueError("No verified Karlsruhe police article links on newsroom page")
-    return results
+    from police_publication import enrich_newest
+    return enrich_newest(results, get, NOW)
 
 items=[];sources={}
 try:
@@ -98,7 +99,7 @@ except Exception as exc:
         fallback=police_fallback()
         items.extend(fallback)
         sources["polizei"]="ok"
-        print("Police newsroom fallback:",len(fallback),"articles; publication times not verified")
+        print("Police newsroom fallback:",len(fallback),"articles; verified publication times:",sum(x.get('published') is not None for x in fallback))
     except Exception as fallback_exc:
         sources["polizei"]="error";print("Police newsroom fallback unavailable:",repr(fallback_exc))
 try:

@@ -24,6 +24,8 @@ jobs:
           ref: main
       - name: KVV-Parser vor dem Datenabruf prüfen
         run: python3 -m unittest discover -s tests -p test_kvv.py -v
+      - name: Veröffentlichungszeiten der Polizei prüfen
+        run: python3 -m unittest discover -s tests -p test_police_publication.py -v
       - name: Öffentliche Meldungen laden
         id: feeds
         continue-on-error: true

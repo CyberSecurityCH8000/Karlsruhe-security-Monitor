@@ -1,0 +1,37 @@
+{
+  "scheduledRun": "2026-12-11T16:00:00+01:00",
+  "verifiedAt": "2026-12-11T16:12:25.473540+01:00",
+  "appCommit": "7e7383c1cac488dd86048bdecac2a3fb64d8f134",
+  "pages": {
+    "run": 48810636168,
+    "result": "success",
+    "publicRnvSnapshotByteEqual": true
+  },
+  "watchdogDispatch": "2026-12-11T16:10:00.056885+01:00",
+  "workflows": {
+    "national": 48810398801,
+    "security": 48810399169,
+    "kvv": 48810399378,
+    "result": "all-success"
+  },
+  "national": {
+    "sourceTime": "2026-12-11T16:09:44+01:00",
+    "retrievedAt": "2026-12-11T16:10:13.654319+01:00",
+    "decodedItems": 357,
+    "sourceAgeSeconds": 161,
+    "gzipDecoded": true,
+    "sidecarClocksCountAndCompressedHashEqual": true
+  },
+  "securityCheckedAt": "2026-12-11T16:10:24.636397+01:00",
+  "kvvNoticesCheckedAt": "2026-12-11T16:10:12.576483+01:00",
+  "privateSite": {
+    "version": 119,
+    "commit": "1ca1b2d8580da23257866d3f332f420e17802de2",
+    "threeFilesByteEqual": true,
+    "anonymousDenied": true,
+    "activeGtfsSnapshot": "20261114_aca2479cdefb",
+    "gtfsValidThrough": "2026-12-12",
+    "newGtfsActivation": "blocked-last-authorized-upload-http-403"
+  },
+  "completeAcceptance": false
+}

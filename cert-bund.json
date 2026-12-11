@@ -3,7 +3,31 @@
     {
       "title": "[UPDATE] [hoch] Microsoft Windows: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093",
-      "published": "2026-12-11T08:31:26+00:00",
+      "published": "2026-12-11T10:16:25+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] Apache HTTP Server: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5165",
+      "published": "2026-12-11T10:06:26+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [mittel] Red Hat Enterprise Linux (luksmeta): Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5163",
+      "published": "2026-12-11T10:06:26+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] Unbound: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5154",
+      "published": "2026-12-11T10:06:25+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] Red Hat Enterprise Linux (resource-agents): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5159",
+      "published": "2026-12-11T10:06:25+00:00",
       "feedId": "wid"
     },
     {
@@ -208,12 +232,6 @@
       "title": "[NEU] [hoch] NGINX: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5174",
       "published": "2026-12-10T12:41:25+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] Unbound: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5154",
-      "published": "2026-12-10T12:36:41+00:00",
       "feedId": "wid"
     },
     {
@@ -505,27 +523,9 @@
       "feedId": "wid"
     },
     {
-      "title": "[NEU] [hoch] Apache HTTP Server: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5165",
-      "published": "2026-12-10T12:11:25+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "[NEU] [hoch] Jenkins: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5164",
       "published": "2026-12-10T12:11:25+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[NEU] [mittel] Red Hat Enterprise Linux (luksmeta): Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5163",
-      "published": "2026-12-10T12:11:25+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] Red Hat Enterprise Linux (resource-agents): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5159",
-      "published": "2026-12-10T12:06:40+00:00",
       "feedId": "wid"
     },
     {
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-11T08:31:26+00:00",
-      "retrievedAt": "2026-12-11T10:01:19.476066+00:00",
+      "sourceTime": "2026-12-11T10:16:25+00:00",
+      "retrievedAt": "2026-12-11T10:35:27.865252+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-09T11:46:25+00:00",
-      "retrievedAt": "2026-12-11T10:01:20.634062+00:00",
+      "retrievedAt": "2026-12-11T10:35:28.848709+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-10T13:05:00+00:00",
-      "retrievedAt": "2026-12-11T10:01:22.050645+00:00",
+      "retrievedAt": "2026-12-11T10:35:29.771906+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-11T08:31:26+00:00",
+  "sourceTime": "2026-12-11T10:16:25+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-11T10:01:22.050705+00:00",
-  "retrievedAt": "2026-12-11T10:01:22.050705+00:00",
+  "updated_at": "2026-12-11T10:35:29.771978+00:00",
+  "retrievedAt": "2026-12-11T10:35:29.771978+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

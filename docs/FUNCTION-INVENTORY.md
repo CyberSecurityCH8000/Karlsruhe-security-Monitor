@@ -162,3 +162,14 @@ Nachabnahme12:20: Reparaturf375181 tatsächlich live in beiden Ansichten, drei O
 ### Lauf 11.12.2026, 13 Uhr – begrenzte Fortschritte
 
 Polizei-Veröffentlichungszeiten über identische Original-URL/Titel aus zuvor geprüftem Snapshot erhalten; drei neue direkte Originalabrufe bestätigen jetzt sechs statt drei Zeiten. Vier neue Tests, insgesamt zehn Zeitparser- und drei Snapshot-Tests lokal bestanden. Öffentliche Nachabnahme im [13-Uhr-Protokoll](master-run-20261211-1300.md) fortführen. PrivateS5/S51-Liste14Ausfälle bis23:06 bei widersprüchlichemAVG-Kopf18Uhr;kein Endeerfunden. GTFS-AktivierungHTTP403 undübrigeLücken aller37Bereiche bleibenoffen.
+
+
+## Nachweise 11.12.2026, 16-Uhr-Lauf – Zwischenstand
+
+Private Version 119, Quelle 1ca1b2d8580da23257866d3f332f420e17802de2: 101 regionale Hinweise mit neuer S8-Störung Rastatt und Bauschlott-Bauhinweisen. Nationale Quelle 16:03:44 Uhr, 209 Hinweise, 26 belegte Haltezuordnungen, keine Fahrzeuge. QA und Build bestanden; drei echte Live-Dateien bytegleich, anonymer Zugriff abgewiesen. GTFS-Manifest weiterhin 20261114_aca2479cdefb, gültig bis 12.12.; letzter Upload HTTP 403, nicht behoben.
+
+Polizeizeit-Reparatur 9ab5414 nachabgenommen: 98 Python-CI-Tests einschließlich zehn Polizeizeit-Tests bestanden (CI 48779145851). Echter öffentlicher 15:35-Snapshot mit 15 von 30 belegten Originalzeiten; beide Browseransichten zeigen diese. Vier neue Regressionstests erhalten vorhandene Zeiten und weisen ungültige/widersprüchliche Daten zurück. Die fehlenden 15 Zeiten bleiben Lücke.
+
+Browser 16:02 Uhr: 60/60 Hybridkacheln geladen; amtliche Stuttgart-EFA mit aktuellen Prognosen. Heutiger VVS-Service und Netzdateihash erneut bestätigt; statisches Netz ist kein GPS. SQL: acht Boards 75–135 Sekunden alt, alle ok; Cron 3 aktiv, tatsächliche Daten zusätzlich gelesen. Öffentliches nationales Gzip dekodiert, 328 Hinweise, Quelle 15:44:44 Uhr; bei Nachprüfung 1.358 Sekunden alt, Uhren/Anzahl/komprimierter Sidecar-Hash identisch. Drei rnv-Originale fachlich erneut geprüft; zwei HTML-Hashänderungen ohne Änderung der kuratierten Betriebsangaben.
+
+Keine kosmetische Statusänderung der 37 Bereiche. Mobil-/Offline-/Geräte-Push-Gesamtabnahme und vollständiger 16-Länder-Demoabgleich bleiben offen. [Vollständiges 16-Uhr-Protokoll](master-run-20261211-1600.md).

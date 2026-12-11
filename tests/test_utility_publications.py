@@ -1,9 +1,20 @@
 import datetime as dt,json,pathlib,sys,unittest,tempfile
 from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
-from utility_publications import parse,enrich_recent
+from utility_publications import parse,enrich_recent,restoration_published
 import refresh_public_data as pipeline
 class UtilityTests(unittest.TestCase):
+ def test_full_area_restoration_after_partial_keeps_unknown_time(self):
+  wording='Stand 11:20 Uhr. Versorgung in weiten Teilen wiederhergestellt. Seit Freitagmorgen ist das gesamte Gebiet wieder mit Strom versorgt. Ursache war ein Kabelfehler.'
+  result=enrich_recent(parse(self.html(date='10.12.26',summary='Prüfung läuft.')),lambda _:self.detail(body=wording),today=dt.date(2026,12,11))
+  item=result['items'][0]
+  self.assertEqual(item['status'],'restoration-published');self.assertIn(wording,item['summary']);self.assertIsNone(item['publishedAt']);self.assertIsNone(result['sourceTime'])
+ def test_full_area_future_negated_partial_and_later_outage_stay_unknown(self):
+  for wording in ['Das gesamte Gebiet ist nicht wieder mit Strom versorgt.','Das gesamte Gebiet ist voraussichtlich wieder mit Strom versorgt.','Versorgung wurde teilweise wiederhergestellt.','Versorgung wurde wiederhergestellt. Erneute Stromstörung im Gebiet.','Das gesamte Gebiet ist wieder mit Strom versorgt. Weitere Bereiche sind noch ohne Strom.']:
+   with self.subTest(wording=wording):self.assertFalse(restoration_published(wording))
+ def test_negative_or_partial_index_wording_is_not_a_restoration(self):
+  for wording in ['Stromversorgung nicht wiederhergestellt.','Versorgung nur teilweise wieder hergestellt.','Wiederherstellung wird angestrebt.']:
+   with self.subTest(wording=wording):self.assertEqual(parse(self.html(summary=wording))['items'][0]['status'],'not-assessed')
  def detail(self,body='Stand 23:57 Uhr. Versorgung in weiten Teilen wiederhergestellt. Vollständige Behebung läuft.',title='Strommeldung',date='10.12.2026'):
   return f'<div id="pageContent1"><div class="col col1"><p>{date}</p><h1>{title}</h1><p>Prüfung läuft.</p><p>{body}</p></div><div class="col col2">Fremdinhalt</div></div><h2>Weitere Meldungen</h2>Alle Ausfälle beendet.'.encode()
  def test_recent_original_preserves_partial_wording_without_clearance(self):

@@ -1,10 +1,25 @@
 """Published network-operator notices, not an outage map or a completeness claim."""
 import datetime as dt
+import re
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 from zoneinfo import ZoneInfo
 BASE='https://www.netzservice-swka.de'
 SOURCE=BASE+'/netze/fuer-verbraucher/stoerungsmeldung.php'
+def restoration_published(text):
+ """Recognize explicit published restoration, never current availability or a time."""
+ confirmed=False
+ for sentence in re.split(r'(?<=[.!?])\s+',text.casefold()):
+  relevant=bool(re.search(r'versorg|wieder\s*hergestellt|stromausfall|stromstörung|unterbrechung|ohne strom',sentence))
+  uncertain=bool(re.search(r'\b(?:nicht|teilweise|voraussichtlich|soll|sollen|angestrebt)\b|weiten teilen|\berneut\w*\b|\bohne strom\b',sentence))
+  if relevant and uncertain:
+   confirmed=False
+   continue
+  if re.search(r'\b(?:stromversorgung|versorgung)\s+(?:(?:ist|wurde)\s+)?(?:inzwischen\s+)?wieder\s*hergestellt\b|\bdas gesamte gebiet\s+(?:ist\s+)?wieder mit strom versorgt\b',sentence):
+   confirmed=True
+  elif relevant and re.search(r'\b(?:unterbrochen|ausgefallen|besteht|andauernd)\b',sentence):
+   confirmed=False
+ return confirmed
 class Detail(HTMLParser):
  """Only the original article's first content column, excluding related notices."""
  def __init__(self):
@@ -38,8 +53,8 @@ def enrich_recent(data,fetch,today=None):
   detail=text[len(prefix):].strip()
   if not len(item['summary'])<=len(detail)<=2000 or not detail.startswith(item['summary']):raise ValueError('Missing or oversized operator detail')
   item['summary']=detail
-  # Full original wording is shown without classifying partial/negated restoration.
-  item['status']='not-assessed'
+  # A published full restoration remains historical evidence, not live clearance.
+  item['status']='restoration-published' if restoration_published(detail) else 'not-assessed'
  data['gaps'].append('Originaldetails der letzten sieben Tage werden mitgeprüft; Stand-Uhrzeiten bleiben Originaltext, keine erfundene Quellenzeit. Teilwiederherstellung ist keine vollständige Entwarnung.')
  return data
 class Notices(HTMLParser):
@@ -79,7 +94,7 @@ def parse(raw):
   key=(x['url'],date.isoformat(),x['title'])
   if key in seen:continue
   seen.add(key)
-  restored=any(s in x['summary'].lower() for s in ('wiederhergestellt','wieder hergestellt'))
+  restored=restoration_published(x['summary'])
   rows.append(dict(id=x['url'].rsplit('/',1)[-1],title=x['title'],summary=x['summary'],url=x['url'],publishedDate=date.isoformat(),publishedAt=None,status='restoration-published' if restored else 'not-assessed',sector='electricity' if 'strom' in x['title'].lower() else 'unspecified'))
  rows.sort(key=lambda x:x['publishedDate'],reverse=True)
  return dict(schemaVersion=1,items=rows,sourceTime=None,newestPublishedDate=rows[0]['publishedDate'],scope='Öffentliche Veröffentlichungen der Stadtwerke Karlsruhe Netzservice; keine vollständige Ausfallkarte für Strom, Gas, Wasser oder Telekommunikation.',license='Originaltexte: Rechte des Herausgebers; keine pauschale freie Lizenz festgestellt.',gaps=['Veröffentlichtes Datum ist taggenau; Uhrzeit und Quellen-Änderungszeit fehlen.','Alte oder als wiederhergestellt bezeichnete Meldungen sind keine aktuellen Ausfälle. Ein erfolgreicher Abruf ist keine Entwarnung.','Keine vollständige aktuelle Störungsabdeckung; das verlinkte Gemeinschaftsportal und Einzelanschlüsse werden nicht automatisch abgefragt.'])

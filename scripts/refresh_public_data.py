@@ -1,5 +1,5 @@
 """Validated official snapshots. Source failures preserve the last successful file."""
-import concurrent.futures, datetime as dt, json, math, pathlib, sys, urllib.request
+import concurrent.futures, datetime as dt, json, math, pathlib, sys, urllib.request, urllib.error
 from xml.etree import ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 URLS = {
@@ -17,11 +17,18 @@ URLS = {
 }
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 def fetch(url):
- req=urllib.request.Request(url,headers={'User-Agent':'KarlsruheSecurityMonitor/1.1 (+public-information-dashboard)','Cache-Control':'no-cache'})
- with urllib.request.urlopen(req,timeout=35) as res:
-  raw=res.read(16_000_001)
-  if len(raw)>16_000_000: raise ValueError('Response exceeds limit')
-  return raw
+ attempts=2 if url==URLS['gdacs'][1] else 1
+ for attempt in range(attempts):
+  try:
+   req=urllib.request.Request(url,headers={'User-Agent':'KarlsruheSecurityMonitor/1.1 (+public-information-dashboard)','Cache-Control':'no-cache'})
+   with urllib.request.urlopen(req,timeout=35) as res:
+    raw=res.read(16_000_001)
+    if len(raw)>16_000_000: raise ValueError('Response exceeds limit')
+    return raw
+  except (TimeoutError,urllib.error.URLError) as exc:
+   timeout=isinstance(exc,TimeoutError) or isinstance(getattr(exc,'reason',None),TimeoutError)
+   if attempt+1>=attempts or not timeout: raise
+   print('GDACS official RSS timed out; retrying the same source once')
 
 def atomic(name, data):
  p=ROOT/name; tmp=p.with_suffix(p.suffix+'.tmp')

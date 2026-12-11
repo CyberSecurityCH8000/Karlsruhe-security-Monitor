@@ -1,6 +1,18 @@
 {
   "items": [
     {
+      "title": "[UPDATE] [hoch] Valkey: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798",
+      "published": "2026-12-11T12:56:25+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [hoch] Apache Tika: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5237",
+      "published": "2026-12-11T12:56:25+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[UPDATE] [hoch] Apache HTTP Server: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5165",
       "published": "2026-12-11T12:36:54+00:00",
@@ -595,18 +607,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0105",
-      "published": "2026-12-11T10:46:58+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0047",
-      "published": "2026-12-11T10:46:58+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "Google Chrome / Microsoft Edge: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=8396c55d-07be-4ec4-a8c9-efd868d54c17",
       "published": "2026-12-11T10:46:26+00:00",
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-11T12:36:54+00:00",
-      "retrievedAt": "2026-12-11T12:40:25.067384+00:00",
+      "sourceTime": "2026-12-11T12:56:25+00:00",
+      "retrievedAt": "2026-12-11T13:20:12.660835+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-11T10:46:26+00:00",
-      "retrievedAt": "2026-12-11T12:40:25.543592+00:00",
+      "retrievedAt": "2026-12-11T13:20:13.313801+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-11T11:25:00+00:00",
-      "retrievedAt": "2026-12-11T12:40:25.958620+00:00",
+      "retrievedAt": "2026-12-11T13:20:13.791221+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-11T12:36:54+00:00",
+  "sourceTime": "2026-12-11T12:56:25+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-11T12:40:25.958660+00:00",
-  "retrievedAt": "2026-12-11T12:40:25.958660+00:00",
+  "updated_at": "2026-12-11T13:20:13.791285+00:00",
+  "retrievedAt": "2026-12-11T13:20:13.791285+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

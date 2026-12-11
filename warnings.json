@@ -1,8 +1,36 @@
 {
-  "warnings": [],
+  "warnings": [
+    {
+      "id": "lhp.LHP.BW.43.2.0.HVZBW.WARNSIM.1796986800.DEU",
+      "payload": {
+        "version": 23,
+        "type": "ALERT",
+        "id": "lhp.LHP.BW.43.2.0.HVZBW.WARNSIM.1796986800.DEU",
+        "hash": "c55a3dfa524bc881a309e37b9341c32dbd251b23b62471c404cad894fb3b0fa9",
+        "data": {
+          "headline": "Am Oberrhein von Neuburgweier bis Mannheim besteht gemäß Modellberechnung eine mäßige Hochwassergefährdung.",
+          "provider": "LHP",
+          "severity": "Moderate",
+          "urgency": "Immediate",
+          "msgType": "Alert",
+          "area": {
+            "type": "GRID",
+            "data": "343456+2,344069+2,344683+2,345296+2,345908+2,346521+2,347134+2,347748+1,348361+1,348973+2,349586+2,350198+2,350810+3,351422+3,352035+4,352650+2,353264+1,353875+3,354487+4,355099+4,355711+4,356323+4,356935+4,357548+3,358162,358775,359387+1,359999+2,360612+2,361225+2,361838+1,362451+1,363064+1,363677+1,364289+2,364902+2,365515+2,366127+2,366739+3,367351+3,367964+2,368577+2,369189+2,369802+2,370415+2,371028+2,371640+2,372252+3,372864+3,373477+2"
+          },
+          "valid": true
+        }
+      },
+      "i18nTitle": {
+        "de": "Am Oberrhein von Neuburgweier bis Mannheim besteht gemäß Modellberechnung eine mäßige Hochwassergefährdung."
+      },
+      "sent": "2026-12-11T13:03:01+01:00",
+      "onset": "2026-12-11T12:00:00+01:00",
+      "effective": "2026-12-11T12:00:00+01:00"
+    }
+  ],
   "sourceTime": null,
   "scope": "Karlsruhe (ARS 082120000000), keine bundesweite NINA-Abdeckung",
-  "updated_at": "2026-12-11T11:50:22.822404+00:00",
-  "retrievedAt": "2026-12-11T11:50:22.822404+00:00",
+  "updated_at": "2026-12-11T12:06:03.558312+00:00",
+  "retrievedAt": "2026-12-11T12:06:03.558312+00:00",
   "source": "https://warnung.bund.de/api31/dashboard/082120000000.json"
 }

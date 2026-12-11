@@ -1234,6 +1234,15 @@
       "description": "Es tritt leichter Frost um -1 °C auf."
     },
     {
+      "district": "108215000",
+      "title": "Amtliche WARNUNG vor DAUERREGEN",
+      "region": "Kreis und Stadt Karlsruhe",
+      "level": 3,
+      "start": 1796923800000,
+      "end": 1796979600000,
+      "description": "Nach bisher beobachteten Niederschlagsmengen bis 20 l/m² tritt weiterhin Dauerregen auf. Dabei werden nochmals Niederschlagsmengen bis 30 l/m² erwartet."
+    },
+    {
       "district": "109780000",
       "title": "Amtliche UNWETTERWARNUNG vor STARKEM SCHNEEFALL",
       "region": "Kreis Oberallgäu",
@@ -1286,15 +1295,6 @@
       "start": 1796972400000,
       "end": 1797008400000,
       "description": "Es tritt im Warnzeitraum oberhalb 800 m leichter Schneefall mit Mengen zwischen 1 cm und 3 cm auf. In Staulagen werden Mengen bis 5 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "108215000",
-      "title": "Amtliche WARNUNG vor DAUERREGEN",
-      "region": "Kreis und Stadt Karlsruhe",
-      "level": 3,
-      "start": 1796923800000,
-      "end": 1796979600000,
-      "description": "Nach bisher beobachteten Niederschlagsmengen bis 20 l/m² tritt weiterhin Dauerregen auf. Dabei werden nochmals Niederschlagsmengen bis 30 l/m² erwartet."
     },
     {
       "district": "116072000",
@@ -3934,15 +3934,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus nordwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "109279000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Dingolfing-Landau",
-      "level": 2,
-      "start": 1796958000000,
-      "end": 1796972400000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus nordwestlicher Richtung auf."
-    },
-    {
       "district": "108225000",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Neckar-Odenwald-Kreis",
@@ -3950,6 +3941,15 @@
       "start": 1796950800000,
       "end": 1796965200000,
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus nordwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
+      "district": "109279000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Dingolfing-Landau",
+      "level": 2,
+      "start": 1796958000000,
+      "end": 1796972400000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus nordwestlicher Richtung auf."
     },
     {
       "district": "108417000",
@@ -4186,6 +4186,15 @@
       "description": "Es tritt im Warnzeitraum oberhalb 800 m leichter Schneefall mit Mengen zwischen 1 cm und 3 cm auf. In Staulagen werden Mengen bis 5 cm erreicht. Verbreitet wird es glatt."
     },
     {
+      "district": "901055002",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Ostholstein - Küste",
+      "level": 2,
+      "start": 1796943600000,
+      "end": 1796972400000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
       "district": "909678999",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis und Stadt Schweinfurt",
@@ -4202,15 +4211,6 @@
       "start": 1796950800000,
       "end": 1796965200000,
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus nordwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
-      "district": "901055002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Ostholstein - Küste",
-      "level": 2,
-      "start": 1796943600000,
-      "end": 1796972400000,
-      "description": "Es besteht vereinzelt Glättegefahr."
     },
     {
       "district": "109278000",
@@ -4942,9 +4942,9 @@
       "description": "Es tritt leichter Frost zwischen 0 °C und -2 °C auf."
     }
   ],
-  "sourceTime": 1796955052000,
+  "sourceTime": 1796956967000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-11T02:20:14.049433+00:00",
-  "retrievedAt": "2026-12-11T02:20:14.049433+00:00",
+  "updated_at": "2026-12-11T02:55:15.268382+00:00",
+  "retrievedAt": "2026-12-11T02:55:15.268382+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

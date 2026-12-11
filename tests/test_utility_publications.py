@@ -1,9 +1,34 @@
 import datetime as dt,json,pathlib,sys,unittest,tempfile
 from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
-from utility_publications import parse
+from utility_publications import parse,enrich_recent
 import refresh_public_data as pipeline
 class UtilityTests(unittest.TestCase):
+ def detail(self,body='Stand 23:57 Uhr. Versorgung in weiten Teilen wiederhergestellt. Vollständige Behebung läuft.',title='Strommeldung',date='10.12.2026'):
+  return f'<div id="pageContent1"><div class="col col1"><p>{date}</p><h1>{title}</h1><p>Prüfung läuft.</p><p>{body}</p></div><div class="col col2">Fremdinhalt</div></div><h2>Weitere Meldungen</h2>Alle Ausfälle beendet.'.encode()
+ def test_recent_original_preserves_partial_wording_without_clearance(self):
+  data=parse(self.html(date='10.12.26',summary='Prüfung läuft.'))
+  result=enrich_recent(data,lambda _:self.detail(),today=dt.date(2026,12,11));item=result['items'][0]
+  self.assertIn('weiten Teilen',item['summary']);self.assertIn('Vollständige Behebung läuft',item['summary']);self.assertIn('23:57',item['summary']);self.assertNotIn('Alle Ausfälle',item['summary']);self.assertNotIn('Fremdinhalt',item['summary']);self.assertEqual(item['status'],'not-assessed');self.assertIsNone(result['sourceTime']);self.assertIsNone(item['publishedAt'])
+ def test_archive_not_refetched_and_limit_bounded(self):
+  data=parse(self.html());fetch=lambda _:self.fail('Historic detail must not be fetched')
+  enrich_recent(data,fetch,today=dt.date(2026,12,11))
+  recent=parse(self.html(date='10.12.26',summary='Prüfung läuft.'));recent['items']*=6
+  with self.assertRaises(ValueError):enrich_recent(recent,fetch,today=dt.date(2026,12,11))
+ def test_negative_and_partial_restoration_never_promoted(self):
+  for wording in ['Stromversorgung nicht wiederhergestellt.','Versorgung nur teilweise wiederhergestellt.','Vollständige Wiederherstellung wird angestrebt.']:
+   data=parse(self.html(date='10.12.26',summary='Prüfung läuft.'));data['items'][0]['status']='restoration-published'
+   result=enrich_recent(data,lambda _:self.detail(body=wording),today=dt.date(2026,12,11))
+   self.assertEqual(result['items'][0]['status'],'not-assessed');self.assertIn(wording,result['items'][0]['summary'])
+ def test_recent_mismatched_truncated_or_oversized_detail_rejected(self):
+  for raw in [b'<html>Temporary error</html>',self.detail(title='Andere Meldung'),self.detail(date='09.12.2026'),self.detail().replace(b'</div>',b''),self.detail(body='x'*2100)]:
+   with self.subTest(raw=raw[:60]),self.assertRaises(ValueError):enrich_recent(parse(self.html(date='10.12.26',summary='Prüfung läuft.')),lambda _:raw,today=dt.date(2026,12,11))
+ def test_recent_detail_failure_preserves_entire_last_good(self):
+  with tempfile.TemporaryDirectory()as name:
+   root=pathlib.Path(name);last=root/'utility-publications.json';last.write_text('{"updated_at":"2026-12-10T20:00:00Z","items":["last good"]}');before=last.read_bytes()
+   current=dt.datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Berlin')).strftime('%d.%m.%y')
+   with patch.object(pipeline,'ROOT',root),patch.object(pipeline,'fetch',side_effect=[self.html(date=current,summary='Prüfung läuft.'),OSError('detail timeout')]):
+    _,result=pipeline.refresh_one('utility-publications');self.assertFalse(result['ok']);self.assertTrue(result['retained']);self.assertIn('detail timeout',result['error']);self.assertEqual(last.read_bytes(),before)
  def html(self,date='22.09.26',url='/netze/aktuelles/meldungen/strom.php',summary='Versorgung wurde wiederhergestellt.'):
   return f'<h1>Störungsmeldung</h1><article data-url="{url}"><picture><img src="x"><source srcset="x"></picture><div class="listEntryDate">{date}</div><h2>Strommeldung</h2><div class="listEntryDescription"><b>{summary}</b></div></article>'.encode()
  def test_day_precision_and_restoration_not_current(self):

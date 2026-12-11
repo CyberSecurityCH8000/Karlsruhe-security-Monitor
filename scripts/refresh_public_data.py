@@ -100,6 +100,9 @@ def refresh_one(kind):
    try:previous=json.loads((ROOT/name).read_text())
    except (ValueError,OSError):previous=None
    data=collect(fetch,previous)
+  elif kind=='utility-publications':
+   from utility_publications import enrich_recent
+   data=enrich_recent(parse(kind,fetch(url)),fetch)
   else:data=parse(kind,fetch(url))
   retrieved=now()
   data.update(updated_at=retrieved,retrievedAt=retrieved,source=url)

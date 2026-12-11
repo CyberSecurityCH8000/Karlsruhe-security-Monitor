@@ -122,3 +122,8 @@ Tägliche sechs Baustellenquellen neu verarbeitet, 10486 Einträge und unabhäng
 ## Tatsächliche Teilnachweise 11.12.2026 · 04 Uhr
 
 GTFS-Neubau nach reproduziertem Sortier-Speicherfehler auf begrenzte Abfragen umgestellt; 24999 Linien/2509825 Fahrten vollständig gebaut, Roh-QA aller256 Pakete/615 Kacheln und819 Originalfahrten bestanden. Private Version113 veröffentlicht. Aktivierung ausdrücklich weiterhin offen: normaler autorisierter PUT trotz erneuerter kurzlebiger Autorisierung HTTP403; letzter aktiver Fahrplan bis12.12. erhalten, sichtbare Wartungsanzeige und Beleg aktualisiert. Kein kosmetischer Statuswechsel der37 Bereiche. Öffentlicher Nationalfeed04:08:44 dekodiert und Hash bestätigt, echte erfolgreiche National-/KVV-/Pages-Nachläufe und aktuelle SQL-/Cron-/Servertafeln gelesen. Browser Hybridkarte und EFA-BW04:08 mit realen Prognosezeilen geprüft. Einzelne NINA-Abrufstände widersprechen sich zeitlich; keine Entwarnung. [04-Uhr-Protokoll mit allen Änderungen, Tests und Restblockern](master-run-20261211-0400.md).
+
+
+## Neuer Teilnachweis Versorgung · 11.12.2026
+
+Vorher nur Netzservice-Teaser, jetzt begrenzt auch geprüfte aktuelle Originalartikel in der bestehenden Pipeline. Tatsächlicher Detailabruf04:37:58 belegt Teilwiederherstellung Bergwald/Wolfartsweier um22:23 und laufende vollständige Behebung; keine Entwarnung oder künstliche Quellenzeit. Acht Python-Tests und bestehende UI-/Offline-/Fehler-/Erhaltungsprüfungen mit realem Datensatz erfolgreich. CI/Pages/Browser nach Commit separat abzunehmen;37 Bereiche unverändert erhalten. [Änderungen und Grenzen](master-run-20261211-0435.md).

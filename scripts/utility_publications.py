@@ -5,6 +5,43 @@ from urllib.parse import urljoin,urlsplit
 from zoneinfo import ZoneInfo
 BASE='https://www.netzservice-swka.de'
 SOURCE=BASE+'/netze/fuer-verbraucher/stoerungsmeldung.php'
+class Detail(HTMLParser):
+ """Only the original article's first content column, excluding related notices."""
+ def __init__(self):
+  super().__init__(convert_charrefs=True);self.depth=0;self.column=None;self.content=False;self.done=False;self.parts=[]
+ def handle_starttag(self,tag,attrs):
+  attrs=dict(attrs)
+  if attrs.get('id')=='pageContent1':self.content=True
+  if tag in ('img','source','br','input','meta','link','hr'):
+   if self.column is not None:self.parts.append(' ')
+   return
+  self.depth+=1
+  classes=attrs.get('class','').split()
+  if self.content and not self.done and self.column is None and 'col' in classes and 'col1' in classes:self.column=self.depth
+ def handle_endtag(self,tag):
+  if tag in ('img','source','br','input','meta','link','hr'):return
+  if self.column==self.depth:self.column=None;self.done=True
+  self.depth-=1
+ def handle_data(self,data):
+  if self.column is not None:self.parts.append(data)
+
+def enrich_recent(data,fetch,today=None):
+ """Bounded official detail retrieval; a failed check retains the whole last-good file."""
+ today=today or dt.datetime.now(ZoneInfo('Europe/Berlin')).date()
+ recent=[x for x in data['items'] if 0<=(today-dt.date.fromisoformat(x['publishedDate'])).days<=7]
+ if len(recent)>5:raise ValueError('Too many recent operator details for bounded retrieval')
+ for item in recent:
+  p=Detail();p.feed(fetch(item['url']).decode('utf-8-sig'));p.close()
+  text=' '.join(' '.join(p.parts).split())
+  prefix=dt.date.fromisoformat(item['publishedDate']).strftime('%d.%m.%Y')+' '+item['title']+' '
+  if not p.done or not text.startswith(prefix):raise ValueError('Operator detail does not match notice date/title')
+  detail=text[len(prefix):].strip()
+  if not len(item['summary'])<=len(detail)<=2000 or not detail.startswith(item['summary']):raise ValueError('Missing or oversized operator detail')
+  item['summary']=detail
+  # Full original wording is shown without classifying partial/negated restoration.
+  item['status']='not-assessed'
+ data['gaps'].append('Originaldetails der letzten sieben Tage werden mitgeprüft; Stand-Uhrzeiten bleiben Originaltext, keine erfundene Quellenzeit. Teilwiederherstellung ist keine vollständige Entwarnung.')
+ return data
 class Notices(HTMLParser):
  def __init__(self):
   super().__init__(convert_charrefs=True);self.current=None;self.depth=0;self.capture=[];self.rows=[]

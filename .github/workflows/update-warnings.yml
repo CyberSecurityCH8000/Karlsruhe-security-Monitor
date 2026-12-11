@@ -69,8 +69,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/refresh_public_data.py
       - name: Geprüfte Daten veröffentlichen
+        id: publish
         run: python3 scripts/publish_security_snapshot.py
       - name: Veröffentlichte Quellenzeit kontrollieren
+        id: verify
         if: always() && steps.feeds.outcome != 'skipped' && steps.feeds.outcome != ''
         run: |
           git fetch origin main
@@ -101,7 +103,16 @@ jobs:
           if failures:
               sys.exit('Unverified published sources: '+', '.join(failures))
           PY
-      - name: Quellenfehler sichtbar melden
-        if: steps.feeds.outcome == 'failure'
-        run: exit 1
+      - name: Quellenfehler oder bestätigte Wiederherstellung melden
+        if: always() && steps.feeds.outcome == 'failure'
+        env:
+          PUBLISH_RESULT: ${{ steps.publish.outcome }}
+          VERIFY_RESULT: ${{ steps.verify.outcome }}
+        run: |
+          if [ "$PUBLISH_RESULT" = success ] && [ "$VERIFY_RESULT" = success ]; then
+            echo '::warning::Initial source fetch failed; bounded publication recapture recovered and the published source timestamps were verified. See source-fetch logs for the original error.'
+          else
+            echo '::error::Initial source fetch failed and publication recovery was not fully verified.'
+            exit 1
+          fi
 

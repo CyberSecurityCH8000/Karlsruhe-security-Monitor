@@ -140,3 +140,8 @@ BSI/CERT-Bund-Modul vom WID-Teilfeed auf drei tatsächlich geprüfte amtliche Fe
 
 
 VRN-Nachtrag06:26:Sechs Tafeln213Sekunden alt erkannt;native Migration20261211052127 korrigiert nur Fälligkeitsjitter. Sechs SQL-Fälle,regulärer Nachlauf auf06:25 und alle sieben Tafeln100Sekunden alt sowie echte Ludwigshafen-Anzeige89Sekunden belegt. Keine Gesamt-/GPS-/Push-/Gerätehochstufung. [Protokoll](master-run-20261211-0600.md).
+
+
+## Tatsächliche Teilnachweise 11.12.2026 · 10 Uhr
+
+Warnungsworkflow unterscheidet früheren Fehler von nachweislich erfolgreicher Wiederherstellung;16 ausgeführte Shell-Fälle,echter Fehlererhalt bei Berlin429 und erfolgreicher einmaliger Retry mit vollständiger vorhandener CI belegt. Heutiger öffentlicher Straßenexport aus bereits geprüften sechs Originalfeeds mit unveränderter00:06-Quellenzeit,Originalgeometrien und zwei Exporttests. PrivateVersion116/neue regionaleDetails,weitere echteKVV/VRN- undStuttgart-Originaltafelprüfung. Keine Hochstufung der37Bereiche;GTFS-Aktivierung bis12.12. bleibtHTTP403-Blocker. [Alle Änderungen, Tests und Grenzen](master-run-20261211-1000.md).

@@ -132,3 +132,8 @@ Vorher nur Netzservice-Teaser, jetzt begrenzt auch geprüfte aktuelle Originalar
 ## Tatsächliche Teilnachweise 11.12.2026 · 05 Uhr
 
 Drei rnv-Originale vollständig neu abgerufen und exakt roh-bytegleich bestätigt; echte Prüfzeiten in der bestehenden Datei nachgeführt, keine Ereigniszeit/Geometrie/Entwarnung verändert. Mannheim-Filter im echten Browser auf reale +12-Minuten-Prognose und Ausfall angewendet; KVV-Serverdaten in beiden UIs sowie direkte Betreiberantwort/CORS/40geparste Fahrten geprüft. Stuttgarter Originaliframe05:02 und gerenderte OSM-Karte gelesen. Kein Gesamt-/Geräteabschluss,keine kosmetische Hochstufung. Private GTFS-Aktivierung weiterhin HTTP403-Blocker,aktives Manifest bis12.12. erneut gelesen. [Prüfprotokoll](master-check-20261211-0500.md).
+
+
+## Tatsächliche Reparatur 11.12.2026 · 06 Uhr
+
+BSI/CERT-Bund-Modul vom WID-Teilfeed auf drei tatsächlich geprüfte amtliche Feeds erweitert:100WID/30BürgerCERT/30BITS mit getrennten Original-/Abrufzeiten,keine künstlichen Uhren. Sechs Python-Tests,einschließlich aller Teilfehlerpositionen/atomarem Erhalt,erweiterte UI-/Offline-/Uhren-/Races- und bestehende SW-Tests erfolgreich. Echter Abruf06:09:45 mit160Einträgen. Neue Metadatenvalidierung und Cachev20. Status der37Bereiche vor CI-/Live-Abnahme unverändert. Neue S1/S11-Fahrtausfallliste aus05:33Original erhalten,unklare Schreibweise09;05 nicht still korrigiert. [Änderungsprotokoll](master-run-20261211-0600.md).

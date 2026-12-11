@@ -100,6 +100,9 @@ def refresh_one(kind):
    try:previous=json.loads((ROOT/name).read_text())
    except (ValueError,OSError):previous=None
    data=collect(fetch,previous)
+  elif kind=='cert-bund':
+   from additional_sources import collect_cert
+   data=collect_cert(fetch)
   elif kind=='utility-publications':
    from utility_publications import enrich_recent
    data=enrich_recent(parse(kind,fetch(url)),fetch)

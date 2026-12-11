@@ -24,5 +24,9 @@ let release;replies['cert-bund.json']=()=>new Promise(r=>release=r);const old=re
 replies['cert-bund.json']={...cert(),retrievedAt:'2026-12-04T12:00:00Z',sourceTime:'2026-12-04T12:00:00Z'};await reload(c);a.match(text(c),/Latest advisory/);
 for(const path of ['index.html','lage.html'])a.match(fs.readFileSync(path,'utf8'),/src="\.\/additional-sources.js"/);
 a.match(fs.readFileSync('sw.js','utf8'),/cert-bund.json/);a.match(fs.readFileSync('sw.js','utf8'),/pegel-maxau.json/);
+const defs=[['wid','https://wid.cert-bund.de/content/public/securityAdvisory/rss'],['buerger-cert','https://wid.cert-bund.de/content/public/buergercert/rss'],['bsi-bits','https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml']];
+function multi(){const d=cert();d.feeds=defs.map(([id,url])=>({id,url,sourceTime:stamp(),retrievedAt:stamp(),items:1}));d.items=defs.map(([feedId],i)=>({...d.items[0],feedId,title:'Verified '+feedId,url:d.items[0].url+'&id='+i}));return d}
+replies['cert-bund.json']=multi();await reload(c);a.match(text(c),/BürgerCERT/);a.match(text(c),/BSI BITS/);a.match(text(c),/keine vollständige BSI/);const good=body.children[0];
+for(const corrupt of [d=>d.feeds=null,d=>d.feeds.pop(),d=>d.feeds[0].url='https://example.org/rss',d=>d.feeds[1].id='wid',d=>d.feeds[1].items=31,d=>d.feeds[2].retrievedAt='2099-01-01T00:00:00Z',d=>d.items[0].feedId='unknown',d=>d.feeds[0].sourceTime='2026-12-04T13:00:00']){const d=multi();corrupt(d);replies['cert-bund.json']=d;await reload(c);a.equal(body.children[0],good,'bad subfeed keeps whole last good card');a.match(text(c),/bleibt erhalten/)}
 console.log('PASS actual CERT/Maxau panel: timezone/future/schema/link rejection; atomic last-good retention; advancing age and persistent offline/errors; recovery and request races; both views and offline allowlist. Simulated network/DOM, no device E2E.');
 })().catch(e=>{console.error(e);process.exit(1)});

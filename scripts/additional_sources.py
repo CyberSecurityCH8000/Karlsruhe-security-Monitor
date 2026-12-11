@@ -3,6 +3,27 @@ import datetime as dt, json, math
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
+CERT_FEEDS=(
+ ('wid','https://wid.cert-bund.de/content/public/securityAdvisory/rss',100),
+ ('buerger-cert','https://wid.cert-bund.de/content/public/buergercert/rss',30),
+ ('bsi-bits','https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml',30),
+)
+
+def collect_cert(fetch):
+    rows=[];feeds=[];seen=set()
+    for feed_id,url,limit in CERT_FEEDS:
+        # Fail closed as one snapshot; the existing pipeline retains the entire last good file.
+        try: parsed=cert(fetch(url))
+        except Exception as exc: raise ValueError(f'{feed_id}: {type(exc).__name__}: {exc}') from exc
+        stamp=dt.datetime.now(dt.timezone.utc).isoformat()
+        selected=parsed['items'][:limit]
+        feeds.append(dict(id=feed_id,url=url,sourceTime=parsed['sourceTime'],retrievedAt=stamp,items=len(selected)))
+        for item in selected:
+            key=(item['url'],item['title'],item['published'])
+            if key in seen: continue
+            seen.add(key);rows.append({**item,'feedId':feed_id})
+    rows.sort(key=lambda x:x['published'],reverse=True)
+    return dict(items=rows,feeds=feeds,sourceTime=max(x['sourceTime'] for x in feeds),scope='Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.')
 
 def timestamp(value):
     try:

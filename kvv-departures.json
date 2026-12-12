@@ -2,93 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-12T18:57:51+01:00",
+  "sourceTime": "2026-12-12T19:30:19+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "2788f76b4ffc4329600350584362572815c846796c99aeeabc4cfd567aa3b5a0",
-      "operatorTripKey": "s26-kvv-21004-R-E.154",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-12T18:55:00+01:00",
-      "expectedAt": "2026-12-12T19:01:00+01:00",
-      "delayMinutes": 6,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "46666c72593b081620b00736930e4a21eaa0b827ff9ea5c6a3a41784f07caa5e",
-      "operatorTripKey": "s26-kvv-17031-R-E.35",
-      "line": "ALT31",
-      "direction": "Hagsfeld Bahnhof",
-      "platform": "Bstg. A",
-      "plannedAt": "2026-12-12T18:58:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
-      "positionType": "none"
-    },
-    {
-      "id": "e635f826311e13fa591752ad58fb8c23ac87d990c99a0a7a141f623822a78a60",
-      "operatorTripKey": "s26-kvv-21004-H-E.1217",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-12T19:02:00+01:00",
-      "expectedAt": "2026-12-12T19:02:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "c2d7576f2ccb7b42cce7a22eeec0d8933e5c72f8e46c4a035e9d3e3afb4387e8",
-      "operatorTripKey": "s26-kvv-21007-H-E.1397",
-      "line": "E",
-      "direction": "Essenweinstraße",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-12T19:03:00+01:00",
-      "expectedAt": "2026-12-12T19:03:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "e9618f9c3e66e7af0b8950f8b1746fcefd3425849c99c0badb42ee86348dc878",
-      "operatorTripKey": "s26-kvv-21004-R-E.449",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-12T19:15:00+01:00",
-      "expectedAt": "2026-12-12T19:15:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "a3065e3cf36a57fc6199aaf4f3242b0fed979a200086b8d886165581f7e7592b",
-      "operatorTripKey": "s26-kvv-17031-R-E.36",
-      "line": "ALT31",
-      "direction": "Hagsfeld Bahnhof",
-      "platform": "Bstg. A",
-      "plannedAt": "2026-12-12T19:18:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
-      "positionType": "none"
-    },
-    {
-      "id": "b053db7e514edc2e18d1fbacc201b222e166ee289532d2118c53c28b354b5aed",
-      "operatorTripKey": "s26-kvv-21004-H-E.1219",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-12T19:22:00+01:00",
-      "expectedAt": "2026-12-12T19:22:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "ba926fd5599350d46f4d45e1e2b92ef0730dd692b06ae8dbd8ce8addaa12abc7",
       "operatorTripKey": "s26-kvv-21004-R-E.453",
@@ -96,8 +12,8 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-12T19:35:00+01:00",
-      "expectedAt": "2026-12-12T19:35:00+01:00",
-      "delayMinutes": 0,
+      "expectedAt": "2026-12-12T19:36:00+01:00",
+      "delayMinutes": 1,
       "status": "prediction",
       "positionType": "none"
     },
@@ -156,9 +72,9 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-12T20:02:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-12T20:02:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -192,9 +108,9 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-12T20:22:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-12T20:22:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -204,9 +120,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-12T20:35:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-12T20:35:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -240,9 +156,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-12T20:55:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-12T20:55:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -484,6 +400,90 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "d1fed43e9f5fac6ee32476eb9560f27f28ad26e28e4f82d940452027834ceeac",
+      "operatorTripKey": "s26-kvv-17031-R-E.48",
+      "line": "ALT31",
+      "direction": "Hagsfeld Bahnhof",
+      "platform": "Bstg. A",
+      "plannedAt": "2026-12-12T23:18:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "5ca9d7080d901fbaeb048c374a0c888d9d444a4d63fec60d5c628a9f0d06e73a",
+      "operatorTripKey": "s26-kvv-21004-H-E.1524",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-12T23:22:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "cf000f694415a6bda54fe0ad937c38e0e9261c63631960da15840c8652243bc1",
+      "operatorTripKey": "s26-kvv-21004-R-E.172",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-12T23:35:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "c3babd5a156965e6cfb660e5715220bbe3577ed0049da86743f201d987404ff4",
+      "operatorTripKey": "s26-kvv-17031-R-E.49",
+      "line": "ALT31",
+      "direction": "Hagsfeld Bahnhof",
+      "platform": "Bstg. A",
+      "plannedAt": "2026-12-12T23:38:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "8b096da46d30a4a96c30b9a643c50766701c3392dd71d53a53dfb1e72d0b9f8b",
+      "operatorTripKey": "s26-kvv-21004-H-E.1237",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-12T23:52:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "f2bc302dae2442ae9e545392861a675a4caa37abef073fad50aa31adc21a2d4c",
+      "operatorTripKey": "s26-kvv-21004-R-E.482",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-13T00:05:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "2cfca3394c85e5431b9a3d10a5475f8ab5c308739d8f6a12b9cd02b56a343f46",
+      "operatorTripKey": "s26-kvv-21004-H-E.1530",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-13T00:22:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-12T17:57:52.383125+00:00",
-  "retrievedAt": "2026-12-12T17:57:52.383125+00:00",
+  "updated_at": "2026-12-12T18:30:20.447247+00:00",
+  "retrievedAt": "2026-12-12T18:30:20.447247+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

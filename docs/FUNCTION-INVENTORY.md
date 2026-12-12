@@ -228,3 +228,8 @@ Tatsächlicher öffentlicher BSI-BITS-Verbindungsreset im Lauf48938309856 erkann
 ### 12.12.2026, 08 Uhr – nachgewiesene Pflege und Grenzen
 
 Zuerst öffentlicheStatusdateien/dekodiertesNationalgzip/SQLProbesundRecoverygeprüft. NationalerNachlauf48944112591/Pages48944135944erfolgreich,echteQuelle07:54:44,257Hinweise,Hash/Anzahl/Uhrenidentisch. AlleachtunabhängigenBoards08:01frisch. BeideöffentlichenUIsbestätigenneueLinie4-AusfälleabWaldstadtZentrum08:22Oberreut/09:35Waldstadt,keineerfundeneUrsache/Ersatzstrecke. BeideMorgenkartenStraße15/15,Satellit15/15,Hybrid30/30undStuttgartOriginaliframe07:58tatsächlichgeprüft. KurzzeitigerSW503beimeinzigenRetrybehoben. PrivateVersion128/ff25685emit175Hinweisen/25HaltezuordnungennachQA/Buildveröffentlicht,dreiDateienbytegleich,Freigabeerhalten. Dreirnv-Originale08:02rohhashgleichneuabgerufen,nurPrüfzeitennachgeführt. Fälligeprivate08-Uhr-Textausgabe1282Wörtererstellt,keinneuesVideo. Keinekosmetische37erHochstufung;GTFS-AktivierungHTTP403undweitereGesamtabnahmelückenbleibenoffen. [VollständigerÄnderungsbericht](master-run-20261212-0800.md).
+
+
+### 12.12.2026, 11 Uhr – LHP-Reparatur in Nachabnahme
+
+Fehlenden fünften BBK-LHP-Kanal und Parserlücke de-DE anhand echter CAP-Antworten korrigiert. Acht NINA-Python-Tests, 91 lokale Teilkopie-Tests (drei übersprungen), NINA-UI und SW-/KVV-SW-Checks bestanden; echter Gesamtabruf mit drei aktiven LHP-Warnungen samt Originalzeiten und Geometrien. Öffentliche CI-/UI-Abnahme noch offen; alle37Bereiche vorerst ohne Statushochstufung erhalten. [Änderungen, Kernprüfungen und Restblocker](master-run-20261212-1100.md).

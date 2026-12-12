@@ -3,7 +3,7 @@ import concurrent.futures,datetime as dt,json,math,re
 from html import unescape
 from urllib.parse import quote
 BASE='https://warnung.bund.de/api31/'
-CHANNELS=('mowas','katwarn','biwapp','police')
+CHANNELS=('mowas','katwarn','biwapp','police','lhp')
 def now():return dt.datetime.now(dt.timezone.utc).isoformat()
 def text(s):return unescape(re.sub(r'<[^>]*>',' ',str(s or ''))).strip()
 def index(raw):
@@ -28,7 +28,7 @@ def geometry(d):
 def detail(d,identifier):
  if d.get('identifier')!=identifier or d.get('scope')!='Public' or not isinstance(d.get('info'),list):raise ValueError('Invalid NINA warning detail')
  if d.get('status')!='Actual':return None
- info=next((x for x in d['info']if x.get('language')=='de'),None)
+ info=next((x for x in d['info']if str(x.get('language','')).lower() in {'de','de-de'}),None)
  if not info or not info.get('headline'):raise ValueError('Missing German warning information')
  sent=d.get('sent')
  for value in [sent,info.get('onset'),info.get('effective'),info.get('expires')]:
@@ -67,4 +67,4 @@ def collect(fetch,previous=None):
    archive[row['id']]={**row,'archivedAt':stamp,'archiveReason':'CAP-Cancel'if row['msgType']=='Cancel'else 'Veröffentlichtes CAP-Zeitfenster abgelaufen; keine technische Entwarnung.'}
   else:archive.pop(row['id'],None)
  active=[x for x in items if x['id']not in archive]
- return dict(items=active,archive=list(archive.values())[-500:],channels={k:{'url':BASE+k+'/mapData.json','count':len(v),'retrievedAt':stamp}for k,v in channels.items()},sourceTime=None,scope='Deutschlandweite NINA-Indexkanäle MoWaS/KATWARN/BIWAPP/Polizei; keine vollständige Einsatzlage. DWD separat, LHP hier nicht angebunden.',license='Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.',attribution='Warnung.bund.de / BBK und jeweilige herausgebende Behörden',errors=[{'id':x['id'],'error':x.get('error')or x.get('geometryError')}for x in items if x.get('error')or x.get('geometryError')])
+ return dict(items=active,archive=list(archive.values())[-500:],channels={k:{'url':BASE+k+'/mapData.json','count':len(v),'retrievedAt':stamp}for k,v in channels.items()},sourceTime=None,scope='Deutschlandweite NINA-Indexkanäle MoWaS/KATWARN/BIWAPP/Polizei/LHP; LHP sind veröffentlichte Hochwasser-CAP-Warnungen über BBK, keine vollständige Pegel- oder HVZ-Vorhersageabdeckung. DWD separat; keine vollständige Einsatzlage.',license='Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.',attribution='Warnung.bund.de / BBK und jeweilige herausgebende Behörden',errors=[{'id':x['id'],'error':x.get('error')or x.get('geometryError')}for x in items if x.get('error')or x.get('geometryError')])

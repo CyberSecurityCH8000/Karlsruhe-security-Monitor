@@ -24,4 +24,27 @@ class NinaNational(unittest.TestCase):
   with self.assertRaises(ValueError):n.index(b'{}')
   d=self.detail();d['sent']='2026-12-03T06:00:00'
   with self.assertRaises(ValueError):n.detail(d,'mow.test-1')
+ def test_german_regional_language_and_original_clocks(self):
+  d=self.detail();d['info'][0]['language']='de-DE'
+  row=n.detail(d,'mow.test-1');self.assertEqual(row['sourceTime'],d['sent'])
+  d['info'][0]['language']='en'
+  with self.assertRaises(ValueError):n.detail(d,'mow.test-1')
+ def lhp_fetch(self,url,cancel=False):
+  if 'mapData' in url:return json.dumps([{'id':'lhp.LHP.BY.test_478'}]if '/lhp/'in url or '/mowas/'in url else[]).encode()
+  if url.endswith('.geojson'):return self.fetch(url)
+  d=self.detail();d['identifier']='lhp.LHP.BY.test_478';d['info'][0]['language']='de-DE';d['info'][0]['headline']='Hochwasserwarnung';d['msgType']='Cancel' if cancel else 'Alert'
+  return json.dumps(d).encode()
+ def test_lhp_deduplicated_with_exact_geometry(self):
+  d=n.collect(self.lhp_fetch);self.assertEqual(len(d['items']),1);row=d['items'][0]
+  self.assertEqual(row['channels'],['mowas','lhp']);self.assertEqual(row['geometry']['features'][0]['geometry']['coordinates'][0][0],[8,49])
+  self.assertEqual(d['channels']['lhp']['count'],1);self.assertIn('/lhp/mapData.json',d['channels']['lhp']['url']);self.assertIn('BBK',d['scope'])
+ def test_lhp_cancel_is_archived(self):
+  d=n.collect(lambda u:self.lhp_fetch(u,cancel=True));self.assertEqual(d['items'],[]);self.assertEqual(d['archive'][0]['archiveReason'],'CAP-Cancel')
+ def test_lhp_index_failure_does_not_confirm_partial_success(self):
+  previous=n.collect(self.lhp_fetch);saved=json.dumps(previous,sort_keys=True)
+  def broken(url):
+   if '/lhp/' in url:raise OSError('LHP unavailable')
+   return self.lhp_fetch(url)
+  with self.assertRaises(OSError):n.collect(broken,previous)
+  self.assertEqual(json.dumps(previous,sort_keys=True),saved)
 if __name__=='__main__':unittest.main()

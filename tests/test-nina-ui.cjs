@@ -10,9 +10,9 @@ async function setup(first){
  return{panel:anchor.afterNode,layer,get clears(){return clears},get polygons(){return polygons},get attached(){return attached},async refresh(value){response=value;timer();await tick()}};
 }
 (async()=>{
- const fresh={updated_at:'fresh',scope:'four channels',license:'attribution',items:[{title:'<script>unsafe</script>',sourceTime:'original-source',retrievedAt:'original-detail',description:'Original text',area:['Region'],geometry:{type:'FeatureCollection',features:[]},url:'https://warnung.bund.de/api31/warnings/test.json'}]};
+ const fresh={updated_at:'fresh',scope:'five channels',channels:{lhp:{count:7,retrievedAt:'actual-lhp-retrieval'}},license:'attribution',items:[{title:'<script>unsafe</script>',sourceTime:'original-source',retrievedAt:'original-detail',description:'Original text',area:['Region'],geometry:{type:'FeatureCollection',features:[]},url:'https://warnung.bund.de/api31/warnings/test.json'}]};
  const ui=await setup(fresh),status=ui.panel.children[1],toggle=ui.panel.children[2].children[0],list=ui.panel.children[3];
- assert.equal(list.children.length,1);assert.equal(ui.polygons,1);assert.equal(list.children[0].children[0].textContent,'<script>unsafe</script>');
+ assert.match(status.textContent,/LHP: 7 Indexeinträge, Abruf actual-lhp-retrieval/);assert.equal(list.children.length,1);assert.equal(ui.polygons,1);assert.equal(list.children[0].children[0].textContent,'<script>unsafe</script>');
  assert.match(list.children[0].children[1].textContent,/original-source/);assert.match(list.children[0].children[1].textContent,/original-detail/);
  const original=list.children[0],clearCount=ui.clears;
  await ui.refresh(new Error('offline'));assert.equal(list.children[0],original);assert.equal(ui.clears,clearCount);assert.equal(ui.polygons,1);assert.match(status.textContent,/Letzter geprüfter Stand vom fresh/);assert.match(status.textContent,/keine aktuelle Bestätigung/);

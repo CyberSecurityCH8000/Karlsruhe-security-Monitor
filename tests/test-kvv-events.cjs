@@ -60,8 +60,20 @@ const {stripTypeScriptTypes} = require('node:module');
  // Execute the current real production snapshot too, using its ORIGINAL retrieval time.
  const production=JSON.parse(fs.readFileSync('kvv-notices.json'));
  const productionStatus=JSON.parse(fs.readFileSync('kvv-source-status.json'));
- const actual=await core.inspectKvvFeed(production,productionStatus,Date.parse(production.retrievedAt));
- assert(actual.records.length>0);assert.equal(core.planKvvChanges(actual,null,'alle',now).changes.length,0);
+ // A source outage must fail closed for push without blocking unrelated source refreshes.
+ // Keep the production error state intact; fixture checks above exercise healthy data.
+ if (production.detailErrors?.length || productionStatus.ok !== true ||
+     productionStatus.partial !== false || productionStatus.errors?.length) {
+  await assert.rejects(core.inspectKvvFeed(production,productionStatus,Date.parse(production.retrievedAt)),
+    /Incomplete KVV source check/);
+ } else {
+  const actual=await core.inspectKvvFeed(production,productionStatus,Date.parse(production.retrievedAt));
+  assert(actual.records.length>0);assert.equal(core.planKvvChanges(actual,null,'alle',now).changes.length,0);
+ }
+ // Regression: a retained partial production snapshot is rejected, never repaired by a test.
+ const partialProduction=clone(feed);partialProduction.detailErrors=[{url:source,error:'HTTP 502'}];
+ await assert.rejects(core.inspectKvvFeed(partialProduction,{...status,ok:false,partial:true,errors:['HTTP 502']},now),
+   /Incomplete KVV source check/);
  const requests=[];
  const fakeFetch=async url=>{requests.push(url);return new Response(JSON.stringify(url.endsWith('kvv-notices.json')?feed:status));};
  const check=await core.checkKvvReadiness(fakeFetch,now);

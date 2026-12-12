@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.parse import urljoin,urlparse
+from urllib.error import HTTPError,URLError
 HOSTS={'www.kvv.de','www.avg.info'}
 class Page(HTMLParser):
  def __init__(self):
@@ -56,6 +57,25 @@ def notice_metadata(title,body):
 def confirmed_resolution(item):
  title=item.get('title','');body=item.get('text','')
  return bool(re.search(r'(?:Personenunfall|Signalstörung|Störung|Feuerwehreinsatz|DRK/Notarzteinsatz|Notarzteinsatz).*\b(?:behoben|beendet)$',title,re.I)and not re.search(r'nicht\s+(?:behoben|beendet)',title,re.I)and re.search(r'\b(?:ist beendet|ist behoben|wieder aufgenommen)\b',body,re.I))
+def detail_page(fetch,url):
+ # One fresh retry for a transient detail response; never retry access/rate denials.
+ request=fetch
+ for attempt in range(2):
+  try:
+   p=parse(request(url));body=p.text
+   if len(body)<60 or 'Diese Meldung existiert nicht mehr'in body:
+    if attempt==0:
+     request=getattr(fetch,'fresh',fetch);continue
+    raise ValueError('Original removed or invalid; no all-clear inferred')
+   return p,body
+  except HTTPError as exc:
+   if attempt or exc.code not in {500,502,503,504}:raise
+  except (TimeoutError,ConnectionResetError):
+   if attempt:raise
+  except URLError as exc:
+   if attempt or not isinstance(exc.reason,(TimeoutError,ConnectionResetError)):raise
+  request=getattr(fetch,'fresh',fetch)
+
 def collect(fetch,previous=None):
  stamp=dt.datetime.now(dt.timezone.utc).isoformat();urls={};indexes=[];old={x['id']:x for x in (previous or {}).get('items',[])}
  # An ended original may remain indexed. Keep its saved version available on failure.
@@ -71,8 +91,7 @@ def collect(fetch,previous=None):
  def detail(pair):
   url,title=pair
   try:
-   p=parse(fetch(url));body=p.text
-   if len(body)<60 or 'Diese Meldung existiert nicht mehr'in body:raise ValueError('Original removed or invalid; no all-clear inferred')
+   p,body=detail_page(fetch,url)
    links=[]
    for href,label in p.links:
     target=urljoin(url,href)

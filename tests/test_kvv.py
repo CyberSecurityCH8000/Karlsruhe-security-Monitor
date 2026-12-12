@@ -1,8 +1,37 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication_time
+from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication_time,detail_page
+from urllib.error import HTTPError
+from unittest.mock import Mock
 class KVVTests(unittest.TestCase):
+ def test_transient_detail_uses_fresh_retry_and_never_retries_denials(self):
+  valid=b'<main>Linie 4 Waldstadt Zentrum: Haltestelle entfaellt. Alternative: Faecherbad. Vollstaendige offizielle Meldung.</main>'
+  fetch=Mock(return_value=b'<main>Diese Meldung existiert nicht mehr</main>');fetch.fresh=Mock(return_value=valid)
+  self.assertIn('Waldstadt',detail_page(fetch,'https://www.kvv.de/test')[1]);self.assertEqual(fetch.call_count,1);self.assertEqual(fetch.fresh.call_count,1)
+  for code in [502,403,429]:
+   fetch=Mock(side_effect=HTTPError('https://www.kvv.de/test',code,'fixture',None,None));fetch.fresh=Mock(return_value=valid)
+   if code==502:self.assertIn('Waldstadt',detail_page(fetch,'https://www.kvv.de/test')[1]);self.assertEqual(fetch.fresh.call_count,1)
+   else:
+    with self.assertRaises(HTTPError):detail_page(fetch,'https://www.kvv.de/test')
+    self.assertEqual(fetch.fresh.call_count,0)
+ def test_permanent_detail_failure_is_bounded(self):
+  for response in [b'<main>Diese Meldung existiert nicht mehr</main>',TimeoutError('fixture')]:
+   fetch=Mock(**({'side_effect':response}if isinstance(response,Exception)else{'return_value':response}));fetch.fresh=fetch
+   with self.assertRaises((ValueError,TimeoutError)):detail_page(fetch,'https://www.kvv.de/test')
+   self.assertEqual(fetch.call_count,2)
+ def test_production_cache_can_be_explicitly_refreshed(self):
+  import ast,urllib.request
+  source=ast.parse((Path(__file__).resolve().parents[1]/'scripts/update_public_reports.py').read_text())
+  nodes=[n for n in source.body if isinstance(n,ast.FunctionDef)and n.name=='get']
+  scope={'FETCH_CACHE':{},'urllib':__import__('urllib')};exec(compile(ast.Module(body=nodes,type_ignores=[]),'production-get','exec'),scope)
+  responses=[]
+  for raw in [b'old',b'fresh']:
+   response=Mock();response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False);response.read.return_value=raw;responses.append(response)
+  from unittest.mock import patch
+  with patch.object(urllib.request,'urlopen',side_effect=responses)as request:
+   get=scope['get'];self.assertEqual(get('https://www.kvv.de/test'),b'old');self.assertEqual(get('https://www.kvv.de/test'),b'old')
+   self.assertEqual(get('https://www.kvv.de/test',refresh=True),b'fresh');self.assertEqual(get('https://www.kvv.de/test'),b'fresh');self.assertEqual(request.call_count,2)
  def fetch(self,url):
   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4</a>'for i in range(3))+'</main>').encode()
   return '<main>Linie 4 Waldstadt Zentrum: Haltestelle entfällt. Alternative: Fächerbad. <a href="https://projekte.kvv-efa.de/a.pdf">Ersatzfahrplan</a><script>hidden</script></main>'.encode()

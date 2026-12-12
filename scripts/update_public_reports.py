@@ -6,14 +6,16 @@ from xml.etree import ElementTree as ET
 
 FETCH_CACHE={}
 NOW=dt.datetime.now(dt.timezone.utc)
-def get(url):
-    if url in FETCH_CACHE:return FETCH_CACHE[url]
+def get(url,*,refresh=False):
+    if not refresh and url in FETCH_CACHE:return FETCH_CACHE[url]
     req=urllib.request.Request(url,headers={"User-Agent":"KarlsruheSecurityMonitor/1.0 (+public-information-dashboard)","Accept":"text/html,application/rss+xml,application/xml", "Accept-Language":"de-DE,de;q=0.9", "Cache-Control":"no-cache"})
     with urllib.request.urlopen(req,timeout=18) as res:
         raw=res.read(16000001)
         if len(raw)>16000000:raise ValueError("Source exceeds bounded size")
         FETCH_CACHE[url]=raw
         return raw
+
+get.fresh=lambda url:get(url,refresh=True)
 
 class KVVParser(HTMLParser):
     def __init__(self):

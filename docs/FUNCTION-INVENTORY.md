@@ -264,3 +264,8 @@ Browsersteuerung wieder verfügbar: beide veröffentlichten Ansichten mit15/15 S
 18-Uhr-Nachabnahme:6ad14fa1mit114CI-Python-Tests/3übersprungenundJS-/Offlineprüfungenbestanden;Pages49002402959undöffentlicheJS/SW/rnvbytegleich. BeideechtenUIszeigenqualifizierteRNV4+282/+273BetreiberprognosenmitunverändertenOriginalzeiten,bedienter5MinFilterbestanden;KVV/VRNAbruf18:14/74–76Sekundenalt. PrivateVersion135nachQA/Build3Dateiengeschütztbytegleich;Routing403undübrigeGesamtabnahmegrenzenunverändert. Vollständiges18-Uhr-Protokollergänzt.
 
 18:20-Nachtrag:NeueGDACSTimeout-Störungöffentlich18:16nachgewiesen,vorhandenenkompatiblenJobeinmalautorisiertwiederholt.Run49002549654Versuch2/Pages49002906740erfolgreich;StatusundGDACSDatenbytegleichmitmain,Abruf18:18:21/Quelle18:15:03. Vorhandenessoc_watchdog.tick()zusätzlichausgeführt,vierProbes18:15okunter5Minuten. KeinFehlerunterdrückt,keineGesamtabnahmebehauptet;Detailsim18-Uhr-Protokoll.
+
+
+## Ergänzung 12.12.2026, 22-Uhr-Lauf
+
+Sicherheitsdaten beim Start über 74 Minuten alt: echter KVV-Teilabruf blockierte über den Produktionssnapshot-Test den unabhängigen Warnungsworkflow. Validator bleibt unverändert strikt; Test prüft nun die erwartete Ablehnung bei Teilfehler. Begrenzter KVV-Detailwiederholungsversuch ergänzt, ohne 403/429-Wiederholung oder künstliche Quellenzeit. 17 KVV- und 10 Polizeizeit-Tests sowie KVV-Events mit gesundem/partiellem Snapshot lokal erfolgreich. CI und öffentliche Wiederherstellung noch offen; keine Ampel oder Abnahmesumme geändert. Details: [22-Uhr-Protokoll](master-run-20261212-2200.md).

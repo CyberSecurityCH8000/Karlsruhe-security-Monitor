@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Validate code and refresh stale or absent snapshot
         run: |
           python3 -m py_compile scripts/update-stuttgart-netz.py

@@ -1,6 +1,184 @@
 {
   "items": [
     {
+      "id": "mow.DE-BR-B-SE017-20261212-17-000",
+      "title": "Gefahr durch einen Großbrand - Berlin-Tegel",
+      "description": "Es folgt eine amtliche Gefahrenmitteilung der Berliner Feuerwehr. Durch einen Großbrand kommt es im Bereich Berlin-Tegel zu einer Ausbreitung von Brand- und Rauchgasen Die Brand- und Rauchgase können sich aufgrund der aktuellen Wetterlage in Richtung  Westen ausbreiten.",
+      "instruction": "Meiden Sie das betroffene Gebiet. Wir informieren Sie, wenn die Gefahr vorüber ist. Wählen Sie nur in Notfällen den Notruf 110 (Polizei) und 112 (Feuerwehr). Schließen Sie Fenster und Türen und schalten Sie Lüftungen und Klimaanlagen ab.",
+      "sourceTime": "2026-12-12T08:18:33+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Berlin-Tegel"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-BR-B-SE017-20261212-17-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-BR-B-SE017-20261212-17-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    13.2832,
+                    52.5814
+                  ],
+                  [
+                    13.2833,
+                    52.582
+                  ],
+                  [
+                    13.2838,
+                    52.5826
+                  ],
+                  [
+                    13.2847,
+                    52.5832
+                  ],
+                  [
+                    13.2858,
+                    52.5837
+                  ],
+                  [
+                    13.2873,
+                    52.584
+                  ],
+                  [
+                    13.2889,
+                    52.5843
+                  ],
+                  [
+                    13.2907,
+                    52.5844
+                  ],
+                  [
+                    13.2926,
+                    52.5844
+                  ],
+                  [
+                    13.2945,
+                    52.5842
+                  ],
+                  [
+                    13.2963,
+                    52.5839
+                  ],
+                  [
+                    13.298,
+                    52.5836
+                  ],
+                  [
+                    13.2995,
+                    52.5831
+                  ],
+                  [
+                    13.3007,
+                    52.5825
+                  ],
+                  [
+                    13.3016,
+                    52.5819
+                  ],
+                  [
+                    13.3022,
+                    52.5812
+                  ],
+                  [
+                    13.3025,
+                    52.5805
+                  ],
+                  [
+                    13.3023,
+                    52.5799
+                  ],
+                  [
+                    13.3018,
+                    52.5792
+                  ],
+                  [
+                    13.301,
+                    52.5787
+                  ],
+                  [
+                    13.2998,
+                    52.5782
+                  ],
+                  [
+                    13.2984,
+                    52.5778
+                  ],
+                  [
+                    13.2967,
+                    52.5776
+                  ],
+                  [
+                    13.2949,
+                    52.5775
+                  ],
+                  [
+                    13.293,
+                    52.5775
+                  ],
+                  [
+                    13.2912,
+                    52.5777
+                  ],
+                  [
+                    13.2893,
+                    52.5779
+                  ],
+                  [
+                    13.2876,
+                    52.5783
+                  ],
+                  [
+                    13.2861,
+                    52.5788
+                  ],
+                  [
+                    13.2849,
+                    52.5794
+                  ],
+                  [
+                    13.284,
+                    52.58
+                  ],
+                  [
+                    13.2834,
+                    52.5807
+                  ],
+                  [
+                    13.2832,
+                    52.5814
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-BR-B-SE017-20261212-17-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-12T07:50:15.025492+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
       "id": "mow.DE-BW-S-SE018-20261211-18-000",
       "title": "Trinkwasserverunreinigung - Aktualisierung - Gemeinde Reute und Ortsteil Schupfholz der Gemeinde Vörstetten",
       "description": "Aktualisierung Stand 11.12.2026:  Die Trinkwasserversorgung in der Gemeinde Reute und im Ortsteil Schupfholz der Gemeinde Vörstetten weist unter der Desinfektion mit Chlor aktuell keine bakterielle Verunreinigung mehr auf. Dem Trinkwasser muss weiterhin im zulässigen Rahmen der Trinkwasserverordnung Natriumhypochlorit (Chlor) zur Desinfektion zuzugeben werden.  Das gechlorte Trinkwasser ist nicht für die Verwendung bei Heimdialyse und in Aquarien geeignet, kann aber sonst ohne Einschränkungen genutzt werden.  Weitere Hinweise finden Sie auf der Homepage der Gemeinde Reute bzw. Vörstetten-Schupfholz.",
@@ -205,7 +383,153 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-12T07:10:15.244700+00:00",
+      "retrievedAt": "2026-12-12T07:50:15.160053+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-SH-FL-SE100-20261212-100-000",
+      "title": "Ausfall dre Stromversorgung und der Fernwärme - Flensburg, Engelsby",
+      "description": "Ausfall der Stromversorgung und der Fernwärme Im Notfall 112 wählen oder das Feuerwehrgerätehaus Engelsby aufsuchen",
+      "instruction": "Informieren Sie sich, zum Beispiel im Radio. Reduzieren Sie Ihren Stromverbrauch über Akkus und Batterien auf das Nötigste.",
+      "sourceTime": "2026-12-12T08:25:10+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Flensburg, Engelsby"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-SH-FL-SE100-20261212-100-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-SH-FL-SE100-20261212-100-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    9.462,
+                    54.7906
+                  ],
+                  [
+                    9.4631,
+                    54.7925
+                  ],
+                  [
+                    9.4674,
+                    54.7935
+                  ],
+                  [
+                    9.4739,
+                    54.7963
+                  ],
+                  [
+                    9.4778,
+                    54.7988
+                  ],
+                  [
+                    9.4821,
+                    54.8013
+                  ],
+                  [
+                    9.4889,
+                    54.8025
+                  ],
+                  [
+                    9.4957,
+                    54.8042
+                  ],
+                  [
+                    9.4967,
+                    54.7987
+                  ],
+                  [
+                    9.4876,
+                    54.7973
+                  ],
+                  [
+                    9.4877,
+                    54.7939
+                  ],
+                  [
+                    9.4878,
+                    54.7911
+                  ],
+                  [
+                    9.4867,
+                    54.7901
+                  ],
+                  [
+                    9.4833,
+                    54.7896
+                  ],
+                  [
+                    9.4819,
+                    54.7877
+                  ],
+                  [
+                    9.477,
+                    54.7862
+                  ],
+                  [
+                    9.4735,
+                    54.7852
+                  ],
+                  [
+                    9.4706,
+                    54.7831
+                  ],
+                  [
+                    9.4633,
+                    54.782
+                  ],
+                  [
+                    9.4638,
+                    54.7829
+                  ],
+                  [
+                    9.4641,
+                    54.7844
+                  ],
+                  [
+                    9.4651,
+                    54.7855
+                  ],
+                  [
+                    9.4652,
+                    54.7877
+                  ],
+                  [
+                    9.4635,
+                    54.7889
+                  ],
+                  [
+                    9.462,
+                    54.7906
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-SH-FL-SE100-20261212-100-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-12T07:50:15.000654+00:00",
       "channels": [
         "mowas"
       ]
@@ -523,7 +847,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-12T07:10:15.249241+00:00",
+      "retrievedAt": "2026-12-12T07:50:15.169050+00:00",
       "channels": [
         "mowas"
       ]
@@ -43122,23 +43446,23 @@
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 2,
-      "retrievedAt": "2026-12-12T07:10:13.950451+00:00"
+      "count": 4,
+      "retrievedAt": "2026-12-12T07:50:13.745956+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-12T07:10:13.950451+00:00"
+      "retrievedAt": "2026-12-12T07:50:13.745956+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-12T07:10:13.950451+00:00"
+      "retrievedAt": "2026-12-12T07:50:13.745956+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-12T07:10:13.950451+00:00"
+      "retrievedAt": "2026-12-12T07:50:13.745956+00:00"
     }
   },
   "sourceTime": null,
@@ -43146,7 +43470,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-12T07:10:15.662354+00:00",
-  "retrievedAt": "2026-12-12T07:10:15.662354+00:00",
+  "updated_at": "2026-12-12T07:50:15.623855+00:00",
+  "retrievedAt": "2026-12-12T07:50:15.623855+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

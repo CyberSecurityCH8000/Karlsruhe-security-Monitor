@@ -277,3 +277,12 @@ Nachabnahme 12.12., 22:12 MEZ: Reparatur 1bad027 veröffentlicht, Warnungsrun490
 ## Teilnachweise 12.12.2026, 23 Uhr
 
 Vollständiges älteres Kandidatenpaket20261205 wiedergefunden:967Objekte/444472510Bytes tatsächlich hashgleich, Voll-QA256Shards/615Tiles/819Rohbeispiele/89Quellchunks bestanden23:10. Lokale Paketlücke damit behoben; normaler geschützter ObjektPUT erneut403 text/plain, genaue Sperrschicht unbelegt, keine Aktivierung. Separate Statusschreibung/Readback/Einmalschlüssel-Sperre bestanden, alterRoutingnamespace20261114 bisheute12.12.erhalten. BeideöffentlichenKartenansichten Straße15/15,Satellit15/15,Hybrid30/30 und aktuelleKVV-/VRN-Tafeln bestätigt; Nationalgzip233Hinweise/Uhren/Hashgeprüft, aktuelleöffentlicheSicherheitsabrufewiederok. Private147Nationalhinweise/28Haltezuordnungen und110Regionalhinweise geprüft, entferntenS7/S8-Text archiviert ohneEntwarnung. KeineHochstufungder37Bereiche; tatsächlicheÄnderungen/Quellen/403Restblockerim[23-Uhr-Protokoll](master-run-20261212-2300.md).
+
+
+## Nachprüfung ab 12.12.2026, 23:56 MEZ
+
+Reparatur de62c8d: Stuttgart-Wiederholungen laden aktuellen main statt des alten Lauf-Checkouts. Belegter Rebase-Konflikt behoben; Run 49038298809 mit 14 Python-/8 JS-Prüfungen erfolgreich. Pages 49038357709 und beide öffentlichen UIs bestätigen Verkehrstag 20261213/Abruf 13.12.00:08:12. Vollständiger öffentlicher Snapshot roh auf Hash und tatsächliche Servicegültigkeit geprüft.
+
+Mehrere VRN-Tafeln vorübergehend unavailable; bestehende Wiederholungen stellten alle sieben mit echten Abrufen wieder her. Private Diagnosemigration 20261212230323 speichert begrenzte Fehlerklasse/HTTP-Status, ohne Rechte-, Quellenzeit- oder Retryänderung. Erfolgspfad, Cron und Zugriffssperren belegt; frühere Ursache ungeklärt, kein neuer realer Fehlerzweigtest behauptet.
+
+Private Version 141/d7b59af kennzeichnet den abgelaufenen Sollbestand 20261114 ausdrücklich als Archiv mit Berliner Tagesgrenze und Minutenprüfung. Grenztests, QA, Build und geschützter Readback bestanden; privater Browser zeigt Anmeldeseite. Objekt-PUT 403 und Aktivierung bleiben offen. Drei rnv-Originale 13.12.00:10:54–58 hashgleich neu gelesen; nur echte Prüfzeiten nachgeführt. Keine kosmetische Hochstufung der 37 Bereiche. [Alle Einzeländerungen, Zeiten, Veröffentlichung und Restblocker](master-run-20261212-2356.md).

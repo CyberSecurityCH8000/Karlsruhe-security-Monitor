@@ -199,3 +199,8 @@ Restblocker: neuer GTFS-Sollfahrplan nicht aktiviert (letzter Upload HTTP403), a
 
 
 Ergänzung21:13: Stuttgart-Run48724711678 Versuch2 nach belegtem Codevergleich autorisiert erneut ausgeführt und erfolgreich:14 Python-Tests und8 JS-UI-Prüfungen, gültiger Tagesbestand unverändert. Tatsächliche EFA-BW-Einbettung21:11 mit Ausfall-/Prognosezeilen geprüft. Lage-Hybrid30/30 geladen. KVV-Prognose21:35RichtungWaldstadt im Stand21:11 auf+3Minuten zurückgegangen. Keine weitere Funktionshochschreibung, kein neuer Soll-Abrufzeitstempel. Siehe Laufprotokoll.
+
+
+### 12.12.2026, 05-Uhr-Nachweise
+
+Private Version124/dbedaa22 veröffentlicht und dreiDateien unabhängig bytegleich bestätigt; heutige sechsStraßenquellen mit9612Abschnitten/9141Geometrien und aktuelle nationaleMeldungen105Hinweise/23Haltezuordnungen geprüft. Straßen-,Katalog-,Regional-,National-QA/Build und zweiöffentlicheExporttests bestanden. ÖffentlicheKarten beiderAnsichten Straße15/15,Satellit15/15,Hybrid30/30; aktuelleKVV-/VRN-Servertafeln und StuttgartOriginaliframe05:06 gelesen. Öffentlicher Straßenexport9Dateien wird auf heutigenStand synchronisiert. Keine kosmetische Hochstufung einer der37Funktionen; GTFS403-,GPS-,Push-,Geräte-,16Länder- und Abdeckungslücken bleiben offen. Neu konkret: privatesVite8.0.13 in betroffenemDevserver-Versionsbereich; engesUpdateinPrüfung, keine unbelegte Produktionskompromittierung. CISA-Direkt403 und älterer amtlicherSpiegel getrennt dokumentiert. [Änderungen und Prüfergebnisse](master-run-20261212-0500.md).

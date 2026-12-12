@@ -47,3 +47,22 @@ console.log('PASS VRN source/clock/label/geometry/archive/offline-cache checks')
  console.log('PASS failed second source preserves both prior VRN snapshots');
 })().catch(e=>{console.error(e);process.exitCode=1});
 
+
+// Actual production formatter preserves supplied clocks and qualifies unusually large values.
+{
+ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+ const source=fs.readFileSync('mannheim-verkehr.js','utf8');
+ const ctx={clock:x=>new Date(x).toISOString().slice(11,16),Math};vm.createContext(ctx);
+ vm.runInContext(source.slice(source.indexOf('function forecastText('),source.indexOf('function render(){if(!data)')),ctx);
+ const planned=Date.parse('2026-12-12T15:20:00Z');
+ const row={planned,expected:planned+270*60000,cancelled:false};
+ assert.match(ctx.forecastText(row,true),/[+]270 Min.*Auffälliger Betreiberwert/);
+ assert.equal(row.expected,planned+270*60000,'operator value must remain unchanged');
+ assert.match(ctx.forecastText(row,false),/^Archiv: .*nicht unabhängig bestätigt/);
+ assert.doesNotMatch(ctx.forecastText({...row,expected:planned+120*60000},true),/Auffälliger/);
+ assert.match(ctx.forecastText({...row,expected:planned-121*60000},true),/Auffälliger/);
+ assert.match(ctx.forecastText({...row,expected:null},true),/^Nur Soll/);
+ assert.equal(ctx.forecastText({...row,cancelled:true},true),'Ausfall gemeldet');
+ assert.match(ctx.forecastText({...row,expected:planned+5*60000},true),/[+]5 Min/);
+ console.log('PASS production VRN unusual-value qualification, boundary, archive, cancellation and unchanged source clocks');
+}

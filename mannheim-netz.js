@@ -4,8 +4,8 @@
 (function(root,factory){const model=factory();if(typeof module==='object'&&module.exports)module.exports=model;else root.MannheimNetz=model;})(typeof window!=='undefined'?window:this,()=>{
 'use strict';
 const feeds={
- lines:{url:'https://geoportal.vrn.de/services/sharing/rest/content/items/fc43e7c42c5a484d996a55516fc3692f/data',source:'https://opendata.vrn.de/datasets/vrn-liniennetz',title:'VRN Liniennetz'},
- stops:{url:'https://geoportal.vrn.de/services/sharing/rest/content/items/cc9263a2f51c400cb84679b148058bec/data',source:'https://opendata.vrn.de/datasets/vrn-haltestellen',title:'VRN Haltestellen'}
+ lines:{snapshot:'traffic/vrn-netz/lines.json.gz',maxRawBytes:150000000,url:'https://geoportal.vrn.de/services/sharing/rest/content/items/fc43e7c42c5a484d996a55516fc3692f/data',source:'https://opendata.vrn.de/datasets/vrn-liniennetz',title:'VRN Liniennetz'},
+ stops:{snapshot:'traffic/vrn-netz/stops.json.gz',maxRawBytes:15000000,url:'https://geoportal.vrn.de/services/sharing/rest/content/items/cc9263a2f51c400cb84679b148058bec/data',source:'https://opendata.vrn.de/datasets/vrn-haltestellen',title:'VRN Haltestellen'}
 };
 const bounds=[8.25,48.95,8.90,49.70];
 const inside=p=>p[0]>=bounds[0]&&p[0]<=bounds[2]&&p[1]>=bounds[1]&&p[1]<=bounds[3];
@@ -22,20 +22,26 @@ function normalize(d,kind){
  if(!crs)throw Error('Unbekanntes Koordinatensystem');
  const result=[];
  for(const f of d.features){const g=f?.geometry,p=f?.properties;if(!g||!p||f.type!=='Feature')continue;
-  if(kind==='stops'&&g.type==='Point'){const c=coordinate(g.coordinates,crs);if(!inside(c))continue;const name=String(p.stopname||'').trim().slice(0,160);if(!name)continue;result.push({type:'Feature',geometry:{type:'Point',coordinates:c},properties:{name,id:String(p.globalid||p.stopid||'').slice(0,120)}});}
+  if(kind==='stops'&&g.type==='Point'){const c=coordinate(g.coordinates,crs);if(!inside(c))continue;const name=String(p.stopname||p.name||'').trim().slice(0,160);if(!name)continue;result.push({type:'Feature',geometry:{type:'Point',coordinates:c},properties:{name,id:String(p.globalid||p.stopid||p.id||'').slice(0,120)}});}
   if(kind==='lines'&&['LineString','MultiLineString'].includes(g.type)){
    const parts=g.type==='LineString'?[g.coordinates]:g.coordinates;
    if(!Array.isArray(parts))throw Error('Liniengeometrie');
    const geometry=parts.map(part=>{if(!Array.isArray(part)||part.length<2)throw Error('Linienabschnitt');return part.map(c=>coordinate(c,crs))});
    const relevant=geometry.filter(part=>part.some(inside));if(!relevant.length)continue;
-   const name=String(p.linenumber||p.line_number||p.liniennummer||p.liniennr||p.linie||p.line||p.name||'').trim().slice(0,160);
+   const name=String(p.line_efa||p.linenumber||p.line_number||p.liniennummer||p.liniennr||p.linie||p.line||p.name||'').trim().slice(0,160);
    result.push({type:'Feature',geometry:{type:'MultiLineString',coordinates:relevant},properties:{name:name||'VRN Linienabschnitt (Nummer nicht zugeordnet)'}});
   }
  }
  if(!result.length||result.length>25000)throw Error('Kein plausibler regionaler Datenbestand');
  return {type:'FeatureCollection',features:result};
 }
-return {feeds,bounds,coordinate,normalize};
+function snapshot(d,kind,now=Date.now()){
+ if(!feeds[kind]||d?.schemaVersion!==1||d.kind!==kind||d.source!==feeds[kind].url||d.license!=='DL-DE BY 2.0')throw Error('Netzexport ohne passende Herkunft');
+ const at=Date.parse(d.retrievedAt),sourceTime=Date.parse(d.sourceTime);
+ if(!Number.isFinite(at)||at<0||at>now+60000||!Number.isFinite(sourceTime)||sourceTime>at+60000)throw Error('Netzexport mit ungültiger Quellenzeit');
+ return {data:normalize(d.data,kind),at,sourceTime};
+}
+return {feeds,bounds,coordinate,normalize,snapshot};
 });
 if(typeof window!=='undefined'&&typeof document!=='undefined')(()=>{
 'use strict';
@@ -48,11 +54,11 @@ const go=make('button','Karte Mannheim öffnen');go.type='button';go.onclick=()=
 const states={};
 for(const [kind,f] of Object.entries(M.feeds)){
  const row=make('div');row.style.cssText='margin:10px 0';const input=make('input');input.type='checkbox';const label=make('label',' '+f.title+' anzeigen');label.prepend(input);const status=make('p','Ebene ausgeschaltet.');status.setAttribute('role','status');const a=make('a','Originaldatensatz');a.href=f.source;a.target='_blank';a.rel='noopener noreferrer';row.append(label,status,a);wrap.append(row);
- const state=states[kind]={input,status,layer:null,at:0,attempt:0,failed:false,busy:false};
- function draw(d){const map=window.securityMap;if(!map||!window.L)throw Error('Karte nicht verfügbar');const next=L.geoJSON(d,{style:()=>({color:'#e6ab45',weight:3,opacity:.8}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3,color:'#25a9dc',fillOpacity:.75}),onEachFeature:(f,l)=>{const t=make('span',f.properties.name+' · VRN Netzexport, keine Live-Position');l.bindPopup(t)}});if(state.layer)map.removeLayer(state.layer);state.layer=next;if(input.checked)next.addTo(map);}
+ const state=states[kind]={input,status,layer:null,at:0,attempt:0,failed:false,busy:false,sourceTime:null,error:'',count:0};
+ function draw(d){const map=window.securityMap;if(!map||!window.L)throw Error('Karte nicht verfügbar');const next=L.geoJSON(d,{renderer:L.canvas(),style:()=>({color:'#e6ab45',weight:3,opacity:.8}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3,color:'#25a9dc',fillOpacity:.75}),onEachFeature:(f,l)=>{const t=make('span',f.properties.name+' · VRN Netzexport, keine Live-Position');l.bindPopup(t)}});if(state.layer)map.removeLayer(state.layer);state.layer=next;state.count=d.features.length;if(input.checked)next.addTo(map);}
  const key='soc-vrn-netz-v1:'+kind;const cache=()=>{try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d&&Number.isFinite(d.at)&&d.at<=Date.now()+60000&&d.data?.type==='FeatureCollection'&&Array.isArray(d.data.features)&&d.data.features.length>0&&d.data.features.length<=25000)return d}catch{}return null};
- function show(){if(!input.checked){status.textContent='Ebene ausgeschaltet.';return}const age=state.at?Math.floor((Date.now()-state.at)/3600000):null;status.textContent=state.at?(state.failed||age>=24?'Archivstand · ':'Netzexport · ')+new Date(state.at).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' (Abrufzeit, nicht Gültigkeitsdatum). '+(state.failed?'Nächster Abruf automatisch; keine aktuelle Streckenbestätigung.':'Keine Betriebszustandsaussage.'):(state.busy?'Originaldaten werden geladen …':'Noch kein bestätigter Netzexport. Originalquelle verfügbar.');}
- async function refresh(){if(!input.checked||state.busy||navigator.onLine===false)return;if(state.at&&Date.now()-state.at<86400000&&!state.failed)return;if(Date.now()-state.attempt<900000)return;state.busy=true;state.attempt=Date.now();show();const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),30000);try{const r=await fetch(f.url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctl.signal});if(!r.ok||new URL(r.url).origin!==new URL(f.url).origin)throw Error('Quelle');const text=await r.text();if(text.length>50000000)throw Error('Datengröße');const d=M.normalize(JSON.parse(text),kind);draw(d);state.at=Date.now();state.failed=false;try{const serial=JSON.stringify({at:state.at,data:d});if(serial.length<1800000)localStorage.setItem(key,serial)}catch{}}catch{state.failed=true}finally{clearTimeout(timeout);state.busy=false;show()}}
+ function show(){if(!input.checked){status.textContent='Ebene ausgeschaltet.';return}const age=state.at?Math.floor((Date.now()-state.at)/3600000):null;status.textContent=state.at?(state.failed||age>=24?'Archivstand · ':'Netzexport · ')+new Date(state.at).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' (Abrufzeit, nicht Gültigkeitsdatum). '+state.count+(kind==='lines'?' Original-Linienabschnitte. ':' Haltestellenpunkte. ')+(state.sourceTime?'Quellenänderung '+new Date(state.sourceTime).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+'. ':'')+(state.failed?'Nächster Abruf automatisch; keine aktuelle Streckenbestätigung.':'Keine Betriebszustandsaussage.'):(state.busy?'Originaldaten werden geladen …':state.failed?'Netzexport nicht bestätigt · '+state.error+' · letzter geprüfter Stand bleibt erhalten.':'Noch kein bestätigter Netzexport. Originalquelle verfügbar.');}
+ async function refresh(){if(!input.checked||state.busy||navigator.onLine===false)return;if(state.at&&Date.now()-state.at<86400000&&!state.failed)return;if(Date.now()-state.attempt<900000)return;state.busy=true;state.attempt=Date.now();show();const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),30000);try{const r=await fetch(f.snapshot,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctl.signal});if(!r.ok||new URL(r.url).origin!==location.origin)throw Error('Serverexport nicht erreichbar');const packed=new Uint8Array(await r.arrayBuffer());if(packed.byteLength>15000000)throw Error('Netzexport zu groß');const body=packed[0]===31&&packed[1]===139?await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(packed);if(body.length>50000000)throw Error('Netzexport zu groß');const checked=M.snapshot(JSON.parse(body),kind);draw(checked.data);const d=checked.data;state.at=checked.at;state.sourceTime=checked.sourceTime;state.failed=Date.now()-state.at>=86400000;state.error='';try{const serial=JSON.stringify({at:state.at,data:d});if(serial.length<1800000)localStorage.setItem(key,serial)}catch{}}catch(e){state.failed=true;state.error=String(e?.message||'Abruf fehlgeschlagen').slice(0,120)}finally{clearTimeout(timeout);state.busy=false;show()}}
  input.onchange=()=>{try{localStorage.setItem(key+':enabled',String(input.checked))}catch{}if(!input.checked){if(state.layer)window.securityMap?.removeLayer(state.layer);show();return}if(state.layer)state.layer.addTo(window.securityMap);else{const d=cache();if(d){try{draw(d.data);state.at=d.at;state.failed=true}catch{}}}show();refresh()};
  try{input.checked=localStorage.getItem(key+':enabled')==='true'}catch{}if(input.checked)input.onchange();
  setInterval(()=>{if(!document.hidden){show();refresh()}},900000);addEventListener('online',refresh);addEventListener('offline',()=>{state.failed=true;show()});

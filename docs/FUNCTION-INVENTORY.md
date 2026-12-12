@@ -207,3 +207,8 @@ Private Version124/dbedaa22 veröffentlicht und dreiDateien unabhängig byteglei
 
 
 05:16-Nachtrag: Vite8.1.7/Rolldown1.1.8 nach gefrorenerInstallation und tatsächlichemProduktionsbuild in privaterVersion125/59c7775 veröffentlicht; dreiDatenfiles erneutbytegleich. ÖffentlicherStraßenexportdf3b643,Pages48929373734erfolgreich; alle9Filesbytegleich und beideUIsheutigerStand05:05. KeineHochstufung anderer37Bereiche, Restlücken bleiben offen.
+
+
+### 12.12.2026, 06-Uhr-Nachweise
+
+Mannheim-Netzreparatur: Offizieller132MB-Linienexport überschrittBrowserlimit und hattekeinebestätigteCORS-Freigabe; line_efa-Feldwurdeübersehen. ValidierteSame-Origin-Snapshots446Linienfeatures/3731Haltepunkte mitQuellzeit08.12.undtatsächlichenAbrufzeiten12.12. integrieren,nichtGPS. SeparaterGitHub-Datenworkflowtäglichmit24h-Sperrzeit,keinminütlicherpg_net-Großdownload,keineneueChatGPT-Aufgabe. Provenienz-/Zeit-/Geometrie-/Archiv-/FehlererhaltprüfungundbestehendeSW-/KVV-SW-Regressionenbestanden. TatsächlicheCI/Pages/Kartenabnahmeim[Laufprotokoll](master-run-20261212-0600.md) ergänzen. PrivateVersion126mitnationalerQuelle06:05veröffentlicht,QA/Buildund3Bytevergleichebestanden. Alle37Bereichebeibehalten;keineGesamtstatusverbesserungohneEnd-to-End-Nachweis.

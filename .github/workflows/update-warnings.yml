@@ -47,6 +47,7 @@ jobs:
           python3 -m unittest discover -s tests -v
           node tests/test-gdacs-push.mjs
           node tests/test-kvv-departures-ui.cjs
+          node tests/test-vrn-snapshot.cjs
           node tests/check-js.cjs
           node tests/test-sw.cjs
           node tests/test-kvv-sw.cjs

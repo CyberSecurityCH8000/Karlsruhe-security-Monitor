@@ -245,3 +245,8 @@ ErneutenBerlinerHTTP429 erkannt, vorhandenen kompatiblenJob einmal autorisiert w
 ## Teilnachweise 12.12.2026, 13 Uhr
 
 Reparatur7993266 entfernt belegtes 30-Tage-Abschneiden im Berliner Import und übernimmt die gemeinsame sichere Such-/Seitenansicht in beide UIs. Vollständige CI48972918259:114Python-Tests,dreiübersprungen,JSbestanden;Pages48972960635undöffentlicheDateienbytegleich. EchterBrowser:1196Termine,50→100,Langfristsuche2034inbeidenAnsichten,keineerfundenenPunkte. RegionaleS5-FahrtausfälleundneuerLinie4-Ausfall14:11Oberreutbelegt;privateVersion131mit105Regional-/164NationalhinweisennachQAveröffentlichtund3Dateiengeschütztbytegleich. GTFS-Aktivierung403bleibtoffen,aktivesManifestgültigbis12.12.2026. Bereich22bleibtLücke;alle37Bereiche/13Abnahmelückenbleibenfachlichzugeordnet. Einzeländerungen,Quellenzeiten,Tests,VeröffentlichungundRestblockerim[13-Uhr-Protokoll](master-run-20261212-1300.md).
+
+
+## Teilnachweise 12.12.2026, 16 Uhr
+
+Rnv-Zeitfensterfehler mit9ab742d behoben: belegte Enduhrzeiten statt bloßem Tagesvergleich, sichere Prüfung und Tagesfallback. CI48977876081 mit114Python-Tests,dreiübersprungen,JSbestanden;Pages48977906748 und beideBrowseransichten bestätigen Archivkennzeichnung ohne Betriebsfreigabe. DreiOriginale16:06hashgleich erneutgeprüft. PrivateVersion133 ergänzt bestätigte S1/S11-(Teil-)Ausfälle und archiviert entferntenS5Text;106Einträge,vierAnsichten-QA/Build erfolgreich. Neuer nationalerPrivateKartenabruf16:06 wegen geänderter statischerETag-/Zuordnungsbasis inQA abgewiesen;14:08Altbestand bewahrt, sichtbarerFehlerstatus veröffentlicht. GTFS-Aktivierung403 und 37Bereiche/13Abnahmelücken bleiben ohnekosmetischeHochstufung. [Quellen,EinzeländerungenundTests](master-run-20261212-1600.md).

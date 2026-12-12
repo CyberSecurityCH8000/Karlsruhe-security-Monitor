@@ -32,11 +32,20 @@ const noticeStatus=el('p','Geprüfte Bauhinweise werden geladen …');noticeStat
 const noticeList=el('div');notices.append(noticeLabel,noticeStatus,noticeList);panel.append(notices);
 let noticeData=null,noticeFailed=false,noticeBusy=false;
 const noticeKey='soc-rnv-notices-v1';
+function noticeEnd(x){
+ if(x.endsAt===undefined||x.endsAt===null)return null;
+ if(typeof x.endsAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(x.endsAt))return NaN;
+ const end=Date.parse(x.endsAt);
+ return Number.isFinite(end)&&x.endsAt.slice(0,10)===x.validThrough&&new Date(end).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})===x.validThrough?end:NaN;
+}
+function noticeWindowPast(x,now=Date.now()){
+ const end=noticeEnd(x);return end===null?new Date(now).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})>x.validThrough:Number.isFinite(end)&&now>=end;
+}
 function validNotices(d){
  if(d?.schemaVersion!==1||!Number.isFinite(Date.parse(d.checkedAt))||Date.parse(d.checkedAt)>Date.now()+60000||!Array.isArray(d.items)||d.items.length>200)return false;
  const ids=new Set();
  return d.items.every(x=>{let u;try{u=new URL(x.sourceUrl)}catch{return false}
-  if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||!Array.isArray(x.lines)||!x.lines.every(v=>typeof v==='string')||!Array.isArray(x.details)||!x.details.every(v=>typeof v==='string')||typeof x.period!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.validThrough)||!Number.isFinite(Date.parse(x.checkedAt))||Date.parse(x.checkedAt)>Date.now()+60000||x.geometry!==null||x.gps!==false||u.protocol!=='https:'||!['www.rnv-online.de','www.vrn.de'].includes(u.hostname))return false;
+  if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||!Array.isArray(x.lines)||!x.lines.every(v=>typeof v==='string')||!Array.isArray(x.details)||!x.details.every(v=>typeof v==='string')||typeof x.period!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.validThrough)||Number.isNaN(noticeEnd(x))||!Number.isFinite(Date.parse(x.checkedAt))||Date.parse(x.checkedAt)>Date.now()+60000||x.geometry!==null||x.gps!==false||u.protocol!=='https:'||!['www.rnv-online.de','www.vrn.de'].includes(u.hostname))return false;
   ids.add(x.id);return true;});
 }
 function renderNotices(){
@@ -44,9 +53,9 @@ function renderNotices(){
  if(!noticeData){noticeStatus.textContent='Kein geprüfter Hinweisstand verfügbar; rnv-Originalquelle unten prüfen. Keine Entwarnung.';return}
  const age=Math.max(0,Math.floor((Date.now()-Date.parse(noticeData.checkedAt))/60000));
  noticeStatus.textContent=(noticeFailed||navigator.onLine===false||age>=60?'Archivstand · ':'Geprüfter Hinweisstand · ')+new Date(noticeData.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Abrufalter '+age+' Min. Veröffentlichung im Original teils ohne Uhrzeit. Keine vollständige Meldungsabdeckung oder Umleitungsgeometrie.';
- const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'}),oldOpened=new Set(Array.from(noticeList.querySelectorAll('details[open]')).map(n=>n.dataset.id));
+ const oldOpened=new Set(Array.from(noticeList.querySelectorAll('details[open]')).map(n=>n.dataset.id));
  noticeList.replaceChildren();
- for(const x of noticeData.items){const d=el('details');d.dataset.id=x.id;d.open=oldOpened.has(x.id);d.append(el('summary',(today>x.validThrough?'Vergangenes Planfenster · ':'')+x.title),el('p','Linien '+x.lines.join(', ')+' · '+x.period));for(const t of x.details)d.append(el('p',t));d.append(el('p','Prüfung '+new Date(x.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Ein abgelaufenes Planfenster bestätigt keine Wiederaufnahme.'),link('rnv-Original mit vollständigen Richtungsdetails',x.sourceUrl));noticeList.append(d)}
+ for(const x of noticeData.items){const d=el('details');d.dataset.id=x.id;d.open=oldOpened.has(x.id);d.append(el('summary',(noticeWindowPast(x)?'Vergangenes Planfenster · ':'')+x.title),el('p','Linien '+x.lines.join(', ')+' · '+x.period));for(const t of x.details)d.append(el('p',t));d.append(el('p','Prüfung '+new Date(x.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Ein abgelaufenes Planfenster bestätigt keine Wiederaufnahme.'),link('rnv-Original mit vollständigen Richtungsdetails',x.sourceUrl));noticeList.append(d)}
 }
 async function refreshNotices(){
  if(noticeBusy||navigator.onLine===false)return;noticeBusy=true;const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
@@ -84,3 +93,4 @@ function fillStops(rows){select.replaceChildren();for(const s of rows){const o=e
 form.onsubmit=e=>{e.preventDefault();find()};reload.onclick=()=>selected?refresh():find();filter.onchange=render;addEventListener('online',()=>selected?refresh():find());addEventListener('offline',()=>{failed=true;render()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(selected)refresh();else if(!busy)find()}});setInterval(render,15000);setInterval(()=>{if(!document.hidden&&navigator.onLine!==false){if(selected)refresh();else if(!busy)find()}},60000);
 fillStops(FIXED);try{const s=JSON.parse(localStorage.getItem(key+'selected')||'null');if(s&&typeof s.id==='string'&&typeof s.name==='string'){input.value=s.name;select.value=s.id;choose(s)}else{select.value=FIXED[0].id;choose(FIXED[0])}}catch{select.value=FIXED[0].id;choose(FIXED[0])}
 })();
+

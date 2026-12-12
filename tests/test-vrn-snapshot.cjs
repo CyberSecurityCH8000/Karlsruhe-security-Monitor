@@ -1,4 +1,27 @@
 'use strict';
+// Render the production notice functions at both sides of published time windows.
+{
+ const vm=require('node:vm'),fs=require('node:fs');
+ const source=fs.readFileSync('mannheim-verkehr.js','utf8');
+ let at=Date.parse('2026-12-12T05:59:59Z');
+ class Clock extends Date{constructor(...a){super(...(a.length?a:[at]))}static now(){return at}}
+ const node=(tag,text='')=>({tag,textContent:text,children:[],dataset:{},append(...a){this.children.push(...a)},replaceChildren(){this.children=[]},querySelectorAll(){return[]}});
+ const item={id:'window',title:'Breite Straße',lines:['1'],details:['Originaldetails bleiben erhalten'],period:'bis etwa 7 Uhr; keine bestätigte Wiederaufnahme',validThrough:'2026-12-12',endsAt:'2026-12-12T07:00:00+01:00',checkedAt:'2026-12-12T05:55:00Z',geometry:null,gps:false,sourceUrl:'https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/kurzfristige-sperrung-der-breiten-strasse/'};
+ const data={schemaVersion:1,checkedAt:item.checkedAt,items:[item]};
+ const c={Date:Clock,URL,Set,navigator:{onLine:true},noticeData:data,noticeFailed:false,noticeToggle:{checked:true},noticeStatus:node('p'),noticeList:node('div'),el:node,link:(a,b)=>node('a',a+' '+b)};
+ vm.createContext(c);vm.runInContext(source.slice(source.indexOf('function noticeEnd('),source.indexOf('async function refreshNotices(')),c);
+ const assert=require('node:assert/strict');
+ assert.equal(c.validNotices(data),true);c.renderNotices();assert.ok(!c.noticeList.children[0].children[0].textContent.startsWith('Vergangenes'));
+ at=Date.parse('2026-12-12T06:00:00Z');c.renderNotices();assert.match(c.noticeList.children[0].children[0].textContent,/^Vergangenes Planfenster/);
+ assert.equal(c.noticeList.children[0].children[2].textContent,item.details[0]);assert.match(c.noticeList.children[0].children[1].textContent,/etwa 7 Uhr/);
+ assert.match(c.noticeList.children[0].children[3].textContent,/bestätigt keine Wiederaufnahme/);assert.equal(item.checkedAt,'2026-12-12T05:55:00Z');
+ const legacy={...item};delete legacy.endsAt;assert.equal(c.noticeWindowPast(legacy),false);at=Date.parse('2026-12-12T23:00:00Z');assert.equal(c.noticeWindowPast(legacy),true);
+ for(const endsAt of ['2026-12-12T07:00:00','garbage','2026-12-12T25:00:00+01:00','2026-12-13T07:00:00+01:00'])assert.equal(c.validNotices({...data,items:[{...item,endsAt}]}),false,endsAt);
+ assert.equal(c.noticeWindowPast({...item,validThrough:'2026-07-12',endsAt:'2026-07-12T07:00:00+02:00'},Date.parse('2026-07-12T05:00:00Z')),true);
+ assert.equal(c.validNotices({...data,items:[{...item,validThrough:'2026-02-31',endsAt:'2026-02-31T07:00:00+01:00'}]}),false);
+ c.noticeFailed=true;c.renderNotices();assert.match(c.noticeStatus.textContent,/Archivstand/);assert.match(c.noticeStatus.textContent,/12\.12\.2026/);
+ console.log('PASS rnv planned end time: before/exact boundary, Berlin summer/winter, day-only fallback, invalid/offsetless/mismatched clocks rejected, original details and no-reopening disclaimer retained');
+}
 const assert=require('node:assert/strict'),M=require('../mannheim-netz.js');
 const point={type:'Feature',properties:{stopname:'Geprüfter Halt',globalid:'de:1:2'},geometry:{type:'Point',coordinates:[8.46,49.48]}};
 const line={type:'Feature',properties:{line_efa:'5'},geometry:{type:'LineString',coordinates:[[8.46,49.48],[8.47,49.49]]}};
@@ -23,3 +46,4 @@ console.log('PASS VRN source/clock/label/geometry/archive/offline-cache checks')
  try{await assert.rejects(refresh(temp,temp));for(const kind of ['lines','stops'])assert.equal((await fsp.readFile(path.join(out,kind+'.json.gz'))).equals(prior),true)}finally{global.fetch=saved;await fsp.rm(temp,{recursive:true,force:true})}
  console.log('PASS failed second source preserves both prior VRN snapshots');
 })().catch(e=>{console.error(e);process.exitCode=1});
+

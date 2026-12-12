@@ -1,5 +1,7 @@
 /* Source polygons are warning areas, never an inferred incident location. */
 (()=>{
+ const date=s=>{const t=Date.parse(s);return Number.isFinite(t)?new Date(t).toLocaleString('de-DE'):'unbekannt'};
+ const current=s=>{const age=Date.now()-Date.parse(s);return Number.isFinite(age)&&age>=-300000&&age<=3600000};
  const panel=document.createElement('section');panel.className='tile';const heading=document.createElement('h2');heading.textContent='NINA · bundesweite veröffentlichte Warnungen';const status=document.createElement('p');status.setAttribute('role','status');const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=true;const label=document.createElement('label');label.append(toggle,document.createTextNode(' Amtliche NINA-Warngebiete auf Karte anzeigen'));const list=document.createElement('div');panel.append(heading,status,label,list);document.getElementById('map').after(panel);const layer=L.layerGroup().addTo(map);toggle.onchange=()=>toggle.checked?layer.addTo(map):layer.remove();
  let lastGood=null;
  async function refresh(){try{

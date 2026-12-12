@@ -59,6 +59,7 @@ jobs:
           node tests/test-kvv-subscriptions.cjs
           node tests/test-location.cjs
           node tests/test-nina-ui.cjs
+          node tests/test-demonstrations-ui.cjs
           node tests/test-construction.cjs
           node tests/test-construction-ui.cjs
           node tests/test-kvv-ui.cjs
@@ -116,4 +117,3 @@ jobs:
             echo '::error::Initial source fetch failed and publication recovery was not fully verified.'
             exit 1
           fi
-

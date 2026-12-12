@@ -250,3 +250,8 @@ Reparatur7993266 entfernt belegtes 30-Tage-Abschneiden im Berliner Import und ü
 ## Teilnachweise 12.12.2026, 16 Uhr
 
 Rnv-Zeitfensterfehler mit9ab742d behoben: belegte Enduhrzeiten statt bloßem Tagesvergleich, sichere Prüfung und Tagesfallback. CI48977876081 mit114Python-Tests,dreiübersprungen,JSbestanden;Pages48977906748 und beideBrowseransichten bestätigen Archivkennzeichnung ohne Betriebsfreigabe. DreiOriginale16:06hashgleich erneutgeprüft. PrivateVersion133 ergänzt bestätigte S1/S11-(Teil-)Ausfälle und archiviert entferntenS5Text;106Einträge,vierAnsichten-QA/Build erfolgreich. Neuer nationalerPrivateKartenabruf16:06 wegen geänderter statischerETag-/Zuordnungsbasis inQA abgewiesen;14:08Altbestand bewahrt, sichtbarerFehlerstatus veröffentlicht. GTFS-Aktivierung403 und 37Bereiche/13Abnahmelücken bleiben ohnekosmetischeHochstufung. [Quellen,EinzeländerungenundTests](master-run-20261212-1600.md).
+
+
+## Teilnachweise 12.12.2026, 17 Uhr
+
+Private nationale Anzeigezuordnung durch getrennte aktuelle offizielle Labelquelle repariert, Commit e17400c/Version134; Roh-GTFS-QA, zwei neue Tests, vier regionale Ansichten und Produktionsbuild bestanden. 139aktuelleMeldungen/19Haltezuordnungen mit echtenQuellenzeiten17:02, drei geschützte Dateien nachDeploymentbytegleich. Routingkandidat unverändert, Aktivierung403 bleibt offen. Öffentlicher nationalerRecoverylauf48995310988/Pages48995372631 erfolgreich, Gzip250Hinweise Quelle17:04:44 vollständigdekodiert undUhren/Hash/mainidentisch. Rnv-Originale17:05hashgleichgeprüft, nur echtePrüfzeiten nachgeführt. Neuer17-Uhr-Browsernachweis wegen Page.enable/Runtime.evaluate-Timeout blockiert; keineGesamtabnahme oder kosmetische37erHochstufung. [JedeÄnderung,Tests,QuellenundRestblocker](master-run-20261212-1700.md).

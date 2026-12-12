@@ -17,7 +17,9 @@ URLS = {
 }
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 def fetch(url):
- attempts=2 if url==URLS['gdacs'][1] else 1
+ from additional_sources import CERT_FEEDS
+ cert_source=url in {u for _,u,_ in CERT_FEEDS}
+ attempts=2 if url==URLS['gdacs'][1] or cert_source else 1
  for attempt in range(attempts):
   try:
    req=urllib.request.Request(url,headers={'User-Agent':'KarlsruheSecurityMonitor/1.1 (+public-information-dashboard)','Cache-Control':'no-cache'})
@@ -25,10 +27,12 @@ def fetch(url):
     raw=res.read(16_000_001)
     if len(raw)>16_000_000: raise ValueError('Response exceeds limit')
     return raw
-  except (TimeoutError,urllib.error.URLError) as exc:
+  except (TimeoutError,ConnectionResetError,urllib.error.URLError) as exc:
    timeout=isinstance(exc,TimeoutError) or isinstance(getattr(exc,'reason',None),TimeoutError)
-   if attempt+1>=attempts or not timeout: raise
-   print('GDACS official RSS timed out; retrying the same source once')
+   reset=isinstance(exc,ConnectionResetError) or isinstance(getattr(exc,'reason',None),ConnectionResetError)
+   transient=timeout or (cert_source and reset)
+   if attempt+1>=attempts or not transient: raise
+   print(('CERT/BSI official RSS transport failed' if cert_source else 'GDACS official RSS timed out')+'; retrying the same source once')
 
 def atomic(name, data):
  p=ROOT/name; tmp=p.with_suffix(p.suffix+'.tmp')

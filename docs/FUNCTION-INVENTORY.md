@@ -215,3 +215,8 @@ Mannheim-Netzreparatur: Offizieller132MB-Linienexport überschrittBrowserlimit u
 
 
 06:20-Nachabnahme: VRN-Reparatur b9df668 öffentlich beidseitig mit tatsächlich gezeichnetem Canvas-Netz und 446 Linienfeatures/3731 Haltepunkten bestätigt. Beide Gzip-Dateien vollständig bytegleich, getrennte ursprüngliche Quellenänderung 08.12. und echte Abrufe 12.12. sichtbar. VRN-CI48935147244, Warnungs-CI48935147275 (101 Python-Tests plus JS/Offline), Pages48935231088 erfolgreich. Drei rnv-Originale heute 06:19 roh hashgleich neu gelesen; ausschließlich echte Prüfzeiten nachgeführt. Erstes Lage-UI-Timeout beim großen JSON-Laden dokumentiert; mobile Leistung/Geräteabnahme weiter offen. Nationales Gzip Quelle06:15:14 tatsächlich dekodiert und Metadaten/Hash identisch; unabhängige Recovery/aktuelle Tafeln erneut gelesen. Keine kosmetische Hochstufung aller 37 Bereiche. [Vollständige Nachabnahme und Grenzen](master-run-20261212-0600.md).
+
+
+### 12.12.2026, 07 Uhr – BSI-Transportfehler
+
+Tatsächlicher öffentlicher BSI-BITS-Verbindungsreset im Lauf48938309856 erkannt, letzte gültige Datei erhalten. Autorisierter kompatibler Jobretry erfolgreich, direkter Abruf aller drei amtlichen Teilfeeds mit160Einträgen bestätigt. Enge Wiederholungsreparatur nur für bestehende drei CERT-/BSI-RSS-URLs bei Timeout/Reset, keine HTTP-/DNS-/Parserwiederholung oder Sperrumgehung. Fünf neue Tests plus sechs vorhandene GDACS-Retrytests bestanden; lokale Teilkopie83Tests. Öffentliche Endabnahme und vollständige CI im [07-Uhr-Protokoll](master-run-20261212-0700.md) ergänzen. Keine kosmetische Hochstufung der37Funktionen; GTFS-AktivierungHTTP403 und weitere dokumentierte Grenzen offen.

@@ -8,18 +8,24 @@ from urllib.error import HTTPError,URLError
 HOSTS={'www.kvv.de','www.avg.info'}
 class Page(HTMLParser):
  def __init__(self):
-  super().__init__();self.main=0;self.ignore=0;self.parts=[];self.links=[];self.href=None;self.label=[];self.headings=[];self.heading=None
+  super().__init__();self.main=0;self.ignore=0;self.parts=[];self.links=[];self.href=None;self.label=[];self.headings=[];self.heading=None;self.line_headings=[];self.line_heading=None
  def handle_starttag(self,tag,attrs):
   if tag=='main':self.main+=1
   if tag in ('script','style'):self.ignore+=1
   if self.main and tag=='h3' and not self.ignore:self.heading=[]
+  if self.main and tag=='h2' and not self.ignore:self.line_heading=[]
   if self.main and tag=='a':self.href=dict(attrs).get('href');self.label=[]
  def handle_data(self,s):
   if self.main and not self.ignore:
    self.parts.append(s)
    if self.heading is not None:self.heading.append(s)
+   if self.line_heading is not None:self.line_heading.append(s)
    if self.href:self.label.append(s)
  def handle_endtag(self,tag):
+  if tag=='h2' and self.line_heading is not None:
+   text=' '.join(' '.join(self.line_heading).split())
+   if text:self.line_headings.append(text)
+   self.line_heading=None
   if tag=='h3' and self.heading is not None:
    text=' '.join(' '.join(self.heading).split())
    if text:self.headings.append(text)
@@ -35,6 +41,17 @@ def safe(url,hosts=HOSTS):
  u=urlparse(url);return u.scheme=='https'and u.hostname in hosts and not u.username and not u.password
 TOKEN=r'(?:SEV(?:\s*\d{1,3}[A-Za-z]?)?|(?:ICE|ECE|MEX|IRE|RE|RB|NL|S|U|X|N)?\d{1,4}[A-Za-z]?|M)(?![\w])'
 GROUP=re.compile(r'\b(?:Linie(?:n|\(n\))?|Buslinien?|Tramlinien?)\s*:?\s*('+TOKEN+r'(?:\s*(?:,|/|\+|&|und)\s*'+TOKEN+r')*)',re.I)
+def explicit_h2_lines(page):
+ # A single original H2 consisting entirely of a comma-separated line list.
+ # No prose, date windows, partial matches, guessed IDs or numeric casts.
+ headings=list(dict.fromkeys(page.line_headings))
+ if len(headings)!=1:return []
+ value=headings[0]
+ if not re.fullmatch(TOKEN+r'(?:\s*,\s*'+TOKEN+r')+',value,re.I):return []
+ values=[' '.join(x.strip().split())for x in value.split(',')]
+ if any(re.fullmatch(r'\d{4}',x)for x in values):return []
+ return list(dict.fromkeys(values))
+
 def publication_time(body):
  # Only the operator's explicit dated clock. Never derive it from a validity window.
  match=re.search(r"(?<![\d.])(\d{2}\.\d{2}\.\d{4}),\s*(\d{2}:\d{2})\s*Uhr\b",body[:700])
@@ -105,6 +122,9 @@ def collect(fetch,previous=None):
      if '.pdf'in target.lower():links.append({'label':label or 'Offizieller Ersatzfahrplan','url':target})
    # One unambiguous original detail heading; retain the index title otherwise.
    meta=notice_metadata(title,body);lines=meta['lines']
+   if not lines:
+    lines=explicit_h2_lines(p)
+    if lines:meta={**meta,'lines':lines,'lineProvenance':'Betroffene Linien laut eindeutiger amtlicher H2-Liste'}
    headings=list(dict.fromkeys(x for x in p.headings if 5<=len(x)<=260))
    title=headings[0] if len(headings)==1 else title
    return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','text':body,**meta,

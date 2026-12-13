@@ -1,7 +1,7 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication_time,detail_page
+from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication_time,detail_page,explicit_h2_lines,parse
 from urllib.error import HTTPError
 from unittest.mock import Mock
 class KVVTests(unittest.TestCase):
@@ -12,6 +12,15 @@ class KVVTests(unittest.TestCase):
   d=collect(fetch)
   for x in d['items']:
    self.assertEqual(x['title'],'Wiernsheim: Bürgersaal aufgehoben');self.assertEqual(x['lines'],['736s','739']);self.assertIn('Mühlstraße',x['text']);self.assertEqual(x['positionType'],'none')
+ def test_actual_unprefixed_line_heading_is_not_lost(self):
+  def fetch(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Detail: 736s, 739</a>'for i in range(3))+'</main>').encode()
+   return '<main><h2>736s, <b>739</b></h2><h3>Wiernsheim: Mühlstraße verlegt</h3><p>Ersatzhalt Weiherstraße, keine Koordinaten geliefert.</p></main>'.encode()
+  for x in collect(fetch)['items']:
+   self.assertEqual(x['lines'],['736s','739']);self.assertEqual(x['lineProvenance'],'Betroffene Linien laut eindeutiger amtlicher H2-Liste');self.assertEqual(x['positionType'],'none')
+ def test_h2_line_fallback_rejects_dates_prose_and_ambiguous_headings(self):
+  for html in ['<h2>13.12.2026 bis 18.12.2026</h2>','<h2>13/12</h2>','<h2>2026, 2027</h2>','<h2>Linien 736s, 739 und Ersatzhalt</h2>','<h2>736s, 739</h2><h2>4, 31</h2>']:
+   with self.subTest(html=html):self.assertEqual(explicit_h2_lines(parse(('<main>'+html+'</main>').encode())),[])
  def test_display_heading_does_not_change_affected_lines_from_index(self):
   def fetch(url):
    if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4: Haltestelle entfällt</a>'for i in range(3))+'</main>').encode()

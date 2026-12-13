@@ -104,9 +104,9 @@ def collect(fetch,previous=None):
     if safe(target,HOSTS|{'www.vbk.info','projekte.kvv-efa.de'})and target!=url and ('detailID'not in target):
      if '.pdf'in target.lower():links.append({'label':label or 'Offizieller Ersatzfahrplan','url':target})
    # One unambiguous original detail heading; retain the index title otherwise.
+   meta=notice_metadata(title,body);lines=meta['lines']
    headings=list(dict.fromkeys(x for x in p.headings if 5<=len(x)<=260))
    title=headings[0] if len(headings)==1 else title
-   meta=notice_metadata(title,body);lines=meta['lines']
    return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','text':body,**meta,
     'local':bool(re.search(r'waldstadt|hirtenweg|killesfeld',body,re.I)or {'4','31'}&set(lines)),
     'sourceTime':None,'retrievedAt':stamp,'url':url,'links':links,'positionType':'none'}

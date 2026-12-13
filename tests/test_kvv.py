@@ -12,6 +12,11 @@ class KVVTests(unittest.TestCase):
   d=collect(fetch)
   for x in d['items']:
    self.assertEqual(x['title'],'Wiernsheim: Bürgersaal aufgehoben');self.assertEqual(x['lines'],['736s','739']);self.assertIn('Mühlstraße',x['text']);self.assertEqual(x['positionType'],'none')
+ def test_display_heading_does_not_change_affected_lines_from_index(self):
+  def fetch(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4: Haltestelle entfällt</a>'for i in range(3))+'</main>').encode()
+   return b'<main><h3>Waldstadt: Linie 31 als Alternative</h3>Full original operator text, keine Geometrie.</main>'
+  self.assertTrue(all(x['lines']==['4']for x in collect(fetch)['items']))
  def test_ambiguous_original_headings_keep_index_title(self):
   def fetch(url):
    if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4 Waldstadt</a>'for i in range(3))+'</main>').encode()

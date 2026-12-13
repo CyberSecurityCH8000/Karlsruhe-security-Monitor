@@ -19,6 +19,7 @@ assert.ok([...stored.keys()].some(k=>k.endsWith('/traffic/rnv-notices.json')));
 mode='bad';assert.equal((await (await request('traffic/rnv-notices.json?v=2')).json()).updated_at,'2026-12-02T15:00:00Z');
 online=false;assert.equal((await (await request('traffic/rnv-notices.json?offline=1')).json()).updated_at,'2026-12-02T15:00:00Z');
 console.log('PASS rnv notices: allowed public route, malformed/offline retention, original clock');
+online=true;mode='ok';await request('traffic/vrn-ems.json?v=1');assert.ok([...stored.keys()].some(k=>k.endsWith('/traffic/vrn-ems.json')));mode='bad';assert.equal((await (await request('traffic/vrn-ems.json?v=2')).json()).updated_at,'2026-12-02T15:00:00Z');online=false;assert.equal((await (await request('traffic/vrn-ems.json?offline=1')).json()).updated_at,'2026-12-02T15:00:00Z');console.log('PASS EMS offline/malformed response retains original archive clock');
 // The root URL renders index.html. It must not overwrite lage.html offline.
 online=true;mode='ok';
 sandbox.fetch=async req=>{const path=new URL(req.url||req,origin).pathname;return new Response(path.endsWith('/lage.html')?'LAGE':'START',{headers:{'content-type':'text/html'}})};

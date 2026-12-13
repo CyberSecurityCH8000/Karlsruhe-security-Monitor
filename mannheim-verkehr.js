@@ -66,6 +66,34 @@ noticeToggle.onchange=renderNotices;
 try{const d=JSON.parse(localStorage.getItem(noticeKey)||'null');if(validNotices(d)){noticeData=d;noticeFailed=true}}catch{}
 renderNotices();refreshNotices();setInterval(()=>{if(!document.hidden){renderNotices();refreshNotices()}},300000);
 addEventListener('offline',()=>{noticeFailed=true;renderNotices()});addEventListener('online',refreshNotices);
+// Official EMS notices are separate from departures and route geometry.
+const ems=el('details');ems.id='vrn-ems';const emsHeading=el('summary','VRN EMS · amtliche Störmeldungen');
+const emsStatus=el('p','EMS-Meldungen werden geprüft …');emsStatus.setAttribute('role','status');
+const emsSearch=el('input');emsSearch.type='search';emsSearch.value='Mannheim';emsSearch.placeholder='Meldungen nach Ort, Linie oder Haltestelle filtern';emsSearch.setAttribute('aria-label','VRN EMS Meldungen filtern');emsSearch.style.maxWidth='100%';
+const emsList=el('div');ems.append(emsHeading,emsStatus,emsSearch,emsList,link('VRN Open Data · EMS · DL-DE BY 2.0','https://opendata.vrn.de/datasets/stoermeldungen'));panel.append(ems);
+let emsData=null,emsFailed=true,emsBusy=false;const emsKey='soc-vrn-ems-v1';
+function validEMS(d){
+ if(d?.schemaVersion!==1||!Number.isFinite(Date.parse(d.retrievedAt))||!Number.isFinite(Date.parse(d.sourceTime))||Date.parse(d.retrievedAt)>Date.now()+60000||Date.parse(d.sourceTime)>Date.now()+60000||!Array.isArray(d.items)||!d.items.length||d.items.length>1000)return false;
+ const ids=new Set();return d.items.every(x=>{let u;try{u=new URL(x.sourceUrl)}catch{return false}
+ if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||typeof x.text!=='string'||x.text.length>50000||x.gps!==false||x.geometry!==null||u.protocol!=='https:'||!['www.vrn.de','www.bahn.de'].includes(u.hostname)||!['lines','stops','createdLocal','publicationLocal'].every(k=>Array.isArray(x[k])&&x[k].every(v=>typeof v==='string'))||!Array.isArray(x.validityLocal)||!x.validityLocal.every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string')))return false;ids.add(x.id);return true;});
+}
+function renderEMS(){
+ if(!emsData){emsStatus.textContent='Kein geprüfter EMS-Stand verfügbar. Keine Entwarnung; Originalquelle prüfen.';return}
+ const age=Math.floor(Math.max(Date.now()-Date.parse(emsData.sourceTime),Date.now()-Date.parse(emsData.retrievedAt))/60000);
+ const archive=emsFailed||navigator.onLine===false||age>=60;
+ emsStatus.textContent=(archive?'Archivstand · ':'Geprüfter Abruf · ')+new Date(emsData.retrievedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Quellenalter '+age+' Min. · VRN-Quellenuhr '+emsData.sourceTimeLocal+' ohne Offset; Europe/Berlin angenommen. Gültigkeit und Veröffentlichungsfenster sind Originalangaben, keine bestätigte Wiederaufnahme. Keine vollständige Betreiberabdeckung oder GPS.';
+ const q=emsSearch.value.trim().toLocaleLowerCase('de');const rows=emsData.items.filter(x=>[x.title,x.text,...x.lines,...x.stops].join(' ').toLocaleLowerCase('de').includes(q));
+ emsHeading.textContent='VRN EMS · '+rows.length+' / '+emsData.items.length+' amtliche Meldungen';emsList.replaceChildren();
+ for(const x of rows){const row=el('details');row.dataset.id=x.id;row.append(el('summary',x.title),el('p',x.text),el('p','Linien: '+(x.lines.join(', ')||'nicht strukturiert geliefert')+' · Haltestellen: '+(x.stops.join(', ')||'nicht strukturiert geliefert')),el('p','Gültigkeitsfenster (VRN-Ortszeit): '+(x.validityLocal.map(a=>a.join(' bis ')).join('; ')||'nicht geliefert')),el('p','Veröffentlichungsfenster: '+(x.publicationLocal.join(' bis ')||'nicht geliefert')+' · Erstellt: '+(x.createdLocal.join(', ')||'nicht geliefert')+' · Quellstatus valid='+x.valid+', deactivated='+x.deactivated),link('Amtliche Originalmeldung',x.sourceUrl));emsList.append(row)}
+}
+async function refreshEMS(){
+ if(emsBusy||navigator.onLine===false)return;emsBusy=true;const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+ try{const u=new URL('traffic/vrn-ems.json',location.href);const r=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctl.signal});if(!r.ok||new URL(r.url).origin!==u.origin)throw Error('EMS Abruf');const raw=await r.text();if(raw.length>2000000)throw Error('EMS Größe');const d=JSON.parse(raw);if(!validEMS(d)||emsData&&Date.parse(d.retrievedAt)<Date.parse(emsData.retrievedAt))throw Error('EMS Schema/Alter');emsData=d;emsFailed=false;try{localStorage.setItem(emsKey,raw)}catch{}}
+ catch{emsFailed=true}finally{clearTimeout(timer);emsBusy=false;renderEMS()}
+}
+emsSearch.oninput=renderEMS;try{const d=JSON.parse(localStorage.getItem(emsKey)||'null');if(validEMS(d))emsData=d}catch{}
+renderEMS();refreshEMS();setInterval(()=>{if(!document.hidden){renderEMS();refreshEMS()}},300000);addEventListener('offline',()=>{emsFailed=true;renderEMS()});addEventListener('online',refreshEMS);
+
 const anchor=document.getElementById('kvv-departures')||document.getElementById('kvv-ticker');if(anchor)anchor.after(panel);else main.append(panel);
 let selected=null, data=null, pending=0, busy=false, failed=false,retryAt=0,failures=0,via='';const key='soc-vrn-board-v1:';
 const clean=x=>typeof x==='string'?x.trim().slice(0,250):'';

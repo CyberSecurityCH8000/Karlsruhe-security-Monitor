@@ -26,16 +26,22 @@ jobs:
         run: python3 -m unittest discover -s tests -p test_kvv.py -v
       - name: Veröffentlichungszeiten der Polizei prüfen
         run: python3 -m unittest discover -s tests -p test_police_publication.py -v
+      - name: VRN EMS Parser prüfen
+        run: python3 -m unittest discover -s tests -p test_vrn_ems.py -v
+      - name: Offizielle VRN EMS Meldungen laden
+        id: ems
+        continue-on-error: true
+        run: python3 scripts/vrn_ems.py
       - name: Öffentliche Meldungen laden
         id: feeds
         continue-on-error: true
         run: python3 scripts/update_public_reports.py
       - name: Daten veröffentlichen
         run: |
-          if ! git diff --quiet -- public-reports.json kvv-notices.json kvv-source-status.json || [ -n "$(git ls-files --others --exclude-standard public-reports.json kvv-notices.json kvv-source-status.json)" ]; then
+          if ! git diff --quiet -- public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json || [ -n "$(git ls-files --others --exclude-standard public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            for file in public-reports.json kvv-notices.json kvv-source-status.json; do
+            for file in public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json; do
               if [ -f "$file" ]; then git add -- "$file"; fi
             done
             git commit -m "Update public police and transit reports"
@@ -69,6 +75,16 @@ jobs:
           if data.get('ok') is not True or data.get('partial') is not False or not -300 <= age <= 900:
               sys.exit('KVV publication not verified as fresh and complete')
           PY
+          git show origin/main:traffic/vrn-ems.json > /tmp/ka-vrn-ems.json
+          python3 - <<'PY'
+          import json, datetime as dt
+          data=json.load(open('/tmp/ka-vrn-ems.json'))
+          assert data['schemaVersion']==1 and 0<len(data['items'])<=1000
+          for key in ('sourceTime','retrievedAt'):
+              age=(dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(data[key])).total_seconds()
+              print('VRN EMS',key,age)
+              assert -60 <= age <= 900, 'VRN EMS publication stale/future'
+          PY
       - name: Quellenfehler melden
-        if: steps.feeds.outcome == 'failure'
+        if: steps.feeds.outcome == 'failure' || steps.ems.outcome == 'failure'
         run: exit 1

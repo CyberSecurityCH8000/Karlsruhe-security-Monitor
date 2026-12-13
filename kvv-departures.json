@@ -2,21 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-13T12:05:38+01:00",
+  "sourceTime": "2026-12-13T12:10:38+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "d54cea7bf65ad7de14d49baf54133d638d8db55d3538d87358f831fe75ad116f",
-      "operatorTripKey": "j27-kvv-21004-R-E.307",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-13T12:07:00+01:00",
-      "expectedAt": "2026-12-13T12:07:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "cf7f266287818e563e38e8dbd90a81e1af3ece5420a6432d83516de4bb35c0ac",
       "operatorTripKey": "j27-kvv-17031-R-E.15",
@@ -484,6 +472,18 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "586bb132909e71edc2a1d9eb85829401378346eb61f2c518ab470854945acee4",
+      "operatorTripKey": "j27-kvv-17031-R-E.28",
+      "line": "ALT31",
+      "direction": "Hagsfeld Bahnhof",
+      "platform": "Bstg. A",
+      "plannedAt": "2026-12-13T16:38:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-13T11:05:39.462784+00:00",
-  "retrievedAt": "2026-12-13T11:05:39.462784+00:00",
+  "updated_at": "2026-12-13T11:10:38.781460+00:00",
+  "retrievedAt": "2026-12-13T11:10:38.781460+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

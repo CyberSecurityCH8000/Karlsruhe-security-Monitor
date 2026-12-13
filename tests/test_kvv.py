@@ -5,6 +5,18 @@ from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication
 from urllib.error import HTTPError
 from unittest.mock import Mock
 class KVVTests(unittest.TestCase):
+ def test_single_original_detail_heading_replaces_generic_index_label(self):
+  def fetch(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Detail: Linien 736s, 739</a>'for i in range(3))+'</main>').encode()
+   return '<main><h1>Verkehrsmeldungen</h1><h2>Linien 736s, 739</h2><h3>Wiernsheim: <b>Bürgersaal</b> aufgehoben<script>unsafe</script></h3><p>Vollständiger Originaltext: Ersatzhaltestelle Mühlstraße.</p></main>'.encode()
+  d=collect(fetch)
+  for x in d['items']:
+   self.assertEqual(x['title'],'Wiernsheim: Bürgersaal aufgehoben');self.assertEqual(x['lines'],['736s','739']);self.assertIn('Mühlstraße',x['text']);self.assertEqual(x['positionType'],'none')
+ def test_ambiguous_original_headings_keep_index_title(self):
+  def fetch(url):
+   if 'detailID'not in url:return ('<main>'+''.join('<a href="?detailID='+str(i)+'">Linie 4 Waldstadt</a>'for i in range(3))+'</main>').encode()
+   return b'<main><h3>First original heading</h3><h3>Different original heading</h3>Complete operator notice for Linie 4.</main>'
+  self.assertTrue(all(x['title']=='Linie 4 Waldstadt'for x in collect(fetch)['items']))
  def test_transient_detail_uses_fresh_retry_and_never_retries_denials(self):
   valid=b'<main>Linie 4 Waldstadt Zentrum: Haltestelle entfaellt. Alternative: Faecherbad. Vollstaendige offizielle Meldung.</main>'
   fetch=Mock(return_value=b'<main>Diese Meldung existiert nicht mehr</main>');fetch.fresh=Mock(return_value=valid)

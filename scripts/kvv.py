@@ -8,16 +8,22 @@ from urllib.error import HTTPError,URLError
 HOSTS={'www.kvv.de','www.avg.info'}
 class Page(HTMLParser):
  def __init__(self):
-  super().__init__();self.main=0;self.ignore=0;self.parts=[];self.links=[];self.href=None;self.label=[]
+  super().__init__();self.main=0;self.ignore=0;self.parts=[];self.links=[];self.href=None;self.label=[];self.headings=[];self.heading=None
  def handle_starttag(self,tag,attrs):
   if tag=='main':self.main+=1
   if tag in ('script','style'):self.ignore+=1
+  if self.main and tag=='h3' and not self.ignore:self.heading=[]
   if self.main and tag=='a':self.href=dict(attrs).get('href');self.label=[]
  def handle_data(self,s):
   if self.main and not self.ignore:
    self.parts.append(s)
+   if self.heading is not None:self.heading.append(s)
    if self.href:self.label.append(s)
  def handle_endtag(self,tag):
+  if tag=='h3' and self.heading is not None:
+   text=' '.join(' '.join(self.heading).split())
+   if text:self.headings.append(text)
+   self.heading=None
   if tag=='a'and self.href:self.links.append((self.href,' '.join(' '.join(self.label).split())));self.href=None
   if tag in ('script','style'):self.ignore=max(0,self.ignore-1)
   if tag=='main':self.main=max(0,self.main-1)
@@ -97,6 +103,9 @@ def collect(fetch,previous=None):
     target=urljoin(url,href)
     if safe(target,HOSTS|{'www.vbk.info','projekte.kvv-efa.de'})and target!=url and ('detailID'not in target):
      if '.pdf'in target.lower():links.append({'label':label or 'Offizieller Ersatzfahrplan','url':target})
+   # One unambiguous original detail heading; retain the index title otherwise.
+   headings=list(dict.fromkeys(x for x in p.headings if 5<=len(x)<=260))
+   title=headings[0] if len(headings)==1 else title
    meta=notice_metadata(title,body);lines=meta['lines']
    return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','text':body,**meta,
     'local':bool(re.search(r'waldstadt|hirtenweg|killesfeld',body,re.I)or {'4','31'}&set(lines)),

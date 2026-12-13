@@ -16,6 +16,8 @@ URLS = {
  'cyber': ('cyber-warnings.json', 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'),
 }
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
+class SourceVerificationRequired(RuntimeError):
+ """The official source returned an access challenge, not usable feed data."""
 def fetch(url):
  from additional_sources import CERT_FEEDS
  cert_source=url in {u for _,u,_ in CERT_FEEDS}
@@ -27,6 +29,12 @@ def fetch(url):
     raw=res.read(16_000_001)
     if len(raw)>16_000_000: raise ValueError('Response exceeds limit')
     return raw
+  except urllib.error.HTTPError as exc:
+   if url==URLS['travel'][1] and exc.code==400:
+    # Inspect only a bounded error prefix; never execute or solve the challenge.
+    if b'Enodia Verification' in exc.read(4096):
+     raise SourceVerificationRequired('Official travel feed returned an Enodia verification challenge (HTTP 400); automatic access is unverified') from exc
+   raise
   except (TimeoutError,ConnectionResetError,urllib.error.URLError) as exc:
    timeout=isinstance(exc,TimeoutError) or isinstance(getattr(exc,'reason',None),TimeoutError)
    reset=isinstance(exc,ConnectionResetError) or isinstance(getattr(exc,'reason',None),ConnectionResetError)

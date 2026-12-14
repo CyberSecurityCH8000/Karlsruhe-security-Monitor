@@ -237,7 +237,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:20.817650+00:00",
+      "retrievedAt": "2026-12-14T05:10:13.868995+00:00",
       "channels": [
         "lhp"
       ]
@@ -615,7 +615,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:20.813723+00:00",
+      "retrievedAt": "2026-12-14T05:10:13.861818+00:00",
       "channels": [
         "lhp"
       ]
@@ -897,7 +897,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:20.826805+00:00",
+      "retrievedAt": "2026-12-14T05:10:13.859621+00:00",
       "channels": [
         "lhp"
       ]
@@ -1119,7 +1119,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:20.822564+00:00",
+      "retrievedAt": "2026-12-14T05:10:13.863105+00:00",
       "channels": [
         "lhp"
       ]
@@ -1285,27 +1285,205 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:20.815720+00:00",
+      "retrievedAt": "2026-12-14T05:10:13.880706+00:00",
       "channels": [
         "lhp"
       ]
     },
     {
-      "id": "lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f",
-      "title": "Hochwasser Vorwarnung",
-      "description": "für das Flussgebiet Bode mit Nebenflüssen Holtemme, Selke und Großer Graben",
-      "instruction": "Informieren Sie sich regelmäßig über die aktuelle Wetter- und Hochwasserentwicklung. Achten Sie auf die Ausgabe von amtlichen Warnungen.",
-      "sourceTime": "2026-12-13T12:38:00+01:00",
-      "startsAt": "2026-12-13T12:16:00+01:00",
+      "id": "lhp.LHP.ST.ala3512f98417f65a3540a73f29604839b3",
+      "title": "Warnung vor einem mittleren Hochwasser",
+      "description": "für das Flussgebiet Ilse",
+      "instruction": "Informieren Sie sich unbedingt über die aktuelle Wetter- und Hochwasserentwicklung und die Ausgabe von amtlichen Warnungen. Achten Sie auf Ihre eigene Sicherheit! Halten Sie sich von Gewässern fern! Entfernen Sie Ihr Auto aus hochwassergefährdeten Bereichen. Überprüfen Sie Ihre Vorsorge- und Schutzmaßnahmen.",
+      "sourceTime": "2026-12-14T05:53:00+01:00",
+      "startsAt": "2026-12-14T05:49:00+01:00",
       "endsAt": null,
-      "msgType": "Alert",
-      "severity": "Unknown",
+      "msgType": "Update",
+      "severity": "Moderate",
+      "certainty": "Observed",
+      "area": [
+        "Flussgebiet Ilse"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ala3512f98417f65a3540a73f29604839b3.json",
+      "url": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ala3512f98417f65a3540a73f29604839b3.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    10.5615,
+                    52.0046
+                  ],
+                  [
+                    10.6002,
+                    52.0073
+                  ],
+                  [
+                    10.6356,
+                    52.0139
+                  ],
+                  [
+                    10.6553,
+                    52.0254
+                  ],
+                  [
+                    10.6483,
+                    52.0421
+                  ],
+                  [
+                    10.7013,
+                    52.0491
+                  ],
+                  [
+                    10.6968,
+                    52.0189
+                  ],
+                  [
+                    10.7102,
+                    52.0167
+                  ],
+                  [
+                    10.7423,
+                    51.998
+                  ],
+                  [
+                    10.7676,
+                    51.9575
+                  ],
+                  [
+                    10.7836,
+                    51.9529
+                  ],
+                  [
+                    10.7762,
+                    51.9389
+                  ],
+                  [
+                    10.7957,
+                    51.8836
+                  ],
+                  [
+                    10.7604,
+                    51.858
+                  ],
+                  [
+                    10.7319,
+                    51.8468
+                  ],
+                  [
+                    10.7356,
+                    51.8348
+                  ],
+                  [
+                    10.711,
+                    51.8183
+                  ],
+                  [
+                    10.6859,
+                    51.8229
+                  ],
+                  [
+                    10.6614,
+                    51.8193
+                  ],
+                  [
+                    10.6613,
+                    51.8088
+                  ],
+                  [
+                    10.6345,
+                    51.787
+                  ],
+                  [
+                    10.6142,
+                    51.7993
+                  ],
+                  [
+                    10.5793,
+                    51.7853
+                  ],
+                  [
+                    10.5762,
+                    51.8431
+                  ],
+                  [
+                    10.5832,
+                    51.852
+                  ],
+                  [
+                    10.6278,
+                    51.8712
+                  ],
+                  [
+                    10.6508,
+                    51.8911
+                  ],
+                  [
+                    10.6467,
+                    51.9089
+                  ],
+                  [
+                    10.6135,
+                    51.9215
+                  ],
+                  [
+                    10.613,
+                    51.9385
+                  ],
+                  [
+                    10.6234,
+                    51.9578
+                  ],
+                  [
+                    10.5866,
+                    51.9809
+                  ],
+                  [
+                    10.5615,
+                    52.0046
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "lhp.LHP.ST.ala3512f98417f65a3540a73f29604839b3",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.8,
+              "zIndex": 30
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-14T05:10:14.537220+00:00",
+      "channels": [
+        "lhp"
+      ]
+    },
+    {
+      "id": "lhp.LHP.ST.ala9ce24144122a151035a68bcc29468279",
+      "title": "Warnung vor einem mittleren Hochwasser",
+      "description": "für das Flussgebiet Bode mit Nebenflüssen Holtemme, Selke und Großer Graben",
+      "instruction": "Informieren Sie sich unbedingt über die aktuelle Wetter- und Hochwasserentwicklung und die Ausgabe von amtlichen Warnungen. Achten Sie auf Ihre eigene Sicherheit! Halten Sie sich von Gewässern fern! Entfernen Sie Ihr Auto aus hochwassergefährdeten Bereichen. Überprüfen Sie Ihre Vorsorge- und Schutzmaßnahmen.",
+      "sourceTime": "2026-12-14T05:53:01+01:00",
+      "startsAt": "2026-12-14T05:49:00+01:00",
+      "endsAt": null,
+      "msgType": "Update",
+      "severity": "Moderate",
       "certainty": "Observed",
       "area": [
         "Flussgebiet Bode mit Nebenflüssen Holtemme, Selke, Großer Graben"
       ],
-      "source": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f.json",
-      "url": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f.json",
+      "source": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ala9ce24144122a151035a68bcc29468279.json",
+      "url": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ala9ce24144122a151035a68bcc29468279.json",
       "geometry": {
         "type": "FeatureCollection",
         "features": [
@@ -1799,197 +1977,19 @@
               ]
             },
             "properties": {
-              "warnId": "lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f",
-              "strokeColor": "#FFEB3B",
+              "warnId": "lhp.LHP.ST.ala9ce24144122a151035a68bcc29468279",
+              "strokeColor": "#FB8C00",
               "strokeOpacity": 1.0,
               "strokeWeight": 1,
-              "fillColor": "#FFEB3B",
+              "fillColor": "#FB8C00",
               "fillOpacity": 0.8,
-              "zIndex": 20
+              "zIndex": 30
             },
             "id": "0"
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:21.845720+00:00",
-      "channels": [
-        "lhp"
-      ]
-    },
-    {
-      "id": "lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924",
-      "title": "Hochwasser Vorwarnung",
-      "description": "für das Flussgebiet Ilse",
-      "instruction": "Informieren Sie sich regelmäßig über die aktuelle Wetter- und Hochwasserentwicklung. Achten Sie auf die Ausgabe von amtlichen Warnungen.",
-      "sourceTime": "2026-12-13T12:38:01+01:00",
-      "startsAt": "2026-12-13T12:34:00+01:00",
-      "endsAt": null,
-      "msgType": "Alert",
-      "severity": "Unknown",
-      "certainty": "Observed",
-      "area": [
-        "Flussgebiet Ilse"
-      ],
-      "source": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924.json",
-      "url": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924.json",
-      "geometry": {
-        "type": "FeatureCollection",
-        "features": [
-          {
-            "type": "Feature",
-            "geometry": {
-              "type": "Polygon",
-              "coordinates": [
-                [
-                  [
-                    10.5615,
-                    52.0046
-                  ],
-                  [
-                    10.6002,
-                    52.0073
-                  ],
-                  [
-                    10.6356,
-                    52.0139
-                  ],
-                  [
-                    10.6553,
-                    52.0254
-                  ],
-                  [
-                    10.6483,
-                    52.0421
-                  ],
-                  [
-                    10.7013,
-                    52.0491
-                  ],
-                  [
-                    10.6968,
-                    52.0189
-                  ],
-                  [
-                    10.7102,
-                    52.0167
-                  ],
-                  [
-                    10.7423,
-                    51.998
-                  ],
-                  [
-                    10.7676,
-                    51.9575
-                  ],
-                  [
-                    10.7836,
-                    51.9529
-                  ],
-                  [
-                    10.7762,
-                    51.9389
-                  ],
-                  [
-                    10.7957,
-                    51.8836
-                  ],
-                  [
-                    10.7604,
-                    51.858
-                  ],
-                  [
-                    10.7319,
-                    51.8468
-                  ],
-                  [
-                    10.7356,
-                    51.8348
-                  ],
-                  [
-                    10.711,
-                    51.8183
-                  ],
-                  [
-                    10.6859,
-                    51.8229
-                  ],
-                  [
-                    10.6614,
-                    51.8193
-                  ],
-                  [
-                    10.6613,
-                    51.8088
-                  ],
-                  [
-                    10.6345,
-                    51.787
-                  ],
-                  [
-                    10.6142,
-                    51.7993
-                  ],
-                  [
-                    10.5793,
-                    51.7853
-                  ],
-                  [
-                    10.5762,
-                    51.8431
-                  ],
-                  [
-                    10.5832,
-                    51.852
-                  ],
-                  [
-                    10.6278,
-                    51.8712
-                  ],
-                  [
-                    10.6508,
-                    51.8911
-                  ],
-                  [
-                    10.6467,
-                    51.9089
-                  ],
-                  [
-                    10.6135,
-                    51.9215
-                  ],
-                  [
-                    10.613,
-                    51.9385
-                  ],
-                  [
-                    10.6234,
-                    51.9578
-                  ],
-                  [
-                    10.5866,
-                    51.9809
-                  ],
-                  [
-                    10.5615,
-                    52.0046
-                  ]
-                ]
-              ]
-            },
-            "properties": {
-              "warnId": "lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924",
-              "strokeColor": "#FFEB3B",
-              "strokeOpacity": 1.0,
-              "strokeWeight": 1,
-              "fillColor": "#FFEB3B",
-              "fillOpacity": 0.8,
-              "zIndex": 20
-            },
-            "id": "0"
-          }
-        ]
-      },
-      "retrievedAt": "2026-12-14T04:35:21.844346+00:00",
+      "retrievedAt": "2026-12-14T05:10:14.566197+00:00",
       "channels": [
         "lhp"
       ]
@@ -2199,7 +2199,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:22.025899+00:00",
+      "retrievedAt": "2026-12-14T05:10:14.690980+00:00",
       "channels": [
         "mowas"
       ]
@@ -2517,7 +2517,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:22.044377+00:00",
+      "retrievedAt": "2026-12-14T05:10:14.687283+00:00",
       "channels": [
         "mowas"
       ]
@@ -46857,11 +46857,11 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-14T04:35:20.809877+00:00",
+      "retrievedAt": "2026-12-14T05:10:13.866959+00:00",
       "channels": [
         "lhp"
       ],
-      "archivedAt": "2026-12-14T04:35:18.480277+00:00",
+      "archivedAt": "2026-12-14T05:10:11.380166+00:00",
       "archiveReason": "CAP-Cancel"
     },
     {
@@ -49267,33 +49267,741 @@
       ],
       "archivedAt": "2026-12-13T21:40:14.035812+00:00",
       "archiveReason": "CAP-Cancel"
+    },
+    {
+      "id": "lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f",
+      "title": "Hochwasser Vorwarnung",
+      "description": "für das Flussgebiet Bode mit Nebenflüssen Holtemme, Selke und Großer Graben",
+      "instruction": "Informieren Sie sich regelmäßig über die aktuelle Wetter- und Hochwasserentwicklung. Achten Sie auf die Ausgabe von amtlichen Warnungen.",
+      "sourceTime": "2026-12-13T12:38:00+01:00",
+      "startsAt": "2026-12-13T12:16:00+01:00",
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Unknown",
+      "certainty": "Observed",
+      "area": [
+        "Flussgebiet Bode mit Nebenflüssen Holtemme, Selke, Großer Graben"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f.json",
+      "url": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    10.5793,
+                    51.7853
+                  ],
+                  [
+                    10.6142,
+                    51.7993
+                  ],
+                  [
+                    10.6345,
+                    51.787
+                  ],
+                  [
+                    10.6613,
+                    51.8088
+                  ],
+                  [
+                    10.6614,
+                    51.8193
+                  ],
+                  [
+                    10.6859,
+                    51.8229
+                  ],
+                  [
+                    10.711,
+                    51.8183
+                  ],
+                  [
+                    10.7356,
+                    51.8348
+                  ],
+                  [
+                    10.7319,
+                    51.8468
+                  ],
+                  [
+                    10.7604,
+                    51.858
+                  ],
+                  [
+                    10.7957,
+                    51.8836
+                  ],
+                  [
+                    10.7762,
+                    51.9389
+                  ],
+                  [
+                    10.7836,
+                    51.9529
+                  ],
+                  [
+                    10.7676,
+                    51.9575
+                  ],
+                  [
+                    10.7423,
+                    51.998
+                  ],
+                  [
+                    10.7102,
+                    52.0167
+                  ],
+                  [
+                    10.6968,
+                    52.0189
+                  ],
+                  [
+                    10.7013,
+                    52.0491
+                  ],
+                  [
+                    10.7015,
+                    52.0491
+                  ],
+                  [
+                    10.7861,
+                    52.0504
+                  ],
+                  [
+                    10.8291,
+                    52.048
+                  ],
+                  [
+                    10.8776,
+                    52.0593
+                  ],
+                  [
+                    10.9347,
+                    52.0597
+                  ],
+                  [
+                    10.9641,
+                    52.0573
+                  ],
+                  [
+                    10.9728,
+                    52.0733
+                  ],
+                  [
+                    10.9702,
+                    52.0862
+                  ],
+                  [
+                    10.9404,
+                    52.0947
+                  ],
+                  [
+                    10.9415,
+                    52.1038
+                  ],
+                  [
+                    10.9881,
+                    52.1123
+                  ],
+                  [
+                    11.0367,
+                    52.1345
+                  ],
+                  [
+                    11.0596,
+                    52.1544
+                  ],
+                  [
+                    11.0588,
+                    52.1732
+                  ],
+                  [
+                    11.0353,
+                    52.1718
+                  ],
+                  [
+                    11.0137,
+                    52.1823
+                  ],
+                  [
+                    11.0133,
+                    52.1986
+                  ],
+                  [
+                    11.0252,
+                    52.2095
+                  ],
+                  [
+                    11.0785,
+                    52.2215
+                  ],
+                  [
+                    11.1189,
+                    52.1815
+                  ],
+                  [
+                    11.116,
+                    52.1667
+                  ],
+                  [
+                    11.1501,
+                    52.1608
+                  ],
+                  [
+                    11.1449,
+                    52.1491
+                  ],
+                  [
+                    11.1702,
+                    52.1306
+                  ],
+                  [
+                    11.1588,
+                    52.1223
+                  ],
+                  [
+                    11.2196,
+                    52.0871
+                  ],
+                  [
+                    11.2269,
+                    52.0771
+                  ],
+                  [
+                    11.2563,
+                    52.0789
+                  ],
+                  [
+                    11.2587,
+                    52.1
+                  ],
+                  [
+                    11.2729,
+                    52.1039
+                  ],
+                  [
+                    11.2758,
+                    52.126
+                  ],
+                  [
+                    11.3039,
+                    52.1466
+                  ],
+                  [
+                    11.352,
+                    52.1387
+                  ],
+                  [
+                    11.3788,
+                    52.1396
+                  ],
+                  [
+                    11.4163,
+                    52.1135
+                  ],
+                  [
+                    11.4401,
+                    52.1126
+                  ],
+                  [
+                    11.464,
+                    52.1197
+                  ],
+                  [
+                    11.4763,
+                    52.095
+                  ],
+                  [
+                    11.447,
+                    52.0687
+                  ],
+                  [
+                    11.4702,
+                    52.0419
+                  ],
+                  [
+                    11.468,
+                    52.0198
+                  ],
+                  [
+                    11.4881,
+                    51.9983
+                  ],
+                  [
+                    11.4736,
+                    51.9764
+                  ],
+                  [
+                    11.5169,
+                    51.9619
+                  ],
+                  [
+                    11.5516,
+                    51.9659
+                  ],
+                  [
+                    11.5637,
+                    51.9616
+                  ],
+                  [
+                    11.601,
+                    51.9688
+                  ],
+                  [
+                    11.633,
+                    51.9514
+                  ],
+                  [
+                    11.6793,
+                    51.9441
+                  ],
+                  [
+                    11.692,
+                    51.9467
+                  ],
+                  [
+                    11.7124,
+                    51.9131
+                  ],
+                  [
+                    11.6904,
+                    51.9052
+                  ],
+                  [
+                    11.7138,
+                    51.8713
+                  ],
+                  [
+                    11.7364,
+                    51.8632
+                  ],
+                  [
+                    11.7504,
+                    51.8485
+                  ],
+                  [
+                    11.7882,
+                    51.8231
+                  ],
+                  [
+                    11.7732,
+                    51.8098
+                  ],
+                  [
+                    11.7398,
+                    51.8094
+                  ],
+                  [
+                    11.7043,
+                    51.8167
+                  ],
+                  [
+                    11.6933,
+                    51.8049
+                  ],
+                  [
+                    11.6527,
+                    51.8073
+                  ],
+                  [
+                    11.6299,
+                    51.8045
+                  ],
+                  [
+                    11.6024,
+                    51.7939
+                  ],
+                  [
+                    11.5962,
+                    51.7808
+                  ],
+                  [
+                    11.5385,
+                    51.7779
+                  ],
+                  [
+                    11.5059,
+                    51.7817
+                  ],
+                  [
+                    11.4552,
+                    51.7576
+                  ],
+                  [
+                    11.4262,
+                    51.7515
+                  ],
+                  [
+                    11.4271,
+                    51.7356
+                  ],
+                  [
+                    11.416,
+                    51.7222
+                  ],
+                  [
+                    11.3893,
+                    51.7224
+                  ],
+                  [
+                    11.3766,
+                    51.7087
+                  ],
+                  [
+                    11.3291,
+                    51.6906
+                  ],
+                  [
+                    11.3006,
+                    51.6867
+                  ],
+                  [
+                    11.2923,
+                    51.6777
+                  ],
+                  [
+                    11.2657,
+                    51.6737
+                  ],
+                  [
+                    11.2291,
+                    51.657
+                  ],
+                  [
+                    11.2021,
+                    51.6529
+                  ],
+                  [
+                    11.1671,
+                    51.6304
+                  ],
+                  [
+                    11.087,
+                    51.6004
+                  ],
+                  [
+                    11.0236,
+                    51.5868
+                  ],
+                  [
+                    11.0123,
+                    51.5877
+                  ],
+                  [
+                    10.9745,
+                    51.6113
+                  ],
+                  [
+                    10.9315,
+                    51.6119
+                  ],
+                  [
+                    10.923,
+                    51.6163
+                  ],
+                  [
+                    10.9122,
+                    51.6163
+                  ],
+                  [
+                    10.9001,
+                    51.6297
+                  ],
+                  [
+                    10.8763,
+                    51.6313
+                  ],
+                  [
+                    10.8767,
+                    51.6421
+                  ],
+                  [
+                    10.8593,
+                    51.6485
+                  ],
+                  [
+                    10.8483,
+                    51.6643
+                  ],
+                  [
+                    10.8026,
+                    51.6614
+                  ],
+                  [
+                    10.7689,
+                    51.6472
+                  ],
+                  [
+                    10.762,
+                    51.6491
+                  ],
+                  [
+                    10.7009,
+                    51.6416
+                  ],
+                  [
+                    10.6712,
+                    51.6675
+                  ],
+                  [
+                    10.6686,
+                    51.6961
+                  ],
+                  [
+                    10.6314,
+                    51.7396
+                  ],
+                  [
+                    10.6063,
+                    51.762
+                  ],
+                  [
+                    10.5919,
+                    51.7676
+                  ],
+                  [
+                    10.5794,
+                    51.7851
+                  ],
+                  [
+                    10.5793,
+                    51.7853
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "lhp.LHP.ST.catf8b281460da79eb34028bf11a077d32f",
+              "strokeColor": "#FFEB3B",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FFEB3B",
+              "fillOpacity": 0.8,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-14T04:35:21.845720+00:00",
+      "channels": [
+        "lhp"
+      ],
+      "archivedAt": "2026-12-14T05:10:11.380166+00:00",
+      "archiveReason": "Nicht mehr im Quellindex; keine technische Entwarnung daraus abgeleitet."
+    },
+    {
+      "id": "lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924",
+      "title": "Hochwasser Vorwarnung",
+      "description": "für das Flussgebiet Ilse",
+      "instruction": "Informieren Sie sich regelmäßig über die aktuelle Wetter- und Hochwasserentwicklung. Achten Sie auf die Ausgabe von amtlichen Warnungen.",
+      "sourceTime": "2026-12-13T12:38:01+01:00",
+      "startsAt": "2026-12-13T12:34:00+01:00",
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Unknown",
+      "certainty": "Observed",
+      "area": [
+        "Flussgebiet Ilse"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924.json",
+      "url": "https://warnung.bund.de/api31/warnings/lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    10.5615,
+                    52.0046
+                  ],
+                  [
+                    10.6002,
+                    52.0073
+                  ],
+                  [
+                    10.6356,
+                    52.0139
+                  ],
+                  [
+                    10.6553,
+                    52.0254
+                  ],
+                  [
+                    10.6483,
+                    52.0421
+                  ],
+                  [
+                    10.7013,
+                    52.0491
+                  ],
+                  [
+                    10.6968,
+                    52.0189
+                  ],
+                  [
+                    10.7102,
+                    52.0167
+                  ],
+                  [
+                    10.7423,
+                    51.998
+                  ],
+                  [
+                    10.7676,
+                    51.9575
+                  ],
+                  [
+                    10.7836,
+                    51.9529
+                  ],
+                  [
+                    10.7762,
+                    51.9389
+                  ],
+                  [
+                    10.7957,
+                    51.8836
+                  ],
+                  [
+                    10.7604,
+                    51.858
+                  ],
+                  [
+                    10.7319,
+                    51.8468
+                  ],
+                  [
+                    10.7356,
+                    51.8348
+                  ],
+                  [
+                    10.711,
+                    51.8183
+                  ],
+                  [
+                    10.6859,
+                    51.8229
+                  ],
+                  [
+                    10.6614,
+                    51.8193
+                  ],
+                  [
+                    10.6613,
+                    51.8088
+                  ],
+                  [
+                    10.6345,
+                    51.787
+                  ],
+                  [
+                    10.6142,
+                    51.7993
+                  ],
+                  [
+                    10.5793,
+                    51.7853
+                  ],
+                  [
+                    10.5762,
+                    51.8431
+                  ],
+                  [
+                    10.5832,
+                    51.852
+                  ],
+                  [
+                    10.6278,
+                    51.8712
+                  ],
+                  [
+                    10.6508,
+                    51.8911
+                  ],
+                  [
+                    10.6467,
+                    51.9089
+                  ],
+                  [
+                    10.6135,
+                    51.9215
+                  ],
+                  [
+                    10.613,
+                    51.9385
+                  ],
+                  [
+                    10.6234,
+                    51.9578
+                  ],
+                  [
+                    10.5866,
+                    51.9809
+                  ],
+                  [
+                    10.5615,
+                    52.0046
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "lhp.LHP.ST.ext0e8d6dfc382844ae16450d865d405924",
+              "strokeColor": "#FFEB3B",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FFEB3B",
+              "fillOpacity": 0.8,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-14T04:35:21.844346+00:00",
+      "channels": [
+        "lhp"
+      ],
+      "archivedAt": "2026-12-14T05:10:11.380166+00:00",
+      "archiveReason": "Nicht mehr im Quellindex; keine technische Entwarnung daraus abgeleitet."
     }
   ],
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
       "count": 2,
-      "retrievedAt": "2026-12-14T04:35:18.480277+00:00"
+      "retrievedAt": "2026-12-14T05:10:11.380166+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-14T04:35:18.480277+00:00"
+      "retrievedAt": "2026-12-14T05:10:11.380166+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-14T04:35:18.480277+00:00"
+      "retrievedAt": "2026-12-14T05:10:11.380166+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-14T04:35:18.480277+00:00"
+      "retrievedAt": "2026-12-14T05:10:11.380166+00:00"
     },
     "lhp": {
       "url": "https://warnung.bund.de/api31/lhp/mapData.json",
       "count": 8,
-      "retrievedAt": "2026-12-14T04:35:18.480277+00:00"
+      "retrievedAt": "2026-12-14T05:10:11.380166+00:00"
     }
   },
   "sourceTime": null,
@@ -49301,7 +50009,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-14T04:35:22.575146+00:00",
-  "retrievedAt": "2026-12-14T04:35:22.575146+00:00",
+  "updated_at": "2026-12-14T05:10:15.048843+00:00",
+  "retrievedAt": "2026-12-14T05:10:15.048843+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

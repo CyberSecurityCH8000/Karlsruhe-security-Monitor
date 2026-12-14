@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889",
+      "published": "2026-12-14T13:30:47+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[UPDATE] [mittel] Red Hat Quay und Enterprise Linux (pypdf, urllib3, URI): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4024",
       "published": "2026-12-14T12:45:50+00:00",
@@ -607,12 +613,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[UPDATE] [hoch] PowerDNS: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2091",
-      "published": "2026-12-14T11:44:04+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "Version 1.0: Microsoft Internet Information Services (IIS) - Neue Schwachstelle wird aktiv ausgenutzt",
       "url": "https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315732-1032_bits.html",
       "published": "2026-12-11T11:25:00+00:00",
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-14T12:45:50+00:00",
-      "retrievedAt": "2026-12-14T13:10:31.046952+00:00",
+      "sourceTime": "2026-12-14T13:30:47+00:00",
+      "retrievedAt": "2026-12-14T13:45:22.601951+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-14T12:00:48+00:00",
-      "retrievedAt": "2026-12-14T13:10:32.185322+00:00",
+      "retrievedAt": "2026-12-14T13:45:23.234663+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-11T11:25:00+00:00",
-      "retrievedAt": "2026-12-14T13:10:35.010444+00:00",
+      "retrievedAt": "2026-12-14T13:45:27.376412+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-14T12:45:50+00:00",
+  "sourceTime": "2026-12-14T13:30:47+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-14T13:10:35.010503+00:00",
-  "retrievedAt": "2026-12-14T13:10:35.010503+00:00",
+  "updated_at": "2026-12-14T13:45:27.376481+00:00",
+  "retrievedAt": "2026-12-14T13:45:27.376481+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

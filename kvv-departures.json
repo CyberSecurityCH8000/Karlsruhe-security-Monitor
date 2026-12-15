@@ -2,81 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-15T09:35:12+01:00",
+  "sourceTime": "2026-12-15T10:10:14+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "2c50411662593aa2805ced03c8b9ba9a261c48e5959e092d113783694ee93442",
-      "operatorTripKey": "j27-kvv-21004-R-E.257",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-15T09:39:00+01:00",
-      "expectedAt": "2026-12-15T09:40:00+01:00",
-      "delayMinutes": 1,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "1bde2cd0021df8dc008593af047e17bf3e956c03fa98888aad21873c5fea9629",
-      "operatorTripKey": "j27-kvv-21004-H-E.1322",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-15T09:39:00+01:00",
-      "expectedAt": "2026-12-15T09:39:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "6edbc180489a24ed08235460ba8199d948cd91bb83a84678e3bfeacca730386f",
-      "operatorTripKey": "j27-kvv-21004-R-E.259",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-15T09:49:00+01:00",
-      "expectedAt": "2026-12-15T09:49:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "8905ed509728d52064f36597d7c01b5655b5cd118849de24c1678356a7164444",
-      "operatorTripKey": "j27-kvv-21004-H-E.1326",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-15T09:49:00+01:00",
-      "expectedAt": "2026-12-15T09:49:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "0587cd550f18b353f83e07f98cae00c4432929c88afafdd135e81598cca02af4",
-      "operatorTripKey": "j27-kvv-21004-H-E.1330",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-15T09:59:00+01:00",
-      "expectedAt": "2026-12-15T09:59:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "744ea18448cb5dfc9cad1e2ffac73606322b077f51dc7a910cf4d45734ee0d31",
-      "operatorTripKey": "j27-kvv-21004-R-E.263",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-15T09:59:00+01:00",
-      "expectedAt": "2026-12-15T10:00:00+01:00",
-      "delayMinutes": 1,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "5be3edf08ed12daa509002df86fa31e69b376f46edabf6b6a37cb8c3de0efbe5",
       "operatorTripKey": "j27-kvv-21004-R-E.268",
@@ -84,20 +12,8 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-15T10:09:00+01:00",
-      "expectedAt": "2026-12-15T10:09:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "60a7969a9997b19a69014ed81eb8dc493d2e6c23cf222d78de93fb141c78c4c1",
-      "operatorTripKey": "j27-kvv-21004-H-E.1334",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-15T10:09:00+01:00",
-      "expectedAt": "2026-12-15T10:09:00+01:00",
-      "delayMinutes": 0,
+      "expectedAt": "2026-12-15T10:11:00+01:00",
+      "delayMinutes": 2,
       "status": "prediction",
       "positionType": "none"
     },
@@ -144,8 +60,8 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-15T10:29:00+01:00",
-      "expectedAt": "2026-12-15T10:29:00+01:00",
-      "delayMinutes": 0,
+      "expectedAt": "2026-12-15T10:30:00+01:00",
+      "delayMinutes": 1,
       "status": "prediction",
       "positionType": "none"
     },
@@ -192,9 +108,21 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-15T10:49:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-15T10:49:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
+      "positionType": "none"
+    },
+    {
+      "id": "b253023086f28a103bcae4f9557fd124adcc3cf7e3b020db94a684d5c807054a",
+      "operatorTripKey": "j27-kvv-21004-H-E.1349",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-15T10:59:00+01:00",
+      "expectedAt": "2026-12-15T10:59:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -207,18 +135,6 @@
       "expectedAt": "2026-12-15T10:59:00+01:00",
       "delayMinutes": 0,
       "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "b253023086f28a103bcae4f9557fd124adcc3cf7e3b020db94a684d5c807054a",
-      "operatorTripKey": "j27-kvv-21004-H-E.1349",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-15T10:59:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
       "positionType": "none"
     },
     {
@@ -240,9 +156,21 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-15T11:09:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-15T11:09:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
+      "positionType": "none"
+    },
+    {
+      "id": "06c327c47623784edb36400deaad4e8cb3bac81911ac4a298e4ed3fb30738132",
+      "operatorTripKey": "j27-kvv-21004-R-E.292",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-15T11:19:00+01:00",
+      "expectedAt": "2026-12-15T11:19:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -258,27 +186,15 @@
       "positionType": "none"
     },
     {
-      "id": "06c327c47623784edb36400deaad4e8cb3bac81911ac4a298e4ed3fb30738132",
-      "operatorTripKey": "j27-kvv-21004-R-E.292",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-15T11:19:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
-      "positionType": "none"
-    },
-    {
       "id": "c2b11ce11fd7dd5dd88a67de72f13fd2474029e30e127a25e0c03a486b218959",
       "operatorTripKey": "j27-kvv-21004-R-E.295",
       "line": "4",
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-15T11:29:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-15T11:29:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -300,9 +216,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-15T11:39:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-15T11:39:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -318,11 +234,11 @@
       "positionType": "none"
     },
     {
-      "id": "7909e5f39f24af2bad918891307e5f6e9b03c47af87562178d97dfb412602752",
-      "operatorTripKey": "j27-kvv-21004-R-E.303",
+      "id": "b8a81ab3cbd68f0a777957b8b6ebe45ed8e76531dc0978dd7b9daaa6989f9251",
+      "operatorTripKey": "j27-kvv-21004-H-E.1364",
       "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
       "plannedAt": "2026-12-15T11:49:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -330,11 +246,11 @@
       "positionType": "none"
     },
     {
-      "id": "b8a81ab3cbd68f0a777957b8b6ebe45ed8e76531dc0978dd7b9daaa6989f9251",
-      "operatorTripKey": "j27-kvv-21004-H-E.1364",
+      "id": "7909e5f39f24af2bad918891307e5f6e9b03c47af87562178d97dfb412602752",
+      "operatorTripKey": "j27-kvv-21004-R-E.303",
       "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
       "plannedAt": "2026-12-15T11:49:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -366,11 +282,11 @@
       "positionType": "none"
     },
     {
-      "id": "00c3449731579e4d70e4846bfe6a687e90b6b047797d257d5ce355be901282d5",
-      "operatorTripKey": "j27-kvv-21004-H-E.1370",
+      "id": "1394ff0137b06c0e587122194f49d8077bb5fce4939364ad07927cf0e481cc3c",
+      "operatorTripKey": "j27-kvv-21004-R-E.73",
       "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
       "plannedAt": "2026-12-15T12:09:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -378,11 +294,11 @@
       "positionType": "none"
     },
     {
-      "id": "1394ff0137b06c0e587122194f49d8077bb5fce4939364ad07927cf0e481cc3c",
-      "operatorTripKey": "j27-kvv-21004-R-E.73",
+      "id": "00c3449731579e4d70e4846bfe6a687e90b6b047797d257d5ce355be901282d5",
+      "operatorTripKey": "j27-kvv-21004-H-E.1370",
       "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
       "plannedAt": "2026-12-15T12:09:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -438,11 +354,11 @@
       "positionType": "none"
     },
     {
-      "id": "f34bd9d3e6afb3965b44080bfa85c08794b2cef48ba5c1fe525b49abdb6f1e75",
-      "operatorTripKey": "j27-kvv-21004-R-E.320",
+      "id": "ebb749e9c3dde2c3d17d09a1111338c2708bb2afd17fafe3f1fc9a3c30a463d6",
+      "operatorTripKey": "j27-kvv-21004-H-E.1378",
       "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
       "plannedAt": "2026-12-15T12:39:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -450,11 +366,11 @@
       "positionType": "none"
     },
     {
-      "id": "ebb749e9c3dde2c3d17d09a1111338c2708bb2afd17fafe3f1fc9a3c30a463d6",
-      "operatorTripKey": "j27-kvv-21004-H-E.1378",
+      "id": "f34bd9d3e6afb3965b44080bfa85c08794b2cef48ba5c1fe525b49abdb6f1e75",
+      "operatorTripKey": "j27-kvv-21004-R-E.320",
       "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
       "plannedAt": "2026-12-15T12:39:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -484,6 +400,90 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "9bfd51c202a5fb9e4aa544ffb335cf2e2ffc748cf244cc0065a49d9ec03b33c7",
+      "operatorTripKey": "j27-kvv-21004-R-E.327",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-15T12:59:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "cff8c83f271586d9d7546abdb7e4f0c63d83a4086ccf06db09fa1dfb56801d86",
+      "operatorTripKey": "j27-kvv-21004-H-E.1384",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-15T12:59:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "e26a5fe578167967e0da30486b5df5e835d11eb593690d77a65c1d81c80e3b13",
+      "operatorTripKey": "j27-kvv-21004-R-E.330",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-15T13:09:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "4c82641b07befd2658a626b1c98c208dbd771936035f42ec40e524fb47e1d4f2",
+      "operatorTripKey": "j27-kvv-21004-H-E.1388",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-15T13:09:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "47b4695c849a64d29747a19513c71b864ad9cc07ad64b073b226a94e22b9e277",
+      "operatorTripKey": "j27-kvv-21004-R-E.335",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-15T13:19:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "df21905bb80b00ecf7500a29a6accd3b44fdcb01fe0044ddb007c9aa3bf57e8b",
+      "operatorTripKey": "j27-kvv-21004-H-E.1390",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-15T13:19:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "13850c084e62cd690995254d2b054a302f4d38dfa496c6a36b06acfcfdf18980",
+      "operatorTripKey": "j27-kvv-21004-H-E.1394",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-15T13:29:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-15T08:35:12.903389+00:00",
-  "retrievedAt": "2026-12-15T08:35:12.903389+00:00",
+  "updated_at": "2026-12-15T09:10:14.754964+00:00",
+  "retrievedAt": "2026-12-15T09:10:14.754964+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

@@ -23,4 +23,19 @@ class Feeds(unittest.TestCase):
  def test_successful_refresh_atomic_and_source_time_separate(self):
   with tempfile.TemporaryDirectory() as root,patch.object(feeds,'ROOT',pathlib.Path(root)),patch.object(feeds,'fetch',return_value=b'[]'):
    _,s=feeds.refresh_one('nina');d=json.loads((pathlib.Path(root)/'warnings.json').read_text());self.assertTrue(s['ok']);self.assertIsNone(d['sourceTime']);self.assertEqual(d['updated_at'],d['retrievedAt'])
+ def test_berlin_official_json_full_response(self):
+  row=dict(datum='17.08.2034',von='10:00',bis='12:00',thema='A & B <Test>',plz='10117',strasse_nr='Platz',aufzugsstrecke='')
+  payload=dict(messages=dict(success=True),results=dict(count=1),index=[row])
+  result=feeds.parse('demonstrations',json.dumps(payload).encode())
+  self.assertEqual(len(result['events']),1)
+  self.assertEqual(result['events'][0]['title'],'A & B <Test>')
+  self.assertIsNone(result['sourceTime'])
+  self.assertIn('all.json',feeds.URLS['demonstrations'][1])
+  payload['results']['count']=2
+  with self.assertRaisesRegex(ValueError,'Incomplete'):
+   feeds.parse('demonstrations',json.dumps(payload).encode())
+  payload['results']['count']=1
+  payload['messages']['success']=False
+  with self.assertRaises(ValueError):
+   feeds.parse('demonstrations',json.dumps(payload).encode())
 if __name__=='__main__':unittest.main()

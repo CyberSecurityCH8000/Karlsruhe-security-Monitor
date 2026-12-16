@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "title": "Mozilla Firefox: Schwachstelle ermöglicht nicht spezifizierten Angriff",
+      "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f0426149-efd0-4b07-9053-e92a12819bc5",
+      "published": "2026-12-16T10:20:48+00:00",
+      "feedId": "buerger-cert"
+    },
+    {
+      "title": "[NEU] [hoch] Mozilla Firefox: Schwachstelle ermöglicht nicht spezifizierten Angriff",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5302",
+      "published": "2026-12-16T10:20:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889",
+      "published": "2026-12-16T10:00:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-3251",
+      "published": "2026-12-16T09:55:47+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[UPDATE] [mittel] Contao: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5282",
       "published": "2026-12-16T09:42:31+00:00",
@@ -583,24 +607,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4019",
-      "published": "2026-12-16T09:40:05+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] nfs-utils: Mehrere Schwachstellen ermöglichen Denial of Service",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4020",
-      "published": "2026-12-16T09:40:05+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3951",
-      "published": "2026-12-16T09:40:04+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "Apple iOS, iPadOS, macOS und Safari: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=6d3e8140-1603-4c96-8428-333041c5aad0",
       "published": "2026-12-15T10:20:48+00:00",
@@ -811,12 +817,6 @@
       "feedId": "buerger-cert"
     },
     {
-      "title": "Check Point Zone Alarm: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Administratorrechten",
-      "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=d61fbf48-d793-4482-8507-2570c69502cd",
-      "published": "2026-11-24T12:17:02+00:00",
-      "feedId": "buerger-cert"
-    },
-    {
       "title": "Version 1.0: NGINX - Mehrere kritische Schwachstellen \"NGINX2Root\" bedrohen Webserver",
       "url": "https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306805-1032_bits.html",
       "published": "2026-11-19T13:00:00+00:00",
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-16T09:42:31+00:00",
-      "retrievedAt": "2026-12-16T09:55:14.395899+00:00",
+      "sourceTime": "2026-12-16T10:20:46+00:00",
+      "retrievedAt": "2026-12-16T10:30:23.664248+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
-      "sourceTime": "2026-12-15T10:20:48+00:00",
-      "retrievedAt": "2026-12-16T09:55:15.370130+00:00",
+      "sourceTime": "2026-12-16T10:20:48+00:00",
+      "retrievedAt": "2026-12-16T10:30:24.314747+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-11T11:25:00+00:00",
-      "retrievedAt": "2026-12-16T09:55:18.457441+00:00",
+      "retrievedAt": "2026-12-16T10:30:24.800997+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-16T09:42:31+00:00",
+  "sourceTime": "2026-12-16T10:20:48+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-16T09:55:18.457500+00:00",
-  "retrievedAt": "2026-12-16T09:55:18.457500+00:00",
+  "updated_at": "2026-12-16T10:30:24.801054+00:00",
+  "retrievedAt": "2026-12-16T10:30:24.801054+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

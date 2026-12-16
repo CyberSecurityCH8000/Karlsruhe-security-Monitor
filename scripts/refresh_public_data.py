@@ -12,7 +12,7 @@ URLS = {
  'dwd': ('germany.json', 'https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json'),
  'gdacs': ('global-disasters.json', 'https://www.gdacs.org/xml/rss.xml'),
  'travel': ('travel-updates.json', 'https://www.auswaertiges-amt.de/static/includes/rss/Reisehinweise-RSS-Feed.xml'),
- 'demonstrations': ('demonstrations.json', 'https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/'),
+ 'demonstrations': ('demonstrations.json', 'https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/index.php/index/all.json?q='),
  'cyber': ('cyber-warnings.json', 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'),
 }
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -62,6 +62,27 @@ def parse(kind, raw):
   return parse_gdacs(raw)
  if kind=='demonstrations':
   from demonstrations import parse as parse_demonstrations
+  from html import escape
+  # The documented Berlin Open Data API is the primary machine-readable source.
+  # Reuse the existing validated date/scope parser; reject incomplete API responses.
+  if raw.decode('utf-8-sig').lstrip().startswith('{'):
+   payload=json.loads(raw)
+   messages=payload.get('messages')
+   meta=payload.get('results')
+   rows=payload.get('index')
+   if not isinstance(messages,dict) or messages.get('success') is not True or not isinstance(meta,dict) or not isinstance(rows,list):
+    raise ValueError('Invalid official Berlin assemblies JSON envelope')
+   if type(meta.get('count')) is not int or meta['count']!=len(rows) or not 0<len(rows)<=5000:
+    raise ValueError('Incomplete, empty or oversized official Berlin assemblies JSON')
+   keys=('datum','von','bis','thema','plz','strasse_nr','aufzugsstrecke')
+   header=('Datum','Von','Bis','Thema','PLZ','Versammlungsort','Aufzugsstrecke')
+   if any(not isinstance(row,dict) or any(k not in row or not isinstance(row[k],str) for k in keys) for row in rows):
+    raise ValueError('Invalid official Berlin assemblies JSON row')
+   table=['<table><tr>'+''.join('<th>'+v+'</th>' for v in header)+'</tr>']
+   for row in rows:
+    table.append('<tr>'+''.join('<td>'+escape(row[k])+'</td>' for k in keys)+'</tr>')
+   table.append('</table>')
+   raw=''.join(table).encode('utf-8')
   return parse_demonstrations(raw)
  if kind=='travel':
   root=ET.fromstring(raw); rows=[]

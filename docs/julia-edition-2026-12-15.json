@@ -1,7 +1,7 @@
 {
   "edition": "2026-12-15",
   "editorialDate": "2026-12-16",
-  "status": "video_ready_publication_pending_verification",
+  "status": "published_live_verified",
   "videoId": "5333e4e4d698b522a09a0d8fb5e292e9",
   "avatarId": "39e1b0792522448ea0beb7f5df6e6343",
   "voiceId": "194c5c7896e849139df58b34b05b6a7c",
@@ -24,5 +24,7 @@
     "remaining": 1,
     "limit": 3
   },
-  "pushStatus": "not_sent"
+  "pushStatus": "blocked",
+  "publishedAt": "2026-12-16T20:18:01Z",
+  "pushBlocker": "Deployed Julia dispatcher only accepts today's authorized edition. Catch-up patch prepared in repository; deployment blocked by embedded credentials requiring secure configuration. No push sent."
 }

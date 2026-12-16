@@ -1,3 +1,4 @@
+import { isEligibleJuliaRelease } from "./julia-release.mjs";
 import { handleKvvSubscription } from "./kvv-subscriptions.mjs";
 import { checkKvvReadiness } from "./kvv-events.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
@@ -26,13 +27,11 @@ function parseNewsSub(sub:any){
 }
 async function dispatchJuliaNews(){
  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- if(!newsDates.has(today))return;
  const options={signal:AbortSignal.timeout(5000),cache:"no-store" as RequestCache};
  const release=await fetch(newsRoot+"julia-news.json",options);
  if(!release.ok)return;
  const {edition,publishedAt}=await release.json();
- const published=Date.parse(publishedAt);
- if(edition!==today||!Number.isFinite(published)||published>Date.now()||Date.now()-published>86400000)return;
+ if(!isEligibleJuliaRelease({edition,publishedAt},today))return;
  const file="medien/julia-ausgabe-"+edition+".mp4";
  const [page,media]=await Promise.all([fetch(newsRoot+"lage.html",options),fetch(newsRoot+file,{...options,method:"HEAD"})]);
  if(!page.ok||!media.ok||!media.headers.get("content-type")?.includes("video/mp4")||

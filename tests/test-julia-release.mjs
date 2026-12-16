@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {isEligibleJuliaRelease as eligible} from '../supabase/functions/security-push/julia-release.mjs';
+const now=Date.parse('2026-12-16T20:00:00Z'),publishedAt='2026-12-16T19:55:00Z';
+assert.equal(eligible({edition:'2026-12-15',publishedAt},'2026-12-16',now),true);
+assert.equal(eligible({edition:'2026-12-20',publishedAt},'2026-12-16',now),false);
+assert.equal(eligible({edition:'2026-12-05',publishedAt},'2026-12-16',now),false);
+assert.equal(eligible({edition:'2026-12-06',publishedAt},'2026-12-16',now),false);
+assert.equal(eligible({edition:'2026-12-15',publishedAt:'2026-12-15T19:00:00Z'},'2026-12-16',now),false);
+assert.equal(eligible({edition:'2026-12-15',publishedAt:'2026-12-16T20:01:00Z'},'2026-12-16',now),false);
+assert.equal(eligible({edition:'2026-12-15',publishedAt:'broken'},'2026-12-16',now),false);
+assert.equal(eligible(null,'2026-12-16',now),false);
+assert.equal(eligible({edition:'2026-12-20',publishedAt},'2026-12-20',now),true);
+console.log('PASS 9 Julia release cases: authorized catch-up, future/withdrawn/unapproved editions and stale/future/invalid publication clocks');

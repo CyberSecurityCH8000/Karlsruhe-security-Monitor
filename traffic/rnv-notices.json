@@ -1,9 +1,40 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-13T04:05:28.719067+00:00",
-  "coverage": "Drei manuell gegen offizielle rnv-Originale geprüfte Bauhinweise für Mannheim; keine vollständige Betreiberabdeckung oder Live-Ortung.",
+  "checkedAt": "2026-12-17T06:05:02.923690+00:00",
+  "coverage": "Manuell gegen rnv-Originale geprüfte Bau- und Umleitungshinweise im Rhein-Neckar-Raum. Unvollständige Betreiberabdeckung, keine Live-Ortung.",
   "license": "Eigene sachliche Zusammenfassung; Rechte der Originalveröffentlichungen bei rnv.",
   "items": [
+    {
+      "id": "rnv-heidelberg-weihnachtsmaerkte-2026",
+      "operator": "rnv",
+      "category": "Umleitung",
+      "publicationTime": null,
+      "checkedAt": "2026-12-17T06:05:02.923690+00:00",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/abweichender-betrieb-wegen-weihnachtsmaerkten/",
+      "sourceSha256": "0965bbbf9c251ef25423d135194b3c3d868d224fb15d6c12340b963489d8d647",
+      "geometry": null,
+      "gps": false,
+      "title": "Heidelberg: Busumleitungen wegen der Weihnachtsmärkte",
+      "lines": [
+        "20",
+        "29",
+        "33",
+        "36",
+        "M2",
+        "M5"
+      ],
+      "validFrom": "2026-11-16",
+      "validThrough": "2026-12-23",
+      "endsAt": "2026-12-23T16:00:00+01:00",
+      "precision": "approximate-hours",
+      "period": "16.11., etwa 04 Uhr, bis 23.12.2026, etwa 16 Uhr; beim M5 gelten je nach Richtung und Wochentag unterschiedliche Umleitungen.",
+      "details": [
+        "Linie 20 in Richtung Herrenmühle: Vier reguläre Halte entfallen, darunter Rathaus/Bergbahn und S-Bf Altstadt. Auf dieser Linie sind an den Adventswochenenden zusätzliche Fahrten angekündigt.",
+        "29, 33 und M2: Universitätsplatz entfällt. Alte Brücke, Neckarmünzplatz und Herrenmühle (Steig B) werden zusätzlich bedient.",
+        "36 fährt zwischen Peterskirche und S-Bf Altstadt in beiden Richtungen auf einer anderen Strecke. Beim M5 gelten die richtungsbezogenen Details im Original."
+      ],
+      "reviewNote": "Gültiges Planfenster laut rnv; keine Aussage über tatsächliche Fahrzeugposition oder Wiederaufnahme."
+    },
     {
       "id": "rnv-hafenstrasse",
       "operator": "rnv",

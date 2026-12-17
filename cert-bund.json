@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "title": "[UPDATE] [mittel] MediaWiki: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5337",
+      "published": "2026-12-17T11:30:49+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [kritisch] Cisco Adaptive Security Appliance und Cisco Secure Firewall Threat Defense: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5348",
+      "published": "2026-12-17T11:30:48+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] TeamViewer: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5306",
+      "published": "2026-12-17T11:25:46+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[UPDATE] [hoch] F5 BIG-IP Produkte: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1532",
       "published": "2026-12-17T10:20:47+00:00",
@@ -97,20 +115,8 @@
       "feedId": "wid"
     },
     {
-      "title": "[NEU] [kritisch] Cisco Adaptive Security Appliance und Cisco Secure Firewall Threat Defense: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5348",
-      "published": "2026-12-17T08:30:47+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "[UPDATE] [hoch] Apache Wicket: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5347",
-      "published": "2026-12-17T08:20:48+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] MediaWiki: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5337",
       "published": "2026-12-17T08:20:48+00:00",
       "feedId": "wid"
     },
@@ -525,12 +531,6 @@
     {
       "title": "[NEU] [hoch] xwiki: Mehrere Schwachstellen ermöglichen Codeausführung",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5307",
-      "published": "2026-12-16T10:40:46+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[NEU] [hoch] TeamViewer: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5306",
       "published": "2026-12-16T10:40:46+00:00",
       "feedId": "wid"
     },
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-17T10:20:47+00:00",
-      "retrievedAt": "2026-12-17T11:10:17.228468+00:00",
+      "sourceTime": "2026-12-17T11:30:49+00:00",
+      "retrievedAt": "2026-12-17T11:50:16.280230+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-16T10:35:46+00:00",
-      "retrievedAt": "2026-12-17T11:10:18.252882+00:00",
+      "retrievedAt": "2026-12-17T11:50:17.177139+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-11T11:25:00+00:00",
-      "retrievedAt": "2026-12-17T11:10:19.008806+00:00",
+      "retrievedAt": "2026-12-17T11:50:19.061792+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-17T10:20:47+00:00",
+  "sourceTime": "2026-12-17T11:30:49+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-17T11:10:19.008862+00:00",
-  "retrievedAt": "2026-12-17T11:10:19.008862+00:00",
+  "updated_at": "2026-12-17T11:50:19.061857+00:00",
+  "retrievedAt": "2026-12-17T11:50:19.061857+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

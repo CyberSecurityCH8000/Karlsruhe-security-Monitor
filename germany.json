@@ -65,6 +65,15 @@
     },
     {
       "district": "109477000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Kulmbach",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "109477000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Kulmbach",
       "level": 2,
@@ -86,7 +95,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Freising",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -113,7 +122,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Neu-Ulm",
       "level": 2,
-      "start": 1797609600000,
+      "start": 1797628440000,
       "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -176,7 +185,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Erding",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -212,9 +221,9 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Heidenheim",
       "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+      "start": 1797628440000,
+      "end": 1797663600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "108135000",
@@ -257,9 +266,9 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Ostalbkreis",
       "level": 2,
-      "start": 1797621900000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+      "start": 1797628440000,
+      "end": 1797663600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "108136000",
@@ -302,7 +311,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Günzburg",
       "level": 2,
-      "start": 1797609600000,
+      "start": 1797628440000,
       "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -383,7 +392,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Eichstätt",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -455,17 +464,8 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Dillingen a.d. Donau",
       "level": 2,
-      "start": 1797609600000,
+      "start": 1797628440000,
       "end": 1797663600000,
-      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "109773000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Dillingen a.d. Donau",
-      "level": 2,
-      "start": 1797621660000,
-      "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
@@ -550,33 +550,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "108436000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Ravensburg",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "108436000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Ravensburg",
-      "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "108436000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Ravensburg",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es tritt leichter Frost um -1 °C auf."
-    },
-    {
       "district": "109474000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Forchheim",
@@ -593,6 +566,24 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es tritt leichter Frost bis -2 °C auf."
+    },
+    {
+      "district": "108436000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Ravensburg",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108436000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Ravensburg",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es tritt leichter Frost um -1 °C auf."
     },
     {
       "district": "106432000",
@@ -644,47 +635,38 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Augsburg",
       "level": 2,
-      "start": 1797609600000,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "109772000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis und Stadt Augsburg",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es tritt leichter Frost bis -2 °C auf."
+    },
+    {
+      "district": "108415000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Reutlingen",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "108415000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Reutlingen",
+      "level": 2,
+      "start": 1797628440000,
       "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
-      "district": "109772000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis und Stadt Augsburg",
-      "level": 2,
-      "start": 1797621660000,
-      "end": 1797670800000,
-      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "109772000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis und Stadt Augsburg",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es tritt leichter Frost bis -2 °C auf."
-    },
-    {
-      "district": "108415000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Reutlingen",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "108415000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Reutlingen",
-      "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
       "district": "108415000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Reutlingen",
@@ -734,7 +716,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Aichach-Friedberg",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -788,9 +770,9 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Göppingen",
       "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+      "start": 1797628440000,
+      "end": 1797663600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "108117000",
@@ -827,15 +809,6 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "108437000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Sigmaringen",
-      "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "108437000",
@@ -887,7 +860,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Schwandorf",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -992,6 +965,15 @@
     },
     {
       "district": "109183000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Mühldorf a. Inn",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "109183000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Mühldorf a. Inn",
       "level": 2,
@@ -1022,7 +1004,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Regensburg",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1063,21 +1045,21 @@
       "description": "Böen von 7 Beaufort aus Südost."
     },
     {
-      "district": "105974000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Soest",
-      "level": 2,
-      "start": 1797656400000,
-      "end": 1797706800000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
       "district": "109673000",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Kreis Rhön-Grabfeld",
       "level": 2,
       "start": 1797670800000,
       "end": 1797714000000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
+      "district": "105974000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Soest",
+      "level": 2,
+      "start": 1797656400000,
+      "end": 1797706800000,
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
@@ -1103,7 +1085,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Stadt Ingolstadt",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1229,16 +1211,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Donau-Ries",
       "level": 2,
-      "start": 1797609600000,
-      "end": 1797663600000,
-      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "109779000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Donau-Ries",
-      "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1274,7 +1247,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Neustadt a.d. Waldnaab",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1297,15 +1270,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "106636000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Werra-Meißner-Kreis",
-      "level": 2,
-      "start": 1797670800000,
-      "end": 1797706800000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
       "district": "108237000",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Freudenstadt",
@@ -1322,6 +1286,15 @@
       "start": 1797663600000,
       "end": 1797735600000,
       "description": "Es treten oberhalb 600 m Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
+      "district": "106636000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Werra-Meißner-Kreis",
+      "level": 2,
+      "start": 1797670800000,
+      "end": 1797706800000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
       "district": "105914000",
@@ -1358,6 +1331,15 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "109181000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Landsberg am Lech",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797663600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109181000",
@@ -1400,7 +1382,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Neumarkt i.d. OPf.",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1451,6 +1433,15 @@
     },
     {
       "district": "909472999",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis und Stadt Bayreuth",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "909472999",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis und Stadt Bayreuth",
       "level": 2,
@@ -1490,7 +1481,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Unterallgäu",
       "level": 2,
-      "start": 1797609600000,
+      "start": 1797628440000,
       "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1520,6 +1511,15 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "109479000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Wunsiedel i. Fichtelgebirge",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109479000",
@@ -1625,7 +1625,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Cham",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1733,7 +1733,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Amberg-Sulzbach",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1769,16 +1769,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Augsburg",
       "level": 2,
-      "start": 1797609600000,
-      "end": 1797663600000,
-      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "909772999",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis und Stadt Augsburg",
-      "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -1874,6 +1865,15 @@
     },
     {
       "district": "109189000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Traunstein",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "109189000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Traunstein",
       "level": 2,
@@ -1949,18 +1949,18 @@
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Mittelsachsen - Bergland",
       "level": 2,
-      "start": 1797615480000,
+      "start": 1797604200000,
       "end": 1797678000000,
-      "description": "Es tritt leichter Frost um -2 °C auf."
+      "description": "Vor allem in Tal- und Muldenlagen tritt leichter Frost bis -2 °C auf."
     },
     {
       "district": "914522002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Mittelsachsen - Bergland",
       "level": 2,
-      "start": 1797604200000,
+      "start": 1797615480000,
       "end": 1797678000000,
-      "description": "Vor allem in Tal- und Muldenlagen tritt leichter Frost bis -2 °C auf."
+      "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
       "district": "109274000",
@@ -1976,7 +1976,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Landshut",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2089,6 +2089,33 @@
       "description": "Es tritt leichter Frost bis -2 °C auf."
     },
     {
+      "district": "909278999",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Straubing-Bogen und Stadt Straubing",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "909278999",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Straubing-Bogen und Stadt Straubing",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "909278999",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Straubing-Bogen und Stadt Straubing",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es tritt leichter Frost bis -2 °C auf."
+    },
+    {
       "district": "914628001",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Sächsische Schweiz-Osterzgebirge - Tiefland",
@@ -2105,33 +2132,6 @@
       "start": 1797615480000,
       "end": 1797678000000,
       "description": "Es tritt leichter Frost um -2 °C auf."
-    },
-    {
-      "district": "909278999",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Straubing-Bogen und Stadt Straubing",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "909278999",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Straubing-Bogen und Stadt Straubing",
-      "level": 2,
-      "start": 1797621660000,
-      "end": 1797670800000,
-      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
-      "district": "909278999",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Straubing-Bogen und Stadt Straubing",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es tritt leichter Frost bis -2 °C auf."
     },
     {
       "district": "107336000",
@@ -2156,18 +2156,18 @@
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Sächsische Schweiz-Osterzgebirge - westelbisches Bergland",
       "level": 2,
-      "start": 1797615480000,
+      "start": 1797604200000,
       "end": 1797678000000,
-      "description": "Es tritt leichter Frost um -2 °C auf."
+      "description": "Vor allem in Tal- und Muldenlagen tritt leichter Frost bis -2 °C auf."
     },
     {
       "district": "914628002",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Sächsische Schweiz-Osterzgebirge - westelbisches Bergland",
       "level": 2,
-      "start": 1797604200000,
+      "start": 1797615480000,
       "end": 1797678000000,
-      "description": "Vor allem in Tal- und Muldenlagen tritt leichter Frost bis -2 °C auf."
+      "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
       "district": "109572000",
@@ -2182,6 +2182,24 @@
       "district": "109572000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Erlangen-Höchstadt",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es tritt leichter Frost bis -2 °C auf."
+    },
+    {
+      "district": "109764000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Stadt Memmingen",
+      "level": 2,
+      "start": 1797613200000,
+      "end": 1797670800000,
+      "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "109764000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Stadt Memmingen",
       "level": 2,
       "start": 1797613200000,
       "end": 1797670800000,
@@ -2201,9 +2219,9 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Alb-Donau-Kreis und Stadt Ulm",
       "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+      "start": 1797628440000,
+      "end": 1797663600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "908425999",
@@ -2222,24 +2240,6 @@
       "start": 1797663600000,
       "end": 1797735600000,
       "description": "Es treten oberhalb 600 m Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
-      "district": "109764000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Stadt Memmingen",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109764000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Stadt Memmingen",
-      "level": 2,
-      "start": 1797613200000,
-      "end": 1797670800000,
-      "description": "Es tritt leichter Frost bis -2 °C auf."
     },
     {
       "district": "116056000",
@@ -2264,7 +2264,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Kelheim",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2399,8 +2399,8 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Ansbach",
       "level": 2,
-      "start": 1797621660000,
-      "end": 1797670800000,
+      "start": 1797628440000,
+      "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
@@ -2420,6 +2420,15 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "109272000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Freyung-Grafenau",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109272000",
@@ -2453,7 +2462,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Landshut",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2476,15 +2485,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "106634000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Schwalm-Eder-Kreis",
-      "level": 2,
-      "start": 1797670800000,
-      "end": 1797706800000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
       "district": "108211000",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Stadt Baden-Baden",
@@ -2492,6 +2492,15 @@
       "start": 1797663600000,
       "end": 1797735600000,
       "description": "Es treten oberhalb 600 m Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
+      "district": "106634000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Schwalm-Eder-Kreis",
+      "level": 2,
+      "start": 1797670800000,
+      "end": 1797706800000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
       "district": "107337000",
@@ -2525,7 +2534,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Pfaffenhofen a.d. Ilm",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2597,7 +2606,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Deggendorf",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2624,9 +2633,9 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Alb-Donau-Kreis und Stadt Ulm",
       "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+      "start": 1797628440000,
+      "end": 1797663600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "108425000",
@@ -2669,9 +2678,9 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Biberach",
       "level": 2,
-      "start": 1797607560000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
+      "start": 1797628440000,
+      "end": 1797663600000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "108426000",
@@ -2681,15 +2690,6 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es tritt leichter Frost um -1 °C auf."
-    },
-    {
-      "district": "108127000",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Schwäbisch Hall",
-      "level": 2,
-      "start": 1797621900000,
-      "end": 1797660000000,
-      "description": "Es tritt verbreitet Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109185000",
@@ -2705,7 +2705,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Neuburg-Schrobenhausen",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2729,6 +2729,15 @@
     },
     {
       "district": "109377000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Tirschenreuth",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "109377000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Tirschenreuth",
       "level": 2,
@@ -2750,7 +2759,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Passau",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2795,27 +2804,18 @@
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Erzgebirgskreis",
       "level": 2,
-      "start": 1797615480000,
+      "start": 1797604200000,
       "end": 1797678000000,
-      "description": "Es tritt leichter Frost um -2 °C auf."
+      "description": "Vor allem in Tal- und Muldenlagen tritt leichter Frost bis -2 °C auf."
     },
     {
       "district": "114521000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Erzgebirgskreis",
       "level": 2,
-      "start": 1797604200000,
+      "start": 1797615480000,
       "end": 1797678000000,
-      "description": "Vor allem in Tal- und Muldenlagen tritt leichter Frost bis -2 °C auf."
-    },
-    {
-      "district": "107231000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Bernkastel-Wittlich",
-      "level": 2,
-      "start": 1797656400000,
-      "end": 1797706800000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+      "description": "Es tritt leichter Frost um -2 °C auf."
     },
     {
       "district": "908315999",
@@ -2836,6 +2836,15 @@
       "description": "Es treten oberhalb 600 m Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
+      "district": "107231000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Bernkastel-Wittlich",
+      "level": 2,
+      "start": 1797656400000,
+      "end": 1797706800000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
       "district": "105112000",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Stadt Duisburg",
@@ -2852,6 +2861,15 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "109472000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis und Stadt Bayreuth",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109472000",
@@ -2930,7 +2948,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Dingolfing-Landau",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -2993,8 +3011,8 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Weißenburg-Gunzenhausen",
       "level": 2,
-      "start": 1797621660000,
-      "end": 1797670800000,
+      "start": 1797628440000,
+      "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
@@ -3065,8 +3083,8 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Ansbach",
       "level": 2,
-      "start": 1797621660000,
-      "end": 1797670800000,
+      "start": 1797628440000,
+      "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
@@ -3128,7 +3146,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Straubing-Bogen und Stadt Straubing",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3142,15 +3160,6 @@
       "description": "Es tritt leichter Frost bis -2 °C auf."
     },
     {
-      "district": "105366000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Euskirchen",
-      "level": 2,
-      "start": 1797656400000,
-      "end": 1797706800000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
       "district": "901056002",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Insel Helgoland",
@@ -3160,6 +3169,15 @@
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus südöstlicher Richtung auf."
     },
     {
+      "district": "105366000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Euskirchen",
+      "level": 2,
+      "start": 1797656400000,
+      "end": 1797706800000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
       "district": "109171000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Altötting",
@@ -3167,6 +3185,15 @@
       "start": 1797613200000,
       "end": 1797670800000,
       "description": "Es besteht vereinzelt Glättegefahr."
+    },
+    {
+      "district": "109171000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Altötting",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109171000",
@@ -3236,7 +3263,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Roth",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3263,7 +3290,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Rottal-Inn",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3290,7 +3317,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Regensburg",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3331,15 +3358,6 @@
       "description": "Es tritt leichter Frost bis -2 °C auf."
     },
     {
-      "district": "103254000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Hildesheim",
-      "level": 2,
-      "start": 1797663600000,
-      "end": 1797710400000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
       "district": "105370000",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Kreis Heinsberg",
@@ -3349,12 +3367,21 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
+      "district": "103254000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Hildesheim",
+      "level": 2,
+      "start": 1797663600000,
+      "end": 1797710400000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
       "district": "109575000",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Neustadt a.d. Aisch-Bad Windsheim",
       "level": 2,
-      "start": 1797621660000,
-      "end": 1797670800000,
+      "start": 1797628440000,
+      "end": 1797663600000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
@@ -3398,7 +3425,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Regen",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3443,7 +3470,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Stadt Amberg",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3539,6 +3566,15 @@
     },
     {
       "district": "109574000",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Nürnberger Land",
+      "level": 2,
+      "start": 1797628440000,
+      "end": 1797670800000,
+      "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "109574000",
       "title": "Amtliche WARNUNG vor FROST",
       "region": "Kreis Nürnberger Land",
       "level": 2,
@@ -3587,7 +3623,7 @@
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis und Stadt Passau",
       "level": 2,
-      "start": 1797621660000,
+      "start": 1797628440000,
       "end": 1797670800000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
@@ -3610,9 +3646,9 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     }
   ],
-  "sourceTime": 1797627506000,
+  "sourceTime": 1797629696000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-18T21:02:57.068542+00:00",
-  "retrievedAt": "2026-12-18T21:02:57.068542+00:00",
+  "updated_at": "2026-12-18T21:35:23.845241+00:00",
+  "retrievedAt": "2026-12-18T21:35:23.845241+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

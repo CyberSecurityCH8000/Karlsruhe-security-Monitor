@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-18T14:25:55+01:00",
+  "sourceTime": "2026-12-18T14:30:51+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
     {
@@ -18,26 +18,14 @@
       "positionType": "none"
     },
     {
-      "id": "c12e02e2ae1be06de33873ed1819699b0c368657f151d65cb8dc6a54b8969aa9",
-      "operatorTripKey": "j27-kvv-21004-H-E.1412",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-18T14:29:00+01:00",
-      "expectedAt": "2026-12-18T14:29:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
       "id": "88113093e6a56befb47289754a547be3ddd997d83e66b3d1116446b86e7d7662",
       "operatorTripKey": "j27-kvv-21004-R-E.363",
       "line": "4",
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-18T14:39:00+01:00",
-      "expectedAt": "2026-12-18T14:42:00+01:00",
-      "delayMinutes": 3,
+      "expectedAt": "2026-12-18T14:43:00+01:00",
+      "delayMinutes": 4,
       "status": "prediction",
       "positionType": "none"
     },
@@ -72,8 +60,8 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-18T14:49:00+01:00",
-      "expectedAt": "2026-12-18T14:52:00+01:00",
-      "delayMinutes": 3,
+      "expectedAt": "2026-12-18T14:53:00+01:00",
+      "delayMinutes": 4,
       "status": "prediction",
       "positionType": "none"
     },
@@ -484,6 +472,18 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "a0f1a79bfb5440320916b3420e21b5a50398e19326bd02502102da59ebef1f56",
+      "operatorTripKey": "j27-kvv-21004-H-E.1472",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-18T17:49:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-18T13:25:56.685717+00:00",
-  "retrievedAt": "2026-12-18T13:25:56.685717+00:00",
+  "updated_at": "2026-12-18T13:30:51.933547+00:00",
+  "retrievedAt": "2026-12-18T13:30:51.933547+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

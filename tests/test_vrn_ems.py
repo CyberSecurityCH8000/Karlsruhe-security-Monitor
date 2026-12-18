@@ -22,6 +22,18 @@ class EMS(unittest.TestCase):
         self.assertTrue(x['sourceUrl'].startswith('https://www.vrn.de/'))
         self.assertNotIn('<div', x['text'])
 
+    def test_metadata_only_notice_preserves_affected_services(self):
+        root = ems.ET.fromstring(RAW)
+        node = root.find('.//itdAdditionalTravelInformation')
+        node.find('infoLink/infoLinkText').text = None
+        node.find('infoLink/infoText/content').clear()
+        x = ems.parse(ems.ET.tostring(root), AT)['items'][0]
+        self.assertTrue(x['missingSourceText'])
+        self.assertIn(x['id'], x['title'])
+        self.assertEqual(x['lines'], ems.parse(RAW, AT)['items'][0]['lines'])
+        self.assertEqual(x['stops'], ems.parse(RAW, AT)['items'][0]['stops'])
+        self.assertIn('Originalmeldung', x['text'])
+
     def test_truncation_entities_wrong_root_and_duplicates_rejected(self):
         for raw in [RAW[:-15], b'<!DOCTYPE x>'+RAW, b'<html/>',
                     RAW.replace(b'</itdRequest>', RAW[RAW.index(b'<itdAdditional'):RAW.index(b'</itdRequest>')]+b'</itdRequest>')]:

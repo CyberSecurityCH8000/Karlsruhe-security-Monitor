@@ -57,12 +57,17 @@ def parse(raw, retrieved_at):
             raise ValueError('Unexpected notice URL')
         title = plain(node.findtext('infoLink/infoLinkText', ''))
         body = plain(node.findtext('infoLink/infoText/content', ''))
-        if not title or len(body) > 50000: raise ValueError('Missing/oversized EMS text')
+        if len(body) > 50000: raise ValueError('Oversized EMS text')
+        missing_source_text = not title and not body
+        if not title:
+            title = 'VRN-Meldung ohne Titel (' + ident + ')'
+        if missing_source_text:
+            body = 'Die Quelle liefert keinen Meldungstext. Bitte die verlinkte Originalmeldung prüfen.'
         lines = list(dict.fromkeys(x.get('number', '') for x in node.findall('concernedLines/line') if x.get('number')))
         stops = list(dict.fromkeys(x.get('name', '') for x in node.findall('concernedStops/stop') if x.get('name')))
         items.append(dict(id=ident, title=title, text=body, sourceUrl=url, lines=lines, stops=stops,
             stopRefs=[dict(id=x.get('stopID'),globalId=x.get('globalID'),name=x.get('name')) for x in node.findall('concernedStops/stop')],
-            createdLocal=dates(node, 'creationTime'), publicationLocal=dates(node, 'publicationDuration'),
+            missingSourceText=missing_source_text, createdLocal=dates(node, 'creationTime'), publicationLocal=dates(node, 'publicationDuration'),
             validityLocal=[dates(v, '.') for v in node.findall('validityPeriod')],
             deactivated=node.get('deactivated'), valid=node.get('valid'), gps=False, geometry=None))
     return dict(schemaVersion=1, sourceUrl=URL, retrievedAt=retrieved_at, sourceTimeLocal=local,

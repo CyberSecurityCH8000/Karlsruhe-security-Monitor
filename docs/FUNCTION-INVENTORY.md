@@ -339,3 +339,8 @@ Abschlussnachtrag: CI135Tests/132bestanden/3übersprungen und9Julia-Tests bestan
 ## 18.12.2026, 16:01 MEZ – Stuttgart: amtliche Prognosen in beiden veröffentlichten Ansichten
 
 Die EFA-BW-Abfahrtstafel für Stuttgart Hbf ließ sich auf `index.html` und `lage.html` einblenden. Der gerenderte Inhalt zeigte die Betreiberzeit 16:01 Uhr und mehrere Soll-/Prognosepaare, darunter ICE 1072 nach Hamburg-Altona 15:49 → 16:01 und MEX12 nach Tübingen 15:53 → 16:02. Damit ist die Einbettung für diesen Desktop-Abruf und diese Betriebsarten belegt. Vollständige Echtzeitabdeckung, mobile Geräteabnahme und getrennte Push-Kanäle bleiben offen. Das getrennte VVS-Sollnetz meldet Verkehrstag 20261218 und 31.262 aktive Fahrten; es liefert keine Fahrzeugpositionen. Die öffentliche Kartenprüfung im selben Lauf ergab je Ansicht 15 Straßen-, 15 Satelliten- und 30 Hybridkacheln; keine Änderung der Einstufungen der 37 Funktionen.
+
+
+### KVV-Abrufwege · 19.12.2026, 04 Uhr MEZ
+
+Die Quellenübersicht hatte den minütlichen Supabase-Serverabruf als Browser-Direktabruf beschriftet. Der Abrufweg wird jetzt bei der Übergabe ausgewiesen. Beide Ansichten unterscheiden Serverabruf, Browser-Direktabruf und GitHub-Archiv. Gespeicherte Prognosen werden auch innerhalb von drei Minuten historisch dargestellt; die Offline-Kennzeichnung bleibt erhalten. Der Abfahrtstest prüft die drei Pfade, Filter, Fehler und veraltete Antworten. Der Quellenstatus-Test prüft die Kennzeichnung der Abrufwege und den Offlinewechsel. Keine Änderung der Abdeckung oder der bestehenden Push-Kanäle. Geräteabnahme, vollständige Linie-4-Abdeckung und GPS bleiben offen.

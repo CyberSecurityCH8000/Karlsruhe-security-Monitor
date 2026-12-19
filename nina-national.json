@@ -205,7 +205,185 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-19T21:15:39.595844+00:00",
+      "retrievedAt": "2026-12-19T21:50:21.175452+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-HE-MKK-W220-20261219-000",
+      "title": "Ausfall Trinkwasserversorgung - Teile von Maintal-Dörnigheim",
+      "description": "Aufgrund eines Wasserrohrbruchs kommt es aktuell in Teilen der Stadt Maintal im Stadtteil Dörnigheim zu einem Ausfall der Trinkwasserversorgung. Die Unterbrechung wird bis 20.12. voraussichtlich 7 Uhr andauern. Wir danken für ihr Verständnis.",
+      "instruction": "Informieren Sie sich, zum Beispiel im Radio.",
+      "sourceTime": "2026-12-19T22:21:12+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Teile von Maintal-Dörnigheim"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-HE-MKK-W220-20261219-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-HE-MKK-W220-20261219-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    8.8352,
+                    50.1397
+                  ],
+                  [
+                    8.8352,
+                    50.1406
+                  ],
+                  [
+                    8.8355,
+                    50.1415
+                  ],
+                  [
+                    8.836,
+                    50.1423
+                  ],
+                  [
+                    8.8368,
+                    50.1431
+                  ],
+                  [
+                    8.8377,
+                    50.1437
+                  ],
+                  [
+                    8.8389,
+                    50.1442
+                  ],
+                  [
+                    8.8402,
+                    50.1445
+                  ],
+                  [
+                    8.8415,
+                    50.1447
+                  ],
+                  [
+                    8.8429,
+                    50.1447
+                  ],
+                  [
+                    8.8443,
+                    50.1445
+                  ],
+                  [
+                    8.8456,
+                    50.1442
+                  ],
+                  [
+                    8.8467,
+                    50.1437
+                  ],
+                  [
+                    8.8477,
+                    50.1431
+                  ],
+                  [
+                    8.8485,
+                    50.1423
+                  ],
+                  [
+                    8.849,
+                    50.1415
+                  ],
+                  [
+                    8.8493,
+                    50.1406
+                  ],
+                  [
+                    8.8493,
+                    50.1398
+                  ],
+                  [
+                    8.849,
+                    50.1389
+                  ],
+                  [
+                    8.8485,
+                    50.1381
+                  ],
+                  [
+                    8.8477,
+                    50.1373
+                  ],
+                  [
+                    8.8468,
+                    50.1367
+                  ],
+                  [
+                    8.8456,
+                    50.1362
+                  ],
+                  [
+                    8.8443,
+                    50.1358
+                  ],
+                  [
+                    8.843,
+                    50.1357
+                  ],
+                  [
+                    8.8416,
+                    50.1357
+                  ],
+                  [
+                    8.8402,
+                    50.1358
+                  ],
+                  [
+                    8.8389,
+                    50.1362
+                  ],
+                  [
+                    8.8378,
+                    50.1367
+                  ],
+                  [
+                    8.8368,
+                    50.1373
+                  ],
+                  [
+                    8.836,
+                    50.138
+                  ],
+                  [
+                    8.8355,
+                    50.1389
+                  ],
+                  [
+                    8.8352,
+                    50.1397
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-HE-MKK-W220-20261219-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-19T21:50:21.024335+00:00",
       "channels": [
         "mowas"
       ]
@@ -523,7 +701,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-19T21:15:39.595071+00:00",
+      "retrievedAt": "2026-12-19T21:50:21.172861+00:00",
       "channels": [
         "mowas"
       ]
@@ -89530,28 +89708,28 @@
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 2,
-      "retrievedAt": "2026-12-19T21:15:38.096279+00:00"
+      "count": 3,
+      "retrievedAt": "2026-12-19T21:50:19.227678+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-19T21:15:38.096279+00:00"
+      "retrievedAt": "2026-12-19T21:50:19.227678+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-19T21:15:38.096279+00:00"
+      "retrievedAt": "2026-12-19T21:50:19.227678+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-19T21:15:38.096279+00:00"
+      "retrievedAt": "2026-12-19T21:50:19.227678+00:00"
     },
     "lhp": {
       "url": "https://warnung.bund.de/api31/lhp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-19T21:15:38.096279+00:00"
+      "retrievedAt": "2026-12-19T21:50:19.227678+00:00"
     }
   },
   "sourceTime": null,
@@ -89559,7 +89737,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-19T21:15:40.045345+00:00",
-  "retrievedAt": "2026-12-19T21:15:40.045345+00:00",
+  "updated_at": "2026-12-19T21:50:21.628842+00:00",
+  "retrievedAt": "2026-12-19T21:50:21.628842+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

@@ -1,9 +1,70 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-20T01:02:50.733614+00:00",
-  "coverage": "Manuell gegen rnv-Originale geprüfte Bau- und Umleitungshinweise im Rhein-Neckar-Raum. Unvollständige Betreiberabdeckung, keine Live-Ortung.",
+  "checkedAt": "2026-12-20T02:07:41.211947+00:00",
+  "coverage": "Manuell gegen rnv-Originale geprüfte Bau-, Umleitungs- und Fahrplanhinweise im Rhein-Neckar-Raum. Unvollständige Betreiberabdeckung, keine Live-Ortung.",
   "license": "Eigene sachliche Zusammenfassung; Rechte der Originalveröffentlichungen bei rnv.",
   "items": [
+    {
+      "id": "rnv-feiertage-2026-hd",
+      "operator": "rnv",
+      "category": "Geplanter Feiertagsfahrplan",
+      "publicationTime": null,
+      "checkedAt": "2026-12-20T02:07:41.211947+00:00",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-hd/",
+      "sourceSha256": "07788e9bad36000c322079292ae907e0d1989a11630925d5c4b42df38893d065",
+      "geometry": null,
+      "gps": false,
+      "title": "Angekündigt: Feiertagsfahrplan Heidelberg",
+      "lines": [
+        "5",
+        "23",
+        "34",
+        "35",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "validFrom": "2026-12-24",
+      "validThrough": "2027-01-01",
+      "precision": "date",
+      "period": "24.12.2026 bis 01.01.2027, je nach Feiertag und Linie.",
+      "details": [
+        "Am 24. Dezember fährt rnv bis etwa 15 Uhr nach Samstagsfahrplan, danach bis 18 Uhr nach Sonn- und Feiertagsfahrplan. Ab 18 Uhr sind die Moonliner M1, M2, M3 und M5 mit durchgehendem Nachtverkehr angekündigt.",
+        "Ab 19 Uhr sind für die Linien 23, 34 (Hauptbahnhof Süd bis Wilhelmsfeld) und 35 (Bismarckplatz bis Neckargemünd) Stundentakte angekündigt. Zusätzliche M2-Fahrten bedienen bis Mitternacht Eppelheim Kirchheimer Straße; M4 beginnt erst um 1 Uhr.",
+        "Am 25. und 26. Dezember gilt bis 19 Uhr der Feiertagsfahrplan, danach der Abendbetrieb wie am 24. Dezember. Silvester: Samstagsfahrplan mit Zusatzfahrten am Abend. Neujahr: Feiertagsfahrplan."
+      ],
+      "reviewNote": "Veröffentlichte Planung des Betreibers; keine Echtzeitprognose."
+    },
+    {
+      "id": "rnv-feiertage-2026-ma",
+      "operator": "rnv",
+      "category": "Geplanter Feiertagsfahrplan",
+      "publicationTime": null,
+      "checkedAt": "2026-12-20T02:07:41.043943+00:00",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-ma-und-lu-1/",
+      "sourceSha256": "4c5f9c4bbfe53b3c5e394c9ff533516033a713e386ab5c10c2f6e5f4da1a6e1b",
+      "geometry": null,
+      "gps": false,
+      "title": "Angekündigt: Feiertagsfahrplan Mannheim, Ludwigshafen und Bad Dürkheim",
+      "lines": [
+        "1",
+        "2",
+        "3",
+        "72"
+      ],
+      "validFrom": "2026-12-24",
+      "validThrough": "2027-01-01",
+      "precision": "date",
+      "period": "24.12.2026 bis 01.01.2027, je nach Feiertag und Linie.",
+      "details": [
+        "Am 24. Dezember kündigt rnv bis etwa 15 Uhr den Samstagsfahrplan und anschließend den Sonn- und Feiertagsfahrplan mit Nachtverkehr an. Linie 2 fährt laut Plan ganztägig alle 20 Minuten.",
+        "Für den 25. und 26. Dezember gilt grundsätzlich der Feiertagsfahrplan; am 26. Dezember gibt es auf Linie 72 zusätzliche Spätfahrten zwischen Hans-Warsch-Platz und Frankenthal Am Römig.",
+        "An Silvester gilt der Samstagsfahrplan mit Nachtverkehr. In der Neujahrsnacht fahren die Linien 1 und 3 alle 30 Minuten; zusätzlich sind Fahrten zwischen Bad Dürkheim Bahnhof und Waldfriedhof angekündigt. Am 1. Januar gilt der Feiertagsfahrplan."
+      ],
+      "reviewNote": "Veröffentlichte Planung des Betreibers; keine Echtzeitprognose."
+    },
     {
       "id": "rnv-heidelberg-weihnachtsmaerkte-2026",
       "operator": "rnv",

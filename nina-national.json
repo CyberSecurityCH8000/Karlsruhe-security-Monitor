@@ -205,7 +205,77 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-20T01:35:21.108963+00:00",
+      "retrievedAt": "2026-12-20T02:15:41.365286+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-BW-S-SE018-20261220-18-001",
+      "title": "Geruchsbelästigung durch einen Brand - Stadt Albstadt Stadtteile Ebingen, Truchtelfingen, Tailfingen, Lautlingen",
+      "description": "Durch einen Brand kommt es zu einer Geruchsbelästigung. Es besteht keine akute Gesundheitsgefahr.  (Information durch das Landratsamt Zollernalbkreis im Auftrag der Stadt Albstadt)",
+      "instruction": "Schließen Sie vorsorglich Fenster und Türen. Bitte schließen Sie sofort Fenster und Türen. Schalten Sie Lüftungs- und Klimaanlagen ab.",
+      "sourceTime": "2026-12-20T03:01:34+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Update",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Stadt Albstadt Stadtteile Ebingen, Truchtelfingen, Tailfingen, Lautlingen"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-BW-S-SE018-20261220-18-001.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-BW-S-SE018-20261220-18-001.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    8.966,
+                    48.217
+                  ],
+                  [
+                    8.98,
+                    48.2222
+                  ],
+                  [
+                    8.9887,
+                    48.2685
+                  ],
+                  [
+                    9.0321,
+                    48.2563
+                  ],
+                  [
+                    9.0527,
+                    48.201
+                  ],
+                  [
+                    8.966,
+                    48.217
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-BW-S-SE018-20261220-18-001",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-20T02:15:41.267777+00:00",
       "channels": [
         "mowas"
       ]
@@ -383,7 +453,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-20T01:35:21.021328+00:00",
+      "retrievedAt": "2026-12-20T02:15:41.280989+00:00",
       "channels": [
         "mowas"
       ]
@@ -701,7 +771,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-20T01:35:21.117281+00:00",
+      "retrievedAt": "2026-12-20T02:15:41.365687+00:00",
       "channels": [
         "mowas"
       ]
@@ -89708,28 +89778,28 @@
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 3,
-      "retrievedAt": "2026-12-20T01:35:19.888507+00:00"
+      "count": 4,
+      "retrievedAt": "2026-12-20T02:15:40.290208+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-20T01:35:19.888507+00:00"
+      "retrievedAt": "2026-12-20T02:15:40.290208+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-20T01:35:19.888507+00:00"
+      "retrievedAt": "2026-12-20T02:15:40.290208+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-20T01:35:19.888507+00:00"
+      "retrievedAt": "2026-12-20T02:15:40.290208+00:00"
     },
     "lhp": {
       "url": "https://warnung.bund.de/api31/lhp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-20T01:35:19.888507+00:00"
+      "retrievedAt": "2026-12-20T02:15:40.290208+00:00"
     }
   },
   "sourceTime": null,
@@ -89737,7 +89807,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-20T01:35:21.398160+00:00",
-  "retrievedAt": "2026-12-20T01:35:21.398160+00:00",
+  "updated_at": "2026-12-20T02:15:41.654045+00:00",
+  "retrievedAt": "2026-12-20T02:15:41.654045+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

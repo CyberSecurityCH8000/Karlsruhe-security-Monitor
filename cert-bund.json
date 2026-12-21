@@ -1,9 +1,27 @@
 {
   "items": [
     {
-      "title": "[NEU] [hoch] Red Hat Ansible Automation Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+      "title": "[UPDATE] [hoch] Red Hat Ansible Automation Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5424",
-      "published": "2026-12-18T12:50:46+00:00",
+      "published": "2026-12-21T11:40:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] Fleet: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5408",
+      "published": "2026-12-21T11:40:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] Google Chrome: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5399",
+      "published": "2026-12-21T11:40:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [hoch] Apache Camel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5394",
+      "published": "2026-12-21T11:40:46+00:00",
       "feedId": "wid"
     },
     {
@@ -115,12 +133,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[NEU] [hoch] Fleet: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5408",
-      "published": "2026-12-18T12:15:46+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "[NEU] [mittel] Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5407",
       "published": "2026-12-18T12:10:46+00:00",
@@ -175,12 +187,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[NEU] [hoch] Google Chrome: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5399",
-      "published": "2026-12-18T11:50:47+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "[NEU] [mittel] sudo: Schwachstelle ermöglicht Manipulation von Daten und Denial of Service",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5398",
       "published": "2026-12-18T11:50:46+00:00",
@@ -202,12 +208,6 @@
       "title": "[NEU] [hoch] Apache Traffic Server: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5395",
       "published": "2026-12-18T11:45:47+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[NEU] [hoch] Apache Camel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5394",
-      "published": "2026-12-18T11:45:46+00:00",
       "feedId": "wid"
     },
     {
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-18T12:50:46+00:00",
-      "retrievedAt": "2026-12-21T11:35:19.957711+00:00",
+      "sourceTime": "2026-12-21T11:40:47+00:00",
+      "retrievedAt": "2026-12-21T12:15:36.549561+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-18T12:40:46+00:00",
-      "retrievedAt": "2026-12-21T11:35:20.828234+00:00",
+      "retrievedAt": "2026-12-21T12:15:37.561015+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-11T11:25:00+00:00",
-      "retrievedAt": "2026-12-21T11:35:21.387215+00:00",
+      "retrievedAt": "2026-12-21T12:15:38.518254+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-18T12:50:46+00:00",
+  "sourceTime": "2026-12-21T11:40:47+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-21T11:35:21.387312+00:00",
-  "retrievedAt": "2026-12-21T11:35:21.387312+00:00",
+  "updated_at": "2026-12-21T12:15:38.518342+00:00",
+  "retrievedAt": "2026-12-21T12:15:38.518342+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

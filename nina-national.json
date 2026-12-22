@@ -205,7 +205,109 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-22T08:05:20.619427+00:00",
+      "retrievedAt": "2026-12-22T08:45:37.360210+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-RP-LU-SE005-20261222-5-000",
+      "title": "Warnung Großbrand - Ortsgemeinde Birkenheide",
+      "description": "Die Feuerwehr der Verbandsgemeinde Maxdorf bittet um Beachtung:  Infolge eines Brandes wurden in Birkenheide Brandgase freigesetzt. Es kann zu Geruchsbelästigungen und Sichtbehinderungen kommen.",
+      "instruction": "Schließen Sie Fenster und Türen und schalten Sie Lüftungen und Klimaanlagen ab. Halten Sie sämtliche Zugangswege zur Brandstelle frei. Wählen Sie nur in Notfällen den Notruf 110 (Polizei) und 112 (Feuerwehr). Wir informieren Sie, wenn die Gefahr vorüber ist. Es wird darum gebeten, alle Fenster und Türen zu schließen und Klimageräte abzuschalten",
+      "sourceTime": "2026-12-22T09:35:09+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Severe",
+      "certainty": "Observed",
+      "area": [
+        "Ortsgemeinde Birkenheide"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-RP-LU-SE005-20261222-5-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-RP-LU-SE005-20261222-5-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    8.2388,
+                    49.4921
+                  ],
+                  [
+                    8.2496,
+                    49.494
+                  ],
+                  [
+                    8.2555,
+                    49.4927
+                  ],
+                  [
+                    8.2706,
+                    49.4981
+                  ],
+                  [
+                    8.2687,
+                    49.4955
+                  ],
+                  [
+                    8.2729,
+                    49.4816
+                  ],
+                  [
+                    8.2703,
+                    49.4814
+                  ],
+                  [
+                    8.2715,
+                    49.4785
+                  ],
+                  [
+                    8.2544,
+                    49.4775
+                  ],
+                  [
+                    8.2478,
+                    49.486
+                  ],
+                  [
+                    8.2544,
+                    49.4891
+                  ],
+                  [
+                    8.253,
+                    49.491
+                  ],
+                  [
+                    8.2394,
+                    49.4889
+                  ],
+                  [
+                    8.2388,
+                    49.4921
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-RP-LU-SE005-20261222-5-000",
+              "strokeColor": "#B01917",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#B01917",
+              "fillOpacity": 0.5,
+              "zIndex": 40
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-22T08:45:37.166075+00:00",
       "channels": [
         "mowas"
       ]
@@ -523,7 +625,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-22T08:05:20.621893+00:00",
+      "retrievedAt": "2026-12-22T08:45:37.345944+00:00",
       "channels": [
         "mowas"
       ]
@@ -113265,39 +113367,39 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-22T08:05:20.623867+00:00",
+      "retrievedAt": "2026-12-22T08:45:37.362514+00:00",
       "channels": [
         "mowas"
       ],
-      "archivedAt": "2026-12-22T08:05:19.258984+00:00",
+      "archivedAt": "2026-12-22T08:45:35.304633+00:00",
       "archiveReason": "CAP-Cancel"
     }
   ],
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 3,
-      "retrievedAt": "2026-12-22T08:05:19.258984+00:00"
+      "count": 4,
+      "retrievedAt": "2026-12-22T08:45:35.304633+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-22T08:05:19.258984+00:00"
+      "retrievedAt": "2026-12-22T08:45:35.304633+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-22T08:05:19.258984+00:00"
+      "retrievedAt": "2026-12-22T08:45:35.304633+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-22T08:05:19.258984+00:00"
+      "retrievedAt": "2026-12-22T08:45:35.304633+00:00"
     },
     "lhp": {
       "url": "https://warnung.bund.de/api31/lhp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-22T08:05:19.258984+00:00"
+      "retrievedAt": "2026-12-22T08:45:35.304633+00:00"
     }
   },
   "sourceTime": null,
@@ -113305,7 +113407,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-22T08:05:20.908890+00:00",
-  "retrievedAt": "2026-12-22T08:05:20.908890+00:00",
+  "updated_at": "2026-12-22T08:45:37.879011+00:00",
+  "retrievedAt": "2026-12-22T08:45:37.879011+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

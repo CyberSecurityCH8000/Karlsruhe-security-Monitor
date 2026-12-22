@@ -145,6 +145,15 @@
       "description": "Es tritt leichter Frost bis -4 °C auf."
     },
     {
+      "district": "914522001",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Mittelsachsen - Tiefland",
+      "level": 2,
+      "start": 1797894660000,
+      "end": 1797926400000,
+      "description": "Vor allem bei Aufklaren tritt leichter Frost um -1 °C auf."
+    },
+    {
       "district": "109274000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis und Stadt Landshut",
@@ -188,15 +197,6 @@
       "start": 1797886800000,
       "end": 1797930000000,
       "description": "Es tritt leichter Frost bis -4 °C auf."
-    },
-    {
-      "district": "914522001",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Mittelsachsen - Tiefland",
-      "level": 2,
-      "start": 1797894660000,
-      "end": 1797926400000,
-      "description": "Vor allem bei Aufklaren tritt leichter Frost um -1 °C auf."
     },
     {
       "district": "108316000",
@@ -334,6 +334,42 @@
       "description": "Es tritt leichter Frost bis -4 °C auf."
     },
     {
+      "district": "108135000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Heidenheim",
+      "level": 2,
+      "start": 1797894000000,
+      "end": 1797930000000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "108135000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Heidenheim",
+      "level": 2,
+      "start": 1797886800000,
+      "end": 1797930000000,
+      "description": "Es tritt leichter Frost zwischen 0 °C und -4 °C auf."
+    },
+    {
+      "district": "908425999",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Alb-Donau-Kreis und Stadt Ulm",
+      "level": 2,
+      "start": 1797894000000,
+      "end": 1797930000000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "908425999",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Alb-Donau-Kreis und Stadt Ulm",
+      "level": 2,
+      "start": 1797886800000,
+      "end": 1797930000000,
+      "description": "Es tritt leichter Frost zwischen 0 °C und -4 °C auf."
+    },
+    {
       "district": "109764000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Stadt Memmingen",
@@ -350,42 +386,6 @@
       "start": 1797886800000,
       "end": 1797930000000,
       "description": "Es tritt leichter Frost bis -4 °C auf."
-    },
-    {
-      "district": "108135000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Heidenheim",
-      "level": 2,
-      "start": 1797894000000,
-      "end": 1797930000000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "108135000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Heidenheim",
-      "level": 2,
-      "start": 1797886800000,
-      "end": 1797930000000,
-      "description": "Es tritt leichter Frost zwischen 0 °C und -4 °C auf."
-    },
-    {
-      "district": "908425999",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Alb-Donau-Kreis und Stadt Ulm",
-      "level": 2,
-      "start": 1797894000000,
-      "end": 1797930000000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "908425999",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Alb-Donau-Kreis und Stadt Ulm",
-      "level": 2,
-      "start": 1797886800000,
-      "end": 1797930000000,
-      "description": "Es tritt leichter Frost zwischen 0 °C und -4 °C auf."
     },
     {
       "district": "109273000",
@@ -1315,15 +1315,6 @@
       "description": "Es tritt leichter Frost bis -1 °C auf."
     },
     {
-      "district": "901054002",
-      "title": "Amtliche WARNUNG vor NEBEL",
-      "region": "Kreis Nordfriesland - Küste",
-      "level": 2,
-      "start": 1797880560000,
-      "end": 1797926400000,
-      "description": "Es tritt zeitweise Nebel mit Sichtweiten unter 150 Metern auf."
-    },
-    {
       "district": "112073000",
       "title": "Amtliche WARNUNG vor NEBEL",
       "region": "Kreis Uckermark",
@@ -1331,6 +1322,15 @@
       "start": 1797894420000,
       "end": 1797926400000,
       "description": "Es tritt gebietsweise Nebel mit Sichtweiten unter 150 Metern auf."
+    },
+    {
+      "district": "901054002",
+      "title": "Amtliche WARNUNG vor NEBEL",
+      "region": "Kreis Nordfriesland - Küste",
+      "level": 2,
+      "start": 1797880560000,
+      "end": 1797926400000,
+      "description": "Es tritt zeitweise Nebel mit Sichtweiten unter 150 Metern auf."
     },
     {
       "district": "109173000",
@@ -2386,9 +2386,9 @@
       "description": "Vor allem bei Aufklaren tritt leichter Frost um -1 °C auf."
     }
   ],
-  "sourceTime": 1797902976000,
+  "sourceTime": 1797904246000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-22T01:30:20.689967+00:00",
-  "retrievedAt": "2026-12-22T01:30:20.689967+00:00",
+  "updated_at": "2026-12-22T01:55:21.512302+00:00",
+  "retrievedAt": "2026-12-22T01:55:21.512302+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

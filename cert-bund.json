@@ -1,6 +1,48 @@
 {
   "items": [
     {
+      "title": "[NEU] [hoch] n8n: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5513",
+      "published": "2026-12-23T12:00:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [hoch] QEMU: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5512",
+      "published": "2026-12-23T11:45:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [UNGEPATCHT] [hoch] OpenJPEG: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5511",
+      "published": "2026-12-23T11:45:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [mittel] HAProxy : Mehrere Schwachstellen ermöglichen Denial of Service",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510",
+      "published": "2026-12-23T11:45:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [mittel] GNU Emacs: Mehrere Schwachstellen ermöglichen Codeausführung",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5509",
+      "published": "2026-12-23T11:40:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [hoch] Red Hat OpenShift GitOps: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5508",
+      "published": "2026-12-23T11:25:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [mittel] libarchive: Schwachstelle ermöglicht Manipulation von Dateien",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5507",
+      "published": "2026-12-23T11:25:46+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "Adobe Photoshop: Mehrere Schwachstellen ermöglichen Codeausführung",
       "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f49df0d0-7aca-41a3-a70a-1bb7da13476c",
       "published": "2026-12-23T11:00:49+00:00",
@@ -565,48 +607,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[UPDATE] [niedrig] FreeRDP: Mehrere Schwachstellen ermöglichen Denial of Service",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4015",
-      "published": "2026-12-23T08:34:19+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4019",
-      "published": "2026-12-23T08:33:58+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4008",
-      "published": "2026-12-23T08:33:58+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3951",
-      "published": "2026-12-23T08:33:57+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] ImageMagick: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3867",
-      "published": "2026-12-23T08:33:56+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3822",
-      "published": "2026-12-23T08:33:55+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] ffmpeg: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3820",
-      "published": "2026-12-23T08:33:55+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "Ubiquiti UniFi Mobile Routers: Mehrere Schwachstellen ermöglichen Privilegieneskalation",
       "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f6ce2ec6-7950-4706-acee-26997dd48eed",
       "published": "2026-12-22T10:40:49+00:00",
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-23T11:00:47+00:00",
-      "retrievedAt": "2026-12-23T11:25:17.423524+00:00",
+      "sourceTime": "2026-12-23T12:00:46+00:00",
+      "retrievedAt": "2026-12-23T12:05:26.841332+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-23T11:00:49+00:00",
-      "retrievedAt": "2026-12-23T11:25:18.042378+00:00",
+      "retrievedAt": "2026-12-23T12:05:27.593320+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-21T14:00:00+00:00",
-      "retrievedAt": "2026-12-23T11:25:18.551659+00:00",
+      "retrievedAt": "2026-12-23T12:05:28.073305+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-23T11:00:49+00:00",
+  "sourceTime": "2026-12-23T12:00:46+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-23T11:25:18.551699+00:00",
-  "retrievedAt": "2026-12-23T11:25:18.551699+00:00",
+  "updated_at": "2026-12-23T12:05:28.073368+00:00",
+  "retrievedAt": "2026-12-23T12:05:28.073368+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

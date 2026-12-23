@@ -205,7 +205,185 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-23T05:55:15.759724+00:00",
+      "retrievedAt": "2026-12-23T06:35:26.765432+00:00",
+      "channels": [
+        "mowas"
+      ]
+    },
+    {
+      "id": "mow.DE-NW-SU-SE057-20261223-57-000",
+      "title": "Warnung vor einem Brandereignis - Lohmar",
+      "description": "Im Bereich Lohmar kommt es durch einen Brand zu Geruchsbelästigung und Rauchniederschlag. Gesundheitliche Beeinträchtigungen können nicht ausgeschlossen werden. Begeben Sie sich im betroffenen Bereich sofort in geschlossene Räume. Schließen Sie vorsorglich Fenster und Türen und schalten Sie Klima- und Lüftungsanlagen ab. Lassen Sie das Radio eingeschaltet und achten Sie auf Durchsagen. Informieren SIe ihre direkten Nachbarn.",
+      "instruction": "Meiden Sie das betroffene Gebiet. Schließen Sie Fenster und Türen und schalten Sie Lüftungen und Klimaanlagen ab.",
+      "sourceTime": "2026-12-23T07:21:43+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Lohmar"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-NW-SU-SE057-20261223-57-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-NW-SU-SE057-20261223-57-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    7.1887,
+                    50.8417
+                  ],
+                  [
+                    7.1892,
+                    50.8434
+                  ],
+                  [
+                    7.1902,
+                    50.8451
+                  ],
+                  [
+                    7.1917,
+                    50.8466
+                  ],
+                  [
+                    7.1936,
+                    50.8479
+                  ],
+                  [
+                    7.1959,
+                    50.8489
+                  ],
+                  [
+                    7.1985,
+                    50.8496
+                  ],
+                  [
+                    7.2012,
+                    50.85
+                  ],
+                  [
+                    7.204,
+                    50.85
+                  ],
+                  [
+                    7.2068,
+                    50.8497
+                  ],
+                  [
+                    7.2094,
+                    50.8491
+                  ],
+                  [
+                    7.2118,
+                    50.8481
+                  ],
+                  [
+                    7.2138,
+                    50.8469
+                  ],
+                  [
+                    7.2154,
+                    50.8455
+                  ],
+                  [
+                    7.2166,
+                    50.8438
+                  ],
+                  [
+                    7.2172,
+                    50.8421
+                  ],
+                  [
+                    7.2173,
+                    50.8403
+                  ],
+                  [
+                    7.2168,
+                    50.8386
+                  ],
+                  [
+                    7.2158,
+                    50.8369
+                  ],
+                  [
+                    7.2143,
+                    50.8354
+                  ],
+                  [
+                    7.2123,
+                    50.8341
+                  ],
+                  [
+                    7.21,
+                    50.8331
+                  ],
+                  [
+                    7.2075,
+                    50.8324
+                  ],
+                  [
+                    7.2047,
+                    50.832
+                  ],
+                  [
+                    7.2019,
+                    50.832
+                  ],
+                  [
+                    7.1992,
+                    50.8323
+                  ],
+                  [
+                    7.1966,
+                    50.8329
+                  ],
+                  [
+                    7.1942,
+                    50.8339
+                  ],
+                  [
+                    7.1922,
+                    50.8351
+                  ],
+                  [
+                    7.1905,
+                    50.8365
+                  ],
+                  [
+                    7.1894,
+                    50.8382
+                  ],
+                  [
+                    7.1888,
+                    50.8399
+                  ],
+                  [
+                    7.1887,
+                    50.8417
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-NW-SU-SE057-20261223-57-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2026-12-23T06:35:26.601339+00:00",
       "channels": [
         "mowas"
       ]
@@ -523,7 +701,7 @@
           }
         ]
       },
-      "retrievedAt": "2026-12-23T05:55:15.772360+00:00",
+      "retrievedAt": "2026-12-23T06:35:26.764473+00:00",
       "channels": [
         "mowas"
       ]
@@ -114716,28 +114894,28 @@
   "channels": {
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
-      "count": 2,
-      "retrievedAt": "2026-12-23T05:55:14.383540+00:00"
+      "count": 3,
+      "retrievedAt": "2026-12-23T06:35:24.662727+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-23T05:55:14.383540+00:00"
+      "retrievedAt": "2026-12-23T06:35:24.662727+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-23T05:55:14.383540+00:00"
+      "retrievedAt": "2026-12-23T06:35:24.662727+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-23T05:55:14.383540+00:00"
+      "retrievedAt": "2026-12-23T06:35:24.662727+00:00"
     },
     "lhp": {
       "url": "https://warnung.bund.de/api31/lhp/mapData.json",
       "count": 0,
-      "retrievedAt": "2026-12-23T05:55:14.383540+00:00"
+      "retrievedAt": "2026-12-23T06:35:24.662727+00:00"
     }
   },
   "sourceTime": null,
@@ -114745,7 +114923,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2026-12-23T05:55:16.093650+00:00",
-  "retrievedAt": "2026-12-23T05:55:16.093650+00:00",
+  "updated_at": "2026-12-23T06:35:27.285502+00:00",
+  "retrievedAt": "2026-12-23T06:35:27.285502+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

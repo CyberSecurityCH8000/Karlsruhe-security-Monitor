@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "title": "[NEU] [mittel] cpio: Schwachstelle ermöglicht Manipulation von Dateien",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5535",
+      "published": "2026-12-24T11:50:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [hoch] Citrix Systems UniconOS: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5534",
+      "published": "2026-12-24T11:45:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [hoch] Uptime Kuma: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5533",
+      "published": "2026-12-24T11:45:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [mittel] Microsoft Windows und Windows Server: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen und Manipulation von Daten",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5532",
+      "published": "2026-12-24T11:40:46+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[NEU] [mittel] DENX U-Boot: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5531",
       "published": "2026-12-24T11:20:46+00:00",
@@ -577,30 +601,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0162",
-      "published": "2026-12-24T09:50:47+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Grub2: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0553",
-      "published": "2026-12-24T09:50:47+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] Google Chrome und Microsoft Edge: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5399",
-      "published": "2026-12-24T09:50:46+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] Google Chrome und Microsoft Edge: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5305",
-      "published": "2026-12-24T09:50:46+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "Adobe Photoshop: Mehrere Schwachstellen ermöglichen Codeausführung",
       "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f49df0d0-7aca-41a3-a70a-1bb7da13476c",
       "published": "2026-12-23T11:00:49+00:00",
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-24T11:20:46+00:00",
-      "retrievedAt": "2026-12-24T11:31:48.497512+00:00",
+      "sourceTime": "2026-12-24T11:50:46+00:00",
+      "retrievedAt": "2026-12-24T12:10:19.851449+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-23T11:00:49+00:00",
-      "retrievedAt": "2026-12-24T11:31:49.166985+00:00",
+      "retrievedAt": "2026-12-24T12:10:21.002178+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-21T14:00:00+00:00",
-      "retrievedAt": "2026-12-24T11:31:53.039520+00:00",
+      "retrievedAt": "2026-12-24T12:10:22.343112+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-24T11:20:46+00:00",
+  "sourceTime": "2026-12-24T11:50:46+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-24T11:31:53.039565+00:00",
-  "retrievedAt": "2026-12-24T11:31:53.039565+00:00",
+  "updated_at": "2026-12-24T12:10:22.343190+00:00",
+  "retrievedAt": "2026-12-24T12:10:22.343190+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

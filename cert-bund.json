@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "[UPDATE] [mittel] GNU Emacs: Mehrere Schwachstellen ermöglichen Codeausführung",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5509",
+      "published": "2026-12-24T09:00:46+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[UPDATE] [mittel] HAProxy : Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510",
       "published": "2026-12-24T08:10:46+00:00",
@@ -148,12 +154,6 @@
       "title": "[NEU] [UNGEPATCHT] [hoch] OpenJPEG: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5511",
       "published": "2026-12-23T11:45:47+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[NEU] [mittel] GNU Emacs: Mehrere Schwachstellen ermöglichen Codeausführung",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5509",
-      "published": "2026-12-23T11:40:46+00:00",
       "feedId": "wid"
     },
     {
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-24T08:10:46+00:00",
-      "retrievedAt": "2026-12-24T08:55:59.734696+00:00",
+      "sourceTime": "2026-12-24T09:00:46+00:00",
+      "retrievedAt": "2026-12-24T09:28:39.857618+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-23T11:00:49+00:00",
-      "retrievedAt": "2026-12-24T08:56:00.641253+00:00",
+      "retrievedAt": "2026-12-24T09:28:40.336118+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-21T14:00:00+00:00",
-      "retrievedAt": "2026-12-24T08:56:01.329996+00:00",
+      "retrievedAt": "2026-12-24T09:28:40.867709+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-24T08:10:46+00:00",
+  "sourceTime": "2026-12-24T09:00:46+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-24T08:56:01.330024+00:00",
-  "retrievedAt": "2026-12-24T08:56:01.330024+00:00",
+  "updated_at": "2026-12-24T09:28:40.867761+00:00",
+  "retrievedAt": "2026-12-24T09:28:40.867761+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

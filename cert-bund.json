@@ -1,6 +1,48 @@
 {
   "items": [
     {
+      "title": "[NEU] [hoch] MongoDB Ops Manager, MCP Server und Compass: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5540",
+      "published": "2026-12-24T12:30:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [hoch] Amazon Deep Java Library: Mehrere Schwachstellen ermöglichen Codeausführung",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5539",
+      "published": "2026-12-24T12:20:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [mittel] vllm: Schwachstellen ermöglicht Denial of Service",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5538",
+      "published": "2026-12-24T12:20:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [UNGEPATCHT] [mittel] Keycloak: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5537",
+      "published": "2026-12-24T12:15:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [hoch] Webmin: Mehrere Schwachstellen ermöglichen Erlangen von Administratorrechten",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5536",
+      "published": "2026-12-24T12:15:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [mittel] HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5409",
+      "published": "2026-12-24T12:05:47+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[UPDATE] [mittel] HAProxy : Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510",
+      "published": "2026-12-24T12:05:46+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[NEU] [mittel] cpio: Schwachstelle ermöglicht Manipulation von Dateien",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5535",
       "published": "2026-12-24T11:50:46+00:00",
@@ -559,48 +601,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-1957",
-      "published": "2026-12-24T09:50:50+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] PHP: Schwachstelle ermöglicht Offenlegung von Informationen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-1506",
-      "published": "2026-12-24T09:50:49+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] PHP: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-0383",
-      "published": "2026-12-24T09:50:49+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] PHP: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-0035",
-      "published": "2026-12-24T09:50:49+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Grub2: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-2058",
-      "published": "2026-12-24T09:50:48+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-1257",
-      "published": "2026-12-24T09:50:48+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] PHP: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-1567",
-      "published": "2026-12-24T09:50:48+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "Adobe Photoshop: Mehrere Schwachstellen ermöglichen Codeausführung",
       "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f49df0d0-7aca-41a3-a70a-1bb7da13476c",
       "published": "2026-12-23T11:00:49+00:00",
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-24T11:50:46+00:00",
-      "retrievedAt": "2026-12-24T12:10:19.851449+00:00",
+      "sourceTime": "2026-12-24T12:30:46+00:00",
+      "retrievedAt": "2026-12-24T12:45:48.171792+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-23T11:00:49+00:00",
-      "retrievedAt": "2026-12-24T12:10:21.002178+00:00",
+      "retrievedAt": "2026-12-24T12:45:48.954962+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-21T14:00:00+00:00",
-      "retrievedAt": "2026-12-24T12:10:22.343112+00:00",
+      "retrievedAt": "2026-12-24T12:45:50.047700+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-24T11:50:46+00:00",
+  "sourceTime": "2026-12-24T12:30:46+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-24T12:10:22.343190+00:00",
-  "retrievedAt": "2026-12-24T12:10:22.343190+00:00",
+  "updated_at": "2026-12-24T12:45:50.047758+00:00",
+  "retrievedAt": "2026-12-24T12:45:50.047758+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

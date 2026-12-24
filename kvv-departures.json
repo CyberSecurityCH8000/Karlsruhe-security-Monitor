@@ -2,21 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-24T02:20:18+01:00",
+  "sourceTime": "2026-12-24T02:55:19+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "725bfcfd405b03c19b77746fb1aae84298d22972f300288a9c8ff87b66a37dd1",
-      "operatorTripKey": "j27-kvv-21001-H-N.114",
-      "line": "NL1",
-      "direction": "Heide",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-24T02:52:00+01:00",
-      "expectedAt": "2026-12-24T02:52:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "f9b363f46536b1629630a1410b7ff2d3738858afca697ec2918fb5d4d8cabe68",
       "operatorTripKey": "j27-kvv-21001-R-N.106",
@@ -72,9 +60,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-24T04:04:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-24T04:04:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -484,6 +472,18 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "eb528e4a6aad3f5988405ea4a5d929e4a947c7126223cdc9de3db914328f2b9e",
+      "operatorTripKey": "j27-kvv-21007-R-E.21",
+      "line": "E",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-24T09:52:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-24T01:20:19.225585+00:00",
-  "retrievedAt": "2026-12-24T01:20:19.225585+00:00",
+  "updated_at": "2026-12-24T01:55:19.768513+00:00",
+  "retrievedAt": "2026-12-24T01:55:19.768513+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

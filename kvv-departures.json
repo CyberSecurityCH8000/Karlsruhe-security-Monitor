@@ -2,57 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-24T21:25:39+01:00",
+  "sourceTime": "2026-12-24T22:05:16+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "41590ace7bd7966ea77900fe6a1df11ca0482893492d46695607b7f135e01789",
-      "operatorTripKey": "j27-kvv-21004-R-E.287",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-24T21:37:00+01:00",
-      "expectedAt": "2026-12-24T21:39:00+01:00",
-      "delayMinutes": 2,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "56f2b595a9f007248a7c7d3b58106b63204750c97d0cec7c6b06f718d0e02e7f",
-      "operatorTripKey": "j27-kvv-21004-H-E.1358",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-24T21:40:00+01:00",
-      "expectedAt": "2026-12-24T21:40:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "50a3ae3d546e4a710490829fbc53b4d885ecae41526ada87f4504edb25cf5b26",
-      "operatorTripKey": "j27-kvv-21004-R-E.289",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-24T21:57:00+01:00",
-      "expectedAt": "2026-12-24T21:57:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "cb0f704f384d38dc004113482ef6d18ca07f897ed3356b701d060815e9208343",
-      "operatorTripKey": "j27-kvv-21004-H-E.1360",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-24T22:00:00+01:00",
-      "expectedAt": "2026-12-24T22:00:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "1f29165709e67c59c606c71e6af7b2ee473e471203d6dd3c5dc409f5abb843c1",
       "operatorTripKey": "j27-kvv-21004-R-E.291",
@@ -60,8 +12,8 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-24T22:17:00+01:00",
-      "expectedAt": "2026-12-24T22:17:00+01:00",
-      "delayMinutes": 0,
+      "expectedAt": "2026-12-24T22:19:00+01:00",
+      "delayMinutes": 2,
       "status": "prediction",
       "positionType": "none"
     },
@@ -96,9 +48,9 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-24T22:50:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-24T22:50:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -108,9 +60,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-24T23:07:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-24T23:07:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -132,9 +84,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-24T23:37:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-24T23:37:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -484,6 +436,54 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "c3721fd5d3509fd598493e4553befe506d04effa5edebefdfe9d35090754f0ba",
+      "operatorTripKey": "j27-kvv-21004-H-E.1143",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-25T08:20:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "6844ad2620b3a434afdf980c9e9a0255e42d5fc77bdf597d688aba5a1fc95386",
+      "operatorTripKey": "j27-kvv-21004-R-E.55",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-25T08:37:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "cf534a7499651136c7cca3baf0c881a10dcccf18dc3108a8429b5bcc1bbdf758",
+      "operatorTripKey": "j27-kvv-17031-R-E.4",
+      "line": "ALT31",
+      "direction": "Hagsfeld Bahnhof",
+      "platform": "Bstg. A",
+      "plannedAt": "2026-12-25T08:38:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "c86a0f79adfbec0a0a3fac21b5024e076ef6a856e8878120e257839ae1151378",
+      "operatorTripKey": "j27-kvv-21004-H-E.1153",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-25T08:50:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-24T20:25:40.126581+00:00",
-  "retrievedAt": "2026-12-24T20:25:40.126581+00:00",
+  "updated_at": "2026-12-24T21:05:17.513616+00:00",
+  "retrievedAt": "2026-12-24T21:05:17.513616+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

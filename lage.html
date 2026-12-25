@@ -137,16 +137,17 @@ function renderTravel(){
  const term=document.querySelector('#travelSearch').value.trim().toLocaleLowerCase('de-DE'),panel=document.querySelector('#travelUpdates');
  panel.replaceChildren();
  const matches=travelUpdates.filter(x=>!term||String(x.title).toLocaleLowerCase('de-DE').includes(term)).slice(0,35);
- for(const x of matches){const el=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p'),a=document.createElement('a');b.textContent=x.title;p.textContent='Auswärtiges Amt · '+(x.published||'Datum unbekannt');a.textContent='Vollständigen Länderhinweis lesen';a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';el.append(b,p,a);panel.append(el)}
+ for(const x of matches){const el=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p'),a=document.createElement('a');b.textContent=x.title;p.textContent='Auswärtiges Amt · '+(x.published||'Datum unbekannt')+(typeof x.warning==='boolean'?' · '+(x.warning?'Reisewarnung':x.partialWarning?'Teilreisewarnung':x.situationWarning?'Situationsbezogene Reisewarnung':x.situationPartWarning?'Situationsbezogene Teilreisewarnung':'Sicherheitshinweise beachten; keine pauschale Entwarnung'):'');a.textContent=x.content?'Vollständiger amtlicher OpenData-Datensatz':'Vollständigen Länderhinweis lesen';a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';el.append(b,p,a);if(typeof x.content==='string'){const details=document.createElement('details'),summary=document.createElement('summary'),text=document.createElement('div');summary.textContent='Vollständiger Originaltext und Haftungshinweis';details.append(summary,text);details.addEventListener('toggle',()=>{if(!details.open||text.textContent)return;const doc=new DOMParser().parseFromString(x.content+'<hr>'+x.lastChanges+'<hr>'+x.disclaimer,'text/html');doc.querySelectorAll('script,style,iframe,object').forEach(n=>n.remove());text.textContent=doc.body.textContent;text.style.whiteSpace='pre-wrap'});el.append(details)}panel.append(el)}
  if(term&&!matches.length){const p=document.createElement('p');p.textContent='Keine neue Meldung zu diesem Suchbegriff im Änderungsfeed. Das bedeutet NICHT, dass keine Reisewarnung besteht. Bitte die amtliche Länderliste oben prüfen.';panel.append(p)}
 }
 async function loadTravel(){
  const status=document.querySelector('#travelStatus');
  try{const r=await fetch('./travel-updates.json?time='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
  const d=await r.json(),age=Date.now()-Date.parse(d.updated_at);
- if(!Array.isArray(d.updates)||!Number.isFinite(age)||age< -300000||age>86400000)throw Error('Veralteter Änderungsfeed');
+ if(!Array.isArray(d.updates)||!Number.isFinite(age)||age< -300000||age>900000)throw Error('Veralteter Änderungsfeed');
+ if(d.type==='complete_official_country_details'&&(d.countryCount!==d.updates.length||d.updates.some(x=>!x||typeof x.content!=='string'||!x.content||typeof x.disclaimer!=='string'||!x.disclaimer)))throw Error('Unvollständiger amtlicher Länderbestand');
  travelUpdates=d.updates.filter(x=>typeof x.title==='string'&&typeof x.url==='string'&&x.url.startsWith('https://www.auswaertiges-amt.de/'));
- status.textContent='Amtliche Reisehinweis-Änderungen · '+travelUpdates.length+' Einträge · Abruf '+new Date(d.updated_at).toLocaleString('de-DE')+' · keine vollständige Reisewarnungsliste';renderTravel();if(selectedCountry)renderSelectedCountry(false);
+ status.textContent=(d.type==='complete_official_country_details'?'Amtliche OpenData-Länderhinweise · ':'Amtliche Reisehinweis-Änderungen · ')+travelUpdates.length+' Einträge · Abruf '+new Date(d.updated_at).toLocaleString('de-DE')+(d.type==='complete_official_country_details'?' · jüngste Originaländerung '+new Date(d.sourceTime).toLocaleString('de-DE')+' · sämtliche Länder im gelieferten amtlichen Verzeichnis, keine pauschale Entwarnung':' · keine vollständige Reisewarnungsliste');renderTravel();if(selectedCountry)renderSelectedCountry(false);
  }catch(e){travelUpdates=[];renderTravel();status.textContent='⚠️ Reisehinweis-Änderungen nicht aktuell verfügbar. Bitte die offiziellen Länderlisten unten direkt öffnen.'}
 }
 document.querySelector('#travelSearch').addEventListener('input',renderTravel);
@@ -218,7 +219,7 @@ async function loadWorld(){
    const el=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p'),a=document.createElement('a');
    b.textContent=title;p.textContent='USGS · '+time;
    a.textContent='Originalmeldung';a.href=typeof prop.url==='string'&&prop.url.startsWith('https://earthquake.usgs.gov/')?prop.url:'https://earthquake.usgs.gov/';a.target='_blank';a.rel='noopener noreferrer';
-   el.append(b,p,a);panel.append(el);
+   el.append(b,p,a);if(typeof x.content==='string'){const details=document.createElement('details'),summary=document.createElement('summary'),text=document.createElement('div');summary.textContent='Vollständiger Originaltext und Haftungshinweis';details.append(summary,text);details.addEventListener('toggle',()=>{if(!details.open||text.textContent)return;const doc=new DOMParser().parseFromString(x.content+'<hr>'+x.lastChanges+'<hr>'+x.disclaimer,'text/html');doc.querySelectorAll('script,style,iframe,object').forEach(n=>n.remove());text.textContent=doc.body.textContent;text.style.whiteSpace='pre-wrap'});el.append(details)}panel.append(el);
   }
   status.textContent='USGS weltweit · '+features.length+' Erdbeben ab M4,5 in 24 Stunden · Stand '+new Date(updated).toLocaleString('de-DE');if(selectedCountry)renderSelectedCountry(false);
  }catch(e){worldLayer.clearLayers();panel.replaceChildren();status.textContent='⚠️ Weltweite USGS-Daten derzeit nicht verfügbar oder veraltet. Bitte earthquake.usgs.gov direkt prüfen.'}

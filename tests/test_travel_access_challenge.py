@@ -13,10 +13,10 @@ class TravelAccessTests(unittest.TestCase):
    path.write_bytes(old)
    with patch.object(feeds,'ROOT',root),patch.object(feeds.urllib.request,'urlopen',side_effect=self.error(b'<title>Enodia Verification</title>')) as request:
     kind,status=feeds.refresh_one('travel')
-   self.assertEqual(request.call_count,1)
+   self.assertEqual(request.call_count,2) # RSS, then the documented independent OpenData endpoint
    self.assertEqual(kind,'travel');self.assertFalse(status['ok']);self.assertTrue(status['retained'])
    self.assertEqual(status['lastSuccessfulAt'],'2026-12-13T02:00:42Z')
-   self.assertIn('SourceVerificationRequired',status['error']);self.assertIn('HTTP 400',status['error'])
+   self.assertIn('documented OpenData fallback failed',status['error']);self.assertIn('HTTP 400',status['error'])
    self.assertEqual(path.read_bytes(),old)
  def test_other_http_errors_are_not_reclassified_or_retried(self):
   for code,body in [(400,b'ordinary bad request'),(403,b'Enodia Verification'),(429,b'rate limit')]:

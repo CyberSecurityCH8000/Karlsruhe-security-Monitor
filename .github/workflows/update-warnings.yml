@@ -56,6 +56,7 @@ jobs:
           node tests/test-sw.cjs
           node tests/test-kvv-sw.cjs
           node tests/test-monitor-status.cjs
+          node tests/test-travel-opendata-ui.cjs
           node tests/test-additional-sources-ui.cjs
           node tests/test-utility-ui.cjs
           node tests/test-push.cjs

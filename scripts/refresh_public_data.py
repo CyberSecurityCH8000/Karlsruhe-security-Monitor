@@ -146,6 +146,17 @@ def refresh_one(kind):
   elif kind=='utility-publications':
    from utility_publications import enrich_recent
    data=enrich_recent(parse(kind,fetch(url)),fetch)
+  elif kind=='travel':
+   try:data=parse(kind,fetch(url))
+   except (SourceVerificationRequired,urllib.error.URLError,TimeoutError,ValueError,ET.ParseError) as rss_error:
+    from travel_opendata import collect,SOURCE
+    try:previous=json.loads((ROOT/name).read_text())
+    except (ValueError,OSError):previous=None
+    try:data=collect(fetch,previous)
+    except Exception as api_error:
+     raise RuntimeError(f'AA RSS unavailable ({rss_error}); documented OpenData fallback failed ({api_error}); retained previous data; contact https://www.diplo.de/kontakt') from api_error
+    url=SOURCE
+    data['fallbackReason']=str(rss_error)
   else:data=parse(kind,fetch(url))
   retrieved=now()
   data.update(updated_at=retrieved,retrievedAt=retrieved,source=url)

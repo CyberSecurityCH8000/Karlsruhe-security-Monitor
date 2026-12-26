@@ -51,6 +51,17 @@ const offlineAA=await request(aapath+'?reload-offline');assert.equal(offlineAA.h
 await cache.put(new URL(aapath,origin).href,new Response('{}'));assert.equal((await request(aapath+'?poisoned')).status,503);
 sandbox.fetch=async()=>new Response(JSON.stringify(aa));assert.deepEqual(await (await request(aapath+'?recover')).json(),aa);
 console.log('PASS real AA complete-country archive: disabled, partial, missing text, older/future, offline reload; genuine clocks preserved');
+// Real BB geometry archive: incomplete/older content cannot poison offline reload.
+const bb=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('traffic/construction/bb-current.json.gz'))),bbpath='traffic/construction/bb-current.json.gz';
+sandbox.fetch=async()=>new Response(require('node:zlib').gzipSync(JSON.stringify(bb)));
+assert.deepEqual(await decode(await request(bbpath+'?good')),bb);
+const olderBB=JSON.parse(JSON.stringify(bb));olderBB.retrievedAt=new Date(Date.parse(bb.retrievedAt)-120000).toISOString();olderBB.responseTime=olderBB.retrievedAt;olderBB.data.timeStamp=olderBB.responseTime;
+for(const invalid of [{},{...bb,featureCount:0},{...bb,data:{...bb.data,numberMatched:bb.featureCount+1}},olderBB]){
+ sandbox.fetch=async()=>new Response(require('node:zlib').gzipSync(JSON.stringify(invalid)));
+ const restored=await request(bbpath+'?invalid');assert.equal(restored.headers.get('X-SOC-Archive'),'1');assert.deepEqual(await decode(restored),bb);
+}
+sandbox.fetch=async()=>{throw Error('offline')};const bbOffline=await request(bbpath+'?offline');assert.equal(bbOffline.headers.get('X-SOC-Archive'),'1');assert.deepEqual(await decode(bbOffline),bb);
+console.log('PASS BB real-gzip offline archive, invalid/partial/older rejection and explicit archive header');
 // The root URL renders index.html. It must not overwrite lage.html offline.
 online=true;mode='ok';
 sandbox.fetch=async req=>{const path=new URL(req.url||req,origin).pathname;return new Response(path.endsWith('/lage.html')?'LAGE':'START',{headers:{'content-type':'text/html'}})};
@@ -77,4 +88,5 @@ console.log('PASS GDACS push routing; malformed/stale payload; Julia and DWD pre
 
 console.log('PASS offline root/index identity and separate situation view; original timestamps, HTTP503/malformed retention, API/third-party exclusion');
 })().catch(e=>{console.error(e);process.exit(1)});
+
 

@@ -1,7 +1,7 @@
 /* Only public, same-origin app assets are archived. No GPS, subscriptions or API bodies. */
 const CACHE='ka-monitor-v34-bw-validated-archive';
-const SHELL=['./bw-construction.js','./demonstrations-ui.js','./stuttgart-verkehr.js','./mannheim-netz.js','./mannheim-verkehr.js','./kvv-departures.js','./utility-publications.js','./additional-sources.js','./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./soc-icon-192.png','./soc-icon-512.png','./startbild-gold.webp','./monitor-status.js','./device-location.js','./nina-national.js','./kvv-panel.js','./traffic-alerts.js','./traffic-platform.css','./construction-model.js','./construction-layer.js','./route-archive-model.js','./route-archive.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
-const PUBLIC_JSON=['traffic/construction/bw-current.json.gz','traffic/vrn-ems.json','traffic/vrn-netz/lines.json.gz','traffic/vrn-netz/stops.json.gz','traffic/rnv-notices.json','stuttgart-netz.json','kvv-departures.json','utility-publications.json','cert-bund.json','pegel-maxau.json','traffic/route-archive.json.gz','traffic/construction/status.json','traffic/construction/index.json.gz','traffic/construction/cities.json.gz','traffic/construction/adb-short.json.gz','traffic/construction/adb-long.json.gz','traffic/construction/bw-roads.json.gz','traffic/construction/nrw-roads.json.gz','traffic/construction/bb-roads.json.gz','traffic/construction/munich-roads.json.gz','traffic/national-alerts.json.gz','kvv-notices.json','kvv-source-status.json','nina-national.json','warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
+const SHELL=['./bb-construction.js','./bw-construction.js','./demonstrations-ui.js','./stuttgart-verkehr.js','./mannheim-netz.js','./mannheim-verkehr.js','./kvv-departures.js','./utility-publications.js','./additional-sources.js','./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./soc-icon-192.png','./soc-icon-512.png','./startbild-gold.webp','./monitor-status.js','./device-location.js','./nina-national.js','./kvv-panel.js','./traffic-alerts.js','./traffic-platform.css','./construction-model.js','./construction-layer.js','./route-archive-model.js','./route-archive.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
+const PUBLIC_JSON=['traffic/construction/bb-current.json.gz','traffic/construction/bw-current.json.gz','traffic/vrn-ems.json','traffic/vrn-netz/lines.json.gz','traffic/vrn-netz/stops.json.gz','traffic/rnv-notices.json','stuttgart-netz.json','kvv-departures.json','utility-publications.json','cert-bund.json','pegel-maxau.json','traffic/route-archive.json.gz','traffic/construction/status.json','traffic/construction/index.json.gz','traffic/construction/cities.json.gz','traffic/construction/adb-short.json.gz','traffic/construction/adb-long.json.gz','traffic/construction/bw-roads.json.gz','traffic/construction/nrw-roads.json.gz','traffic/construction/bb-roads.json.gz','traffic/construction/munich-roads.json.gz','traffic/national-alerts.json.gz','kvv-notices.json','kvv-source-status.json','nina-national.json','warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
  function validBW(d){
   if(d?.schemaVersion!==1||d.sourceId!=='bw-roads'||d.sourceTime!==null||d.gps!==false||!Number.isFinite(Date.parse(d.retrievedAt))||Date.parse(d.retrievedAt)>Date.now()+60000||d.data?.type!=='FeatureCollection'||!Array.isArray(d.data.features)||!d.data.features.length||d.data.features.length>20000||d.featureCount!==d.data.features.length)return false;
   const ids=new Set(),depths={Point:0,MultiPoint:1,LineString:1,MultiLineString:2,Polygon:2,MultiPolygon:3};
@@ -18,6 +18,14 @@ const PUBLIC_JSON=['traffic/construction/bw-current.json.gz','traffic/vrn-ems.js
    if(typeof x.id!=='string'||!/^\d+$/.test(x.id)||ids.has(x.id)||typeof x.countryCode!=='string'||!x.countryCode||!['content','disclaimer','lastChanges'].every(k=>typeof x[k]==='string')||!x.content.trim()||!x.disclaimer.trim()||!['warning','partialWarning','situationWarning','situationPartWarning'].every(k=>typeof x[k]==='boolean'))return false;
    ids.add(x.id);return true;
   });
+ }
+ function validateBB(d){
+  const at=Date.parse(d?.retrievedAt),raw=d?.data,crs='http://www.opengis.net/def/crs/OGC/1.3/CRS84';
+  if(d?.schemaVersion!==1||d.sourceId!=='bb-roads'||d.sourceTime!==null||d.gps!==false||!Number.isFinite(at)||at>Date.now()+60000||raw?.type!=='FeatureCollection'||raw.crs!==crs||!Array.isArray(raw.features)||!raw.features.length||raw.features.length>20000||d.featureCount!==raw.features.length||raw.numberMatched!==raw.features.length||raw.numberReturned!==raw.features.length||!Array.isArray(raw.links)||raw.links.some(x=>!x||x.rel==='next')||!Number.isFinite(Date.parse(raw.timeStamp))||Date.parse(raw.timeStamp)>at+60000||d.responseTime!==raw.timeStamp)return false;
+  const ids=new Set(),depths={Point:0,MultiPoint:1,LineString:1,MultiLineString:2,Polygon:2,MultiPolygon:3};
+  function coords(c,n){return Array.isArray(c)&&c.length>0&&(n?c.every(x=>coords(x,n-1)):c.length>=2&&c.every(x=>typeof x==='number'&&Number.isFinite(x))&&Math.abs(c[0])<=180&&Math.abs(c[1])<=90)}
+  const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+  return raw.features.every(f=>{const p=f?.properties,g=f?.geometry;if(f?.type!=='Feature'||f.srsName!==crs||!p||typeof p.ID!=='string'||!p.ID||ids.has(p.ID)||!['Art','Ortsangabe','Straßenummner','Verkehrsinformation','Status_Fahrstreifen'].every(k=>typeof p[k]==='string')||!['Baustellen_Beginn','Baustellen_Ende','Zeitstempel'].every(k=>day(p[k]))||p.Baustellen_Ende<p.Baustellen_Beginn||!g||!Object.hasOwn(depths,g.type)||!coords(g.coordinates,depths[g.type]))return false;ids.add(p.ID);return true});
  }
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
@@ -36,7 +44,11 @@ self.addEventListener('fetch',event=>{
    if(!response.ok)throw Error('Snapshot HTTP '+response.status);
    if(response.ok){
     // Never replace a successful archive with a malformed JSON/error page.
-    if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='travel-updates.json'){
+    if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='traffic/construction/bb-current.json.gz'){
+     if(!validateBB(d))throw Error('Invalid BB snapshot');
+     const prior=await cache.match(key);
+     if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validateBB(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older BB snapshot')}
+    }if(relative==='travel-updates.json'){
      if(!validTravel(d))throw Error('Invalid AA snapshot');
      const prior=await cache.match(key);
      if(prior){const old=await prior.json();if(validTravel(old)&&Date.parse(d.updated_at)<Date.parse(old.updated_at))throw Error('Older AA snapshot')}
@@ -51,8 +63,8 @@ self.addEventListener('fetch',event=>{
   }catch{
    const archived=await cache.match(key);
    if(archived){
-    if(relative==='travel-updates.json'){
-     try{if(validTravel(await archived.clone().json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
+    if(relative==='travel-updates.json'||relative==='traffic/construction/bb-current.json.gz'){
+     try{const aa=relative==='travel-updates.json',body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if((aa?validTravel:validateBB)(await body.json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
     }else return archived;
    }
    return isJson?new Response(JSON.stringify({error:'offline',updated_at:null}),{status:503,headers:{'Content-Type':'application/json'}}):new Response('<!doctype html><html lang="de"><meta charset="utf-8"><h1>Offlinearchiv fehlt</h1><p>Diese Ansicht wurde noch nicht online geladen. Keine Entwarnung.</p></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});
@@ -95,4 +107,5 @@ self.addEventListener('notificationclick',event=>{
  try{const u=new URL(event.notification.data?.url||'./lage.html',self.registration.scope);if(u.origin===target.origin&&u.pathname.startsWith(new URL(self.registration.scope).pathname))target=u}catch{}
  event.waitUntil(self.clients.openWindow(target.href));
 });
+
 

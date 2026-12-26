@@ -157,7 +157,7 @@ async function loadTravel(){
  if(d.type==='complete_official_country_details'&&(d.countryCount!==d.updates.length||!Number.isFinite(Date.parse(d.sourceTime))||Date.parse(d.sourceTime)>at+300000||d.updates.some(x=>typeof x.content!=='string'||!x.content.trim()||typeof x.disclaimer!=='string'||!x.disclaimer.trim())))throw Error('Unvollständiger amtlicher Länderbestand');
  if(request!==travelRequest)return;
  if(travelSnapshot&&at<Date.parse(travelSnapshot.updated_at))throw Error('Älterer Länderbestand');
- travelSnapshot=d;travelUpdates=d.updates;travelFailed=false;
+ travelSnapshot=d;travelUpdates=d.updates;travelFailed=r.headers?.get('X-SOC-Archive')==='1';
  }catch(e){if(request!==travelRequest)return;travelFailed=true}
  showTravelStatus();renderTravel();if(selectedCountry)renderSelectedCountry(false);
 }

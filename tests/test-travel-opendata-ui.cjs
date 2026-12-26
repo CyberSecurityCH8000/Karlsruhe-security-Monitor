@@ -10,6 +10,9 @@ for(const bad of [{...valid,countryCount:2},{...valid,updates:[]},{...valid,upda
  data=bad;await box.loadTravel();a.match(state.textContent,/ARCHIVSTAND/);a.equal(box.travelUpdates.length,1);a.equal(vm.runInContext('travelSnapshot.updated_at',box),stamp);
 }
 data=valid;await box.loadTravel();a.doesNotMatch(state.textContent,/ARCHIVSTAND/);
+box.fetch=async()=>({ok:true,headers:new Headers({'X-SOC-Archive':'1'}),json:async()=>valid});await box.loadTravel();a.match(state.textContent,/ARCHIVSTAND/);a.equal(box.travelUpdates.length,1);
+box.fetch=async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>data}};await box.loadTravel();a.doesNotMatch(state.textContent,/ARCHIVSTAND/);
+
 fail=true;await box.loadTravel();a.match(state.textContent,/erneuter Abruf fehlgeschlagen/);a.equal(box.travelUpdates.length,1);
 fail=false;data={...valid,updated_at:new Date(Date.now()-16*60000).toISOString()};await box.loadTravel();a.match(state.textContent,/älterer Snapshot/);a.equal(vm.runInContext('travelSnapshot.updated_at',box),stamp);
 // An initial stale but valid public snapshot remains inspectable with its genuine age.

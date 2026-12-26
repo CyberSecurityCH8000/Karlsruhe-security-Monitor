@@ -8,6 +8,17 @@ const PUBLIC_JSON=['traffic/construction/bw-current.json.gz','traffic/vrn-ems.js
   function coords(c,n){return Array.isArray(c)&&c.length>0&&(n?c.every(x=>coords(x,n-1)):c.length>=2&&c.every(x=>typeof x==='number'&&Number.isFinite(x))&&Math.abs(c[0])<=180&&Math.abs(c[1])<=90)}
   return d.data.features.every(f=>{const p=f?.properties,g=f?.geometry;if(f?.type!=='Feature'||!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!['description','street','direction','reference','type'].every(k=>typeof p[k]==='string')||!g||!Object.hasOwn(depths,g.type)||!coords(g.coordinates,depths[g.type]))return false;ids.add(p.id);return ['starttime','endtime'].every(k=>typeof p[k]==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(p[k])&&Number.isFinite(Date.parse(p[k])))&&Date.parse(p.endtime)>=Date.parse(p.starttime)});
  }
+ function validTravel(d){
+  const at=Date.parse(d?.updated_at);
+  if(!Number.isFinite(at)||at>Date.now()+300000||!Array.isArray(d?.updates)||!d.updates.length||d.updates.length>1000)return false;
+  if(!d.updates.every(x=>x&&typeof x.title==='string'&&x.title.trim()&&typeof x.url==='string'&&x.url.startsWith('https://www.auswaertiges-amt.de/')))return false;
+  if(d.type!=='complete_official_country_details')return true;
+  const source=Date.parse(d.sourceTime),ids=new Set();
+  return Number.isInteger(d.countryCount)&&d.countryCount===d.updates.length&&Number.isFinite(source)&&source<=at+300000&&d.updates.every(x=>{
+   if(typeof x.id!=='string'||!/^\d+$/.test(x.id)||ids.has(x.id)||typeof x.countryCode!=='string'||!x.countryCode||!['content','disclaimer','lastChanges'].every(k=>typeof x[k]==='string')||!x.content.trim()||!x.disclaimer.trim()||!['warning','partialWarning','situationWarning','situationPartWarning'].every(k=>typeof x[k]==='boolean'))return false;
+   ids.add(x.id);return true;
+  });
+ }
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
 self.addEventListener('fetch',event=>{
@@ -25,7 +36,11 @@ self.addEventListener('fetch',event=>{
    if(!response.ok)throw Error('Snapshot HTTP '+response.status);
    if(response.ok){
     // Never replace a successful archive with a malformed JSON/error page.
-    if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='traffic/construction/bw-current.json.gz'){
+    if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='travel-updates.json'){
+     if(!validTravel(d))throw Error('Invalid AA snapshot');
+     const prior=await cache.match(key);
+     if(prior){const old=await prior.json();if(validTravel(old)&&Date.parse(d.updated_at)<Date.parse(old.updated_at))throw Error('Older AA snapshot')}
+    }if(relative==='traffic/construction/bw-current.json.gz'){
      if(!validBW(d))throw Error('Invalid BW snapshot');
      const prior=await cache.match(key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validBW(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older BW snapshot')}
@@ -35,7 +50,11 @@ self.addEventListener('fetch',event=>{
    return response;
   }catch{
    const archived=await cache.match(key);
-   if(archived)return archived;
+   if(archived){
+    if(relative==='travel-updates.json'){
+     try{if(validTravel(await archived.clone().json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
+    }else return archived;
+   }
    return isJson?new Response(JSON.stringify({error:'offline',updated_at:null}),{status:503,headers:{'Content-Type':'application/json'}}):new Response('<!doctype html><html lang="de"><meta charset="utf-8"><h1>Offlinearchiv fehlt</h1><p>Diese Ansicht wurde noch nicht online geladen. Keine Entwarnung.</p></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});
   }
  })());
@@ -76,3 +95,4 @@ self.addEventListener('notificationclick',event=>{
  try{const u=new URL(event.notification.data?.url||'./lage.html',self.registration.scope);if(u.origin===target.origin&&u.pathname.startsWith(new URL(self.registration.scope).pathname))target=u}catch{}
  event.waitUntil(self.clients.openWindow(target.href));
 });
+

@@ -3,7 +3,7 @@ const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const handlers={},stored=new Map(),origin='https://example.test/monitor/';let online=true,mode='ok';
 const cache={put:async(k,v)=>stored.set(new URL(k,origin).href,v.clone()),match:async k=>stored.get(new URL(k,origin).href)?.clone()};
 const self={registration:{scope:origin},clients:{claim:async()=>{},openWindow:async u=>u},addEventListener:(k,h)=>handlers[k]=h,skipWaiting:async()=>{}};
-const sandbox={self,URL,Request,Response,DecompressionStream,caches:{open:async()=>cache,keys:async()=>[],delete:async()=>true},fetch:async req=>{if(online&&String(req.url||req).match(/(?:national-alerts|route-archive)\.json\.gz/))return new Response(mode==='bad'?'<bad>':require('node:zlib').gzipSync(JSON.stringify({sourceTime:'original-feed',items:[]})));if(!online)throw Error('offline');return new Response(mode==='bad'?'<html>broken</html>':JSON.stringify({updated_at:'2026-12-02T15:00:00Z',warnings:[]} ),{status:mode==='http-error'?503:200,headers:{'content-type':'application/json'}})}};
+const sandbox={self,URL,Request,Response,Headers,DecompressionStream,caches:{open:async()=>cache,keys:async()=>[],delete:async()=>true},fetch:async req=>{if(online&&String(req.url||req).match(/(?:national-alerts|route-archive)\.json\.gz/))return new Response(mode==='bad'?'<bad>':require('node:zlib').gzipSync(JSON.stringify({sourceTime:'original-feed',items:[]})));if(!online)throw Error('offline');return new Response(mode==='bad'?'<html>broken</html>':JSON.stringify({updated_at:'2026-12-02T15:00:00Z',warnings:[]} ),{status:mode==='http-error'?503:200,headers:{'content-type':'application/json'}})}};
 vm.runInNewContext(fs.readFileSync('sw.js','utf8'),sandbox);
 async function request(path){let p;handlers.fetch({request:new Request(new URL(path,origin)),respondWith:x=>p=x});return p&&await p}
 assert.equal((await request('warnings.json?v=1')).status,200);assert.equal(stored.size,1);
@@ -37,6 +37,20 @@ sandbox.fetch=async()=>{throw Error('offline')};
 assert.deepEqual(await decode(await request(bwpath+'?offline')),first);
 assert.ok([...stored.keys()].some(k=>k.endsWith('/'+bwpath)));
 console.log('PASS real BW gzip: archived route, malformed/offline retention, original retrievedAt and null sourceTime');
+// Real AA snapshot: disabled/partial/older responses must not poison the reload archive.
+const aa=JSON.parse(fs.readFileSync('travel-updates.json','utf8')),aapath='travel-updates.json';
+sandbox.fetch=async()=>new Response(JSON.stringify(aa));
+assert.deepEqual(await (await request(aapath+'?good')).json(),aa);
+for(const invalid of [{},{...aa,updates:[]},{...aa,countryCount:aa.countryCount+1},{...aa,updates:aa.updates.map((x,i)=>i?x:{...x,content:''})},{...aa,updated_at:'2020-01-01T00:00:00Z'},{...aa,updated_at:new Date(Date.parse(aa.updated_at)-60000).toISOString()},{...aa,updates:aa.updates.map((x,i)=>i===1?{...x,id:aa.updates[0].id}:x)},{...aa,updates:aa.updates.map((x,i)=>i?x:{...x,disclaimer:''})},{...aa,updated_at:new Date(Date.now()+3600000).toISOString()}]){
+ sandbox.fetch=async()=>new Response(JSON.stringify(invalid));
+ const restored=await request(aapath+'?invalid');assert.equal(restored.headers.get('X-SOC-Archive'),'1');assert.ok(JSON.stringify(await restored.json())===JSON.stringify(aa),'invalid/older AA JSON must not replace the offline country archive');
+}
+sandbox.fetch=async()=>{throw Error('offline')};
+const offlineAA=await request(aapath+'?reload-offline');assert.equal(offlineAA.headers.get('X-SOC-Archive'),'1');assert.deepEqual(await offlineAA.json(),aa);
+// An already poisoned archive must fail visibly rather than masquerade as a valid country list.
+await cache.put(new URL(aapath,origin).href,new Response('{}'));assert.equal((await request(aapath+'?poisoned')).status,503);
+sandbox.fetch=async()=>new Response(JSON.stringify(aa));assert.deepEqual(await (await request(aapath+'?recover')).json(),aa);
+console.log('PASS real AA complete-country archive: disabled, partial, missing text, older/future, offline reload; genuine clocks preserved');
 // The root URL renders index.html. It must not overwrite lage.html offline.
 online=true;mode='ok';
 sandbox.fetch=async req=>{const path=new URL(req.url||req,origin).pathname;return new Response(path.endsWith('/lage.html')?'LAGE':'START',{headers:{'content-type':'text/html'}})};
@@ -63,3 +77,4 @@ console.log('PASS GDACS push routing; malformed/stale payload; Julia and DWD pre
 
 console.log('PASS offline root/index identity and separate situation view; original timestamps, HTTP503/malformed retention, API/third-party exclusion');
 })().catch(e=>{console.error(e);process.exit(1)});
+

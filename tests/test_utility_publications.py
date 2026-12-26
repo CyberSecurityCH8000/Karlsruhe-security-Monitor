@@ -21,6 +21,12 @@ class UtilityTests(unittest.TestCase):
   data=parse(self.html(date='10.12.26',summary='Prüfung läuft.'))
   result=enrich_recent(data,lambda _:self.detail(),today=dt.date(2026,12,11));item=result['items'][0]
   self.assertIn('weiten Teilen',item['summary']);self.assertIn('Vollständige Behebung läuft',item['summary']);self.assertIn('23:57',item['summary']);self.assertNotIn('Alle Ausfälle',item['summary']);self.assertNotIn('Fremdinhalt',item['summary']);self.assertEqual(item['status'],'not-assessed');self.assertIsNone(result['sourceTime']);self.assertIsNone(item['publishedAt'])
+ def test_latest_unknown_archive_keeps_full_restoration_after_seven_days(self):
+  data=parse(self.html(date='10.12.26',summary='Prüfung läuft.'));calls=[]
+  def fetch(url):
+   calls.append(url);return self.detail(body='Seit Freitagmorgen ist das gesamte Gebiet wieder mit Strom versorgt.')
+  result=enrich_recent(data,fetch,today=dt.date(2026,12,26))
+  self.assertEqual(len(calls),1);self.assertEqual(result['items'][0]['status'],'restoration-published');self.assertIsNone(result['sourceTime']);self.assertIsNone(result['items'][0]['publishedAt'])
  def test_archive_not_refetched_and_limit_bounded(self):
   data=parse(self.html());fetch=lambda _:self.fail('Historic detail must not be fetched')
   enrich_recent(data,fetch,today=dt.date(2026,12,11))

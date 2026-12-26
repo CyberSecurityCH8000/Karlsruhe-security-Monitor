@@ -43,7 +43,7 @@ class Detail(HTMLParser):
 def enrich_recent(data,fetch,today=None):
  """Bounded official detail retrieval; a failed check retains the whole last-good file."""
  today=today or dt.datetime.now(ZoneInfo('Europe/Berlin')).date()
- recent=[x for x in data['items'] if 0<=(today-dt.date.fromisoformat(x['publishedDate'])).days<=7]
+ recent=[x for i,x in enumerate(data['items']) if 0<=(today-dt.date.fromisoformat(x['publishedDate'])).days and ((today-dt.date.fromisoformat(x['publishedDate'])).days<=7 or (i==0 and x.get('status')=='not-assessed'))]
  if len(recent)>5:raise ValueError('Too many recent operator details for bounded retrieval')
  for item in recent:
   p=Detail();p.feed(fetch(item['url']).decode('utf-8-sig'));p.close()
@@ -55,7 +55,7 @@ def enrich_recent(data,fetch,today=None):
   item['summary']=detail
   # A published full restoration remains historical evidence, not live clearance.
   item['status']='restoration-published' if restoration_published(detail) else 'not-assessed'
- data['gaps'].append('Originaldetails der letzten sieben Tage werden mitgeprüft; Stand-Uhrzeiten bleiben Originaltext, keine erfundene Quellenzeit. Teilwiederherstellung ist keine vollständige Entwarnung.')
+ data['gaps'].append('Originaldetails der letzten sieben Tage und die jüngste ungeklärte Archivmeldung werden mitgeprüft; Stand-Uhrzeiten bleiben Originaltext, keine erfundene Quellenzeit. Teilwiederherstellung ist keine vollständige Entwarnung.')
  return data
 class Notices(HTMLParser):
  def __init__(self):

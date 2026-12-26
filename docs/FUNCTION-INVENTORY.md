@@ -369,3 +369,8 @@ AA-Produktionsabnahme ergänzt: Workflow 51862201112 und Pages 51862369027 erfol
 ## 26.12.2026 – VVS-Veröffentlichung gegen konkurrierende Datencommits abgesichert
 
 Commit 04cac620813a928bd4d2681ce28be2369fbebadb ergänzt höchstens drei normale Pull/Rebase-/Pushversuche im bestehenden Stuttgart-Workflow; echter Inhaltskonflikt bleibt ein Fehler, kein Force und keine fremden Überschreibungen. Zwei echte lokale Git-Racetests bestanden: unabhängige Änderungen erhalten und erfolgreich veröffentlicht; widersprüchlicher Snapshot abgelehnt und fremde Version erhalten. Produktionslauf nach Codecommit gesondert prüfen. Alle 37 fachlichen Status unverändert; keine pauschale Geräte-/Gesamtfreigabe. [Reparatur und Tests](VVS-PUBLISH-RETRY-2026-12-26.md).
+
+
+### 26.12.2026 02:07 MEZ — rnv-Originalprüfung (Zwischenstand)
+
+Fünf kuratierte Originale inhaltlich erneut geprüft; M4-Planbeginn auf ca. 00:30 korrigiert. Heidelberg-Weihnachtsmarkt-Original HTTP 404: letzte Bestätigung erhalten, Einzelabruf gestört und Gesamtstand als Archiv gekennzeichnet. Tests für Teilfehler/Offline/Recovery und Service Worker bestanden. Kein Abschluss und keine Änderung der 37 Abnahmestatus. Beleg: `docs/RNV-SOURCE-REVIEW-2026-12-26.md`.

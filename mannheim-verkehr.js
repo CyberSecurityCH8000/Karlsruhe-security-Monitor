@@ -46,16 +46,21 @@ function validNotices(d){
  const ids=new Set();
  return d.items.every(x=>{let u;try{u=new URL(x.sourceUrl)}catch{return false}
   if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||!Array.isArray(x.lines)||!x.lines.every(v=>typeof v==='string')||!Array.isArray(x.details)||!x.details.every(v=>typeof v==='string')||typeof x.period!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.validThrough)||Number.isNaN(noticeEnd(x))||!Number.isFinite(Date.parse(x.checkedAt))||Date.parse(x.checkedAt)>Date.now()+60000||x.geometry!==null||x.gps!==false||u.protocol!=='https:'||!['www.rnv-online.de','www.vrn.de'].includes(u.hostname))return false;
+  if(x.sourceStatus!==undefined&&!['ok','error'].includes(x.sourceStatus))return false;
+  if(x.sourceStatus==='error'&&(typeof x.sourceCheckedAt!=='string'||typeof x.sourceError!=='string'))return false;
+  if(x.sourceCheckedAt!==undefined&&(!Number.isFinite(Date.parse(x.sourceCheckedAt))||Date.parse(x.sourceCheckedAt)>Date.now()+60000))return false;
+  if(x.sourceError!==undefined&&(typeof x.sourceError!=='string'||x.sourceError.length>1000))return false;
   ids.add(x.id);return true;});
 }
 function renderNotices(){
  noticeList.hidden=!noticeToggle.checked;
  if(!noticeData){noticeStatus.textContent='Kein geprüfter Hinweisstand verfügbar; rnv-Originalquelle unten prüfen. Keine Entwarnung.';return}
  const age=Math.max(0,Math.floor((Date.now()-Date.parse(noticeData.checkedAt))/60000));
- noticeStatus.textContent=(noticeFailed||navigator.onLine===false||age>=60?'Archivstand · ':'Geprüfter Hinweisstand · ')+new Date(noticeData.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Abrufalter '+age+' Min. Veröffentlichung im Original teils ohne Uhrzeit. Keine vollständige Meldungsabdeckung oder Umleitungsgeometrie.';
+ noticeStatus.textContent=(noticeFailed||noticeData.partial===true||noticeData.items.some(x=>x.sourceStatus==='error')||navigator.onLine===false||age>=60?'Archivstand · ':'Geprüfter Hinweisstand · ')+new Date(noticeData.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Abrufalter '+age+' Min. Veröffentlichung im Original teils ohne Uhrzeit. Keine vollständige Meldungsabdeckung oder Umleitungsgeometrie.';
+ if(noticeData.items.some(x=>x.sourceStatus==='error'))noticeStatus.textContent+=' Einzelne Originalquellen gestört; letzte bestätigte Inhalte bleiben als Archiv sichtbar.';
  const oldOpened=new Set(Array.from(noticeList.querySelectorAll('details[open]')).map(n=>n.dataset.id));
  noticeList.replaceChildren();
- for(const x of noticeData.items){const d=el('details');d.dataset.id=x.id;d.open=oldOpened.has(x.id);d.append(el('summary',(noticeWindowPast(x)?'Vergangenes Planfenster · ':'')+x.title),el('p','Linien '+x.lines.join(', ')+' · '+x.period));for(const t of x.details)d.append(el('p',t));d.append(el('p','Prüfung '+new Date(x.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Ein abgelaufenes Planfenster bestätigt keine Wiederaufnahme.'),link('rnv-Original mit vollständigen Richtungsdetails',x.sourceUrl));noticeList.append(d)}
+ for(const x of noticeData.items){const d=el('details');d.dataset.id=x.id;d.open=oldOpened.has(x.id);d.append(el('summary',(noticeWindowPast(x)?'Vergangenes Planfenster · ':'')+x.title),el('p','Linien '+x.lines.join(', ')+' · '+x.period));if(x.sourceStatus==='error')d.append(el('p','Originalabruf gestört · '+(x.sourceError||'Quelle nicht bestätigbar')+' · Fehlversuch '+new Date(x.sourceCheckedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})));for(const t of x.details)d.append(el('p',t));d.append(el('p','Prüfung '+new Date(x.checkedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Ein abgelaufenes Planfenster bestätigt keine Wiederaufnahme.'),link('rnv-Original mit vollständigen Richtungsdetails',x.sourceUrl));noticeList.append(d)}
 }
 async function refreshNotices(){
  if(noticeBusy||navigator.onLine===false)return;noticeBusy=true;const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
@@ -75,7 +80,11 @@ let emsData=null,emsFailed=true,emsBusy=false;const emsKey='soc-vrn-ems-v1';
 function validEMS(d){
  if(d?.schemaVersion!==1||!Number.isFinite(Date.parse(d.retrievedAt))||!Number.isFinite(Date.parse(d.sourceTime))||Date.parse(d.retrievedAt)>Date.now()+60000||Date.parse(d.sourceTime)>Date.now()+60000||!Array.isArray(d.items)||!d.items.length||d.items.length>1000)return false;
  const ids=new Set();return d.items.every(x=>{let u;try{u=new URL(x.sourceUrl)}catch{return false}
- if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||typeof x.text!=='string'||x.text.length>50000||x.gps!==false||x.geometry!==null||u.protocol!=='https:'||!['www.vrn.de','www.bahn.de'].includes(u.hostname)||!['lines','stops','createdLocal','publicationLocal'].every(k=>Array.isArray(x[k])&&x[k].every(v=>typeof v==='string'))||!Array.isArray(x.validityLocal)||!x.validityLocal.every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string')))return false;ids.add(x.id);return true;});
+ if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||typeof x.text!=='string'||x.text.length>50000||x.gps!==false||x.geometry!==null||u.protocol!=='https:'||!['www.vrn.de','www.bahn.de'].includes(u.hostname)||!['lines','stops','createdLocal','publicationLocal'].every(k=>Array.isArray(x[k])&&x[k].every(v=>typeof v==='string'))||!Array.isArray(x.validityLocal)||!x.validityLocal.every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string')))return false;if(x.sourceStatus!==undefined&&!['ok','error'].includes(x.sourceStatus))return false;
+  if(x.sourceStatus==='error'&&(typeof x.sourceCheckedAt!=='string'||typeof x.sourceError!=='string'))return false;
+  if(x.sourceCheckedAt!==undefined&&(!Number.isFinite(Date.parse(x.sourceCheckedAt))||Date.parse(x.sourceCheckedAt)>Date.now()+60000))return false;
+  if(x.sourceError!==undefined&&(typeof x.sourceError!=='string'||x.sourceError.length>1000))return false;
+  ids.add(x.id);return true;});
 }
 function renderEMS(){
  if(!emsData){emsStatus.textContent='Kein geprüfter EMS-Stand verfügbar. Keine Entwarnung; Originalquelle prüfen.';return}

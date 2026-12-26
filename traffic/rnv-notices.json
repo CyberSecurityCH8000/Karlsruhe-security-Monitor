@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-20T02:07:41.211947+00:00",
+  "checkedAt": "2026-12-26T01:07:15.124960+00:00",
   "coverage": "Manuell gegen rnv-Originale geprüfte Bau-, Umleitungs- und Fahrplanhinweise im Rhein-Neckar-Raum. Unvollständige Betreiberabdeckung, keine Live-Ortung.",
   "license": "Eigene sachliche Zusammenfassung; Rechte der Originalveröffentlichungen bei rnv.",
   "items": [
@@ -9,9 +9,9 @@
       "operator": "rnv",
       "category": "Geplanter Feiertagsfahrplan",
       "publicationTime": null,
-      "checkedAt": "2026-12-20T02:07:41.211947+00:00",
+      "checkedAt": "2026-12-26T01:07:15.124960+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-hd/",
-      "sourceSha256": "07788e9bad36000c322079292ae907e0d1989a11630925d5c4b42df38893d065",
+      "sourceSha256": "38029bd40f46d7d6c8a69a48e0b68e36dd985a09b6526e3c7f792d276df4881f",
       "geometry": null,
       "gps": false,
       "title": "Angekündigt: Feiertagsfahrplan Heidelberg",
@@ -32,19 +32,21 @@
       "period": "24.12.2026 bis 01.01.2027, je nach Feiertag und Linie.",
       "details": [
         "Am 24. Dezember fährt rnv bis etwa 15 Uhr nach Samstagsfahrplan, danach bis 18 Uhr nach Sonn- und Feiertagsfahrplan. Ab 18 Uhr sind die Moonliner M1, M2, M3 und M5 mit durchgehendem Nachtverkehr angekündigt.",
-        "Ab 19 Uhr sind für die Linien 23, 34 (Hauptbahnhof Süd bis Wilhelmsfeld) und 35 (Bismarckplatz bis Neckargemünd) Stundentakte angekündigt. Zusätzliche M2-Fahrten bedienen bis Mitternacht Eppelheim Kirchheimer Straße; M4 beginnt erst um 1 Uhr.",
+        "Ab 19 Uhr sind für die Linien 23, 34 (Hauptbahnhof Süd bis Wilhelmsfeld) und 35 (Bismarckplatz bis Neckargemünd) Stundentakte angekündigt. Zusätzliche M2-Fahrten bedienen bis Mitternacht Eppelheim Kirchheimer Straße; M4 beginnt erst gegen 00:30 Uhr des Folgetages.",
         "Am 25. und 26. Dezember gilt bis 19 Uhr der Feiertagsfahrplan, danach der Abendbetrieb wie am 24. Dezember. Silvester: Samstagsfahrplan mit Zusatzfahrten am Abend. Neujahr: Feiertagsfahrplan."
       ],
-      "reviewNote": "Veröffentlichte Planung des Betreibers; keine Echtzeitprognose."
+      "reviewNote": "Original am 26.12. erneut inhaltlich geprüft; M4-Beginn auf etwa 00:30 Uhr korrigiert. Veröffentlichte Planung, keine Echtzeitprognose.",
+      "sourceStatus": "ok",
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
     },
     {
       "id": "rnv-feiertage-2026-ma",
       "operator": "rnv",
       "category": "Geplanter Feiertagsfahrplan",
       "publicationTime": null,
-      "checkedAt": "2026-12-20T02:07:41.043943+00:00",
+      "checkedAt": "2026-12-26T01:07:15.124960+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-ma-und-lu-1/",
-      "sourceSha256": "4c5f9c4bbfe53b3c5e394c9ff533516033a713e386ab5c10c2f6e5f4da1a6e1b",
+      "sourceSha256": "2395ddc77065a3a385e7a9bfb778a9e3bef3bacbcc590e84f910e0ba6bbe7f12",
       "geometry": null,
       "gps": false,
       "title": "Angekündigt: Feiertagsfahrplan Mannheim, Ludwigshafen und Bad Dürkheim",
@@ -63,7 +65,9 @@
         "Für den 25. und 26. Dezember gilt grundsätzlich der Feiertagsfahrplan; am 26. Dezember gibt es auf Linie 72 zusätzliche Spätfahrten zwischen Hans-Warsch-Platz und Frankenthal Am Römig.",
         "An Silvester gilt der Samstagsfahrplan mit Nachtverkehr. In der Neujahrsnacht fahren die Linien 1 und 3 alle 30 Minuten; zusätzlich sind Fahrten zwischen Bad Dürkheim Bahnhof und Waldfriedhof angekündigt. Am 1. Januar gilt der Feiertagsfahrplan."
       ],
-      "reviewNote": "Veröffentlichte Planung des Betreibers; keine Echtzeitprognose."
+      "reviewNote": "Veröffentlichte Planung des Betreibers; keine Echtzeitprognose.",
+      "sourceStatus": "ok",
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
     },
     {
       "id": "rnv-heidelberg-weihnachtsmaerkte-2026",
@@ -97,16 +101,19 @@
         "Linie 36: Oberer Fauler Pelz, Rathaus/Bergbahn, Neckarmünzplatz und Herrenmühle entfallen.",
         "Sonntags fährt der M5 Richtung Neuenheimer Feld zwischen S-Bf Altstadt und Peterskirche eine Umleitung. Alte Brücke, Marstallstraße und Universitätsplatz entfallen."
       ],
-      "reviewNote": "Gültiges Planfenster laut rnv; keine Aussage über tatsächliche Fahrzeugposition oder Wiederaufnahme."
+      "reviewNote": "Gültiges Planfenster laut rnv; keine Aussage über tatsächliche Fahrzeugposition oder Wiederaufnahme.",
+      "sourceStatus": "error",
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00",
+      "sourceError": "HTTP 404 beim erneuten Originalabruf; letzter bestätigter Inhalt bleibt als Archiv erhalten."
     },
     {
       "id": "rnv-hafenstrasse",
       "operator": "rnv",
       "category": "Baustelle",
       "publicationTime": null,
-      "checkedAt": "2026-12-13T04:05:28.619787+00:00",
+      "checkedAt": "2026-12-26T01:07:15.124960+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-hafenstrasse-1/",
-      "sourceSha256": "5e9cae41e2f62fa11562d040d474118440df720570472fbe3fc106da5925c494",
+      "sourceSha256": "2538f0d5435335dd033441e011f65a99d41eaf6c90c9382fafa42c5f0787732b",
       "geometry": null,
       "gps": false,
       "title": "Mannheim Hafenstraße: Umleitungen Bus 60, 61 und 62",
@@ -124,16 +131,18 @@
         "60 Richtung Pfeifferswörth und 61 Richtung Wohlgelegen EKZ: Akademiestraße, Teufelsbrücke und Popakademie entfallen; Verbindungskanal und Handelshafen/Jungbusch Bf zusätzlich.",
         "62 Richtung Mühlauhafen: Popakademie, Teufelsbrücke und Akademiestraße entfallen; Verbindungskanal zusätzlich. Richtung Kurpfalzbrücke: Verbindungskanal, Handelshafen/Jungbusch Bf, Akademiestraße und Teufelsbrücke entfallen; Popakademie am Ersatzhalt Neckarvorlandstraße."
       ],
-      "reviewNote": "Vollständiger Originaltext erneut geprüft; kuratierte Betriebsangaben unverändert. Kein Wiederaufnahmebeleg aus abgelaufenem Zeitfenster."
+      "reviewNote": "Vollständiger Originaltext erneut geprüft; kuratierte Betriebsangaben unverändert. Kein Wiederaufnahmebeleg aus abgelaufenem Zeitfenster.",
+      "sourceStatus": "ok",
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
     },
     {
       "id": "rnv-breite-strasse",
       "operator": "rnv",
       "category": "Baustelle",
       "publicationTime": null,
-      "checkedAt": "2026-12-13T04:05:28.719067+00:00",
+      "checkedAt": "2026-12-26T01:07:15.124960+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/kurzfristige-sperrung-der-breiten-strasse/",
-      "sourceSha256": "2fdb82f499043365a9d02b3d662f5144f79e437a5d30c6c95ef06399194adc48",
+      "sourceSha256": "fe30d09e46d171c4bf013b670c09e0f8a2d4b98fc7bb27e56a36eb783870fe41",
       "geometry": null,
       "gps": false,
       "title": "Breite Straße: Richtung Abendakademie seit 10.12., etwa 7 Uhr gesperrt",
@@ -154,16 +163,18 @@
         "Umleitung über MA Rathaus/rem, Rheinstraße, Dalbergstraße, MVV-Hochhaus und Kurpfalzbrücke; bei 5/7 zusätzlich Kurpfalzbrücke Ost. Das frühere Gegenrichtungsfenster endete planmäßig am 10.12., etwa 07 Uhr; keine technische Freigabe daraus ableiten."
       ],
       "reviewNote": "Originaltext nennt Ende am 12.12. gegen 7 Uhr. Ungefähres Planfenster abgelaufen; keine unabhängig bestätigte Betriebsfreigabe.",
-      "endsAt": "2026-12-12T07:00:00+01:00"
+      "endsAt": "2026-12-12T07:00:00+01:00",
+      "sourceStatus": "ok",
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
     },
     {
       "id": "rnv-feudenheim",
       "operator": "rnv",
       "category": "Baustelle",
       "publicationTime": null,
-      "checkedAt": "2026-12-13T04:05:28.686791+00:00",
+      "checkedAt": "2026-12-26T01:07:15.124960+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-hauptstrasse-feudenheim/",
-      "sourceSha256": "06ca209f1375ceeb6b8698a8d95070c0e8b1dd2099170a350773e30763bc8146",
+      "sourceSha256": "ecb0d9c057cbba0e4c26674783c939e20ec1f8a8aa06816e5bdb5ba16efaca28",
       "geometry": null,
       "gps": false,
       "title": "Feudenheim Linie 2: Sperrung bis voraussichtlich 11.12., 6 Uhr verlängert",
@@ -180,7 +191,10 @@
         "Richtung Feudenheim entfällt Neckarstraße, dafür Halt Feudenheim Kreuz. Ersatzbus Richtung Neckarplatt fährt ungefähr drei Minuten vor der planmäßigen Abfahrt."
       ],
       "reviewNote": "Vollständiger Originaltext erneut geprüft; kuratierte Betriebsangaben unverändert. Kein Wiederaufnahmebeleg aus abgelaufenem Zeitfenster.",
-      "endsAt": "2026-12-11T06:00:00+01:00"
+      "endsAt": "2026-12-11T06:00:00+01:00",
+      "sourceStatus": "ok",
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
     }
-  ]
+  ],
+  "partial": true
 }

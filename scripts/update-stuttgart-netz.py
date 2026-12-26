@@ -1,6 +1,7 @@
 import csv, io, json, zipfile, urllib.request, urllib.parse, datetime, pathlib, collections, time
 from zoneinfo import ZoneInfo
 from gtfs_service_date import active_services, validate_snapshot
+from vvs_route_types import classify_route, MAPPING_VERSION, snapshot_types_current
 def get_once(url,limit):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Karlsruhe-Security-Monitor/1.0 (VVS GTFS)'}),timeout=90) as r:
         if urllib.parse.urlsplit(r.geturl()).scheme!='https': raise ValueError('insecure redirect')
@@ -20,18 +21,11 @@ with zipfile.ZipFile(io.BytesIO(get(url,250000000))) as z:
     def rows(name):
         with z.open(name) as f:
             yield from csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig',newline=''))
-    def kind(r):
-        t=int(r['route_type']); n=r.get('route_short_name','').strip().upper()
-        if t in (0,1,900,901,902,903,904,905,906): return 'tram'
-        if t==3 or 700<=t<=899: return 'bus'
-        if t==2 or 100<=t<=199:
-            return 's' if (n.startswith('S') and n[1:].strip().isdigit()) or t==109 else 'rail'
-        return 'other'
     service_date=datetime.datetime.now(ZoneInfo('Europe/Berlin')).date()
     today=service_date.strftime('%Y%m%d')
     active=active_services(rows,z.namelist(),service_date)
     if not active: raise ValueError('GTFS has no current service date')
-    routes={r['route_id']:{'id':r['route_id'],'name':r.get('route_short_name') or r.get('route_long_name') or r['route_id'],'long':r.get('route_long_name',''),'kind':kind(r)} for r in rows('routes.txt')}
+    routes={r['route_id']:{'id':r['route_id'],'name':r.get('route_short_name') or r.get('route_long_name') or r['route_id'],'long':r.get('route_long_name',''),'kind':classify_route(r),'route_type':int(r['route_type'])} for r in rows('routes.txt')}
     stops=[]
     for s in rows('stops.txt'):
         try: lat,lon=float(s['stop_lat']),float(s['stop_lon'])
@@ -75,8 +69,9 @@ with zipfile.ZipFile(io.BytesIO(get(url,250000000))) as z:
             seen.add(key)
             r=routes[rid]; features.append({'type':'Feature','geometry':{'type':'LineString','coordinates':coords},'properties':{'route_id':rid,'name':r['name'],'kind':r['kind']}})
     if not (routes and stops and features) or len(routes)>10000 or len(stops)>50000 or len(features)>30000: raise ValueError('incomplete or excessive network')
-    data=dict(source='VVS',license='CC BY 4.0',checked_service_date=today,active_service_count=len(active),active_trip_count=active_trip_count,geometry_tolerance_degrees=0.00006,retrieved_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),routes=list(routes.values()),stops=stops,features=features)
+    data=dict(source='VVS',route_type_mapping_version=MAPPING_VERSION,license='CC BY 4.0',checked_service_date=today,active_service_count=len(active),active_trip_count=active_trip_count,geometry_tolerance_degrees=0.00006,retrieved_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),routes=list(routes.values()),stops=stops,features=features)
     validate_snapshot(data)
+    if not snapshot_types_current(data): raise ValueError('inconsistent VVS route-type mapping')
     out=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     print('Snapshot bytes:',len(out.encode()),flush=True)
     if len(out.encode())>30000000: raise ValueError('snapshot exceeds limit after display geometry simplification')

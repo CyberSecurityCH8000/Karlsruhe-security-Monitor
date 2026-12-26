@@ -374,3 +374,14 @@ Commit 04cac620813a928bd4d2681ce28be2369fbebadb ergänzt höchstens drei normale
 ### 26.12.2026 02:07 MEZ — rnv-Originalprüfung (Zwischenstand)
 
 Fünf kuratierte Originale inhaltlich erneut geprüft; M4-Planbeginn auf ca. 00:30 korrigiert. Heidelberg-Weihnachtsmarkt-Original HTTP 404: letzte Bestätigung erhalten, Einzelabruf gestört und Gesamtstand als Archiv gekennzeichnet. Tests für Teilfehler/Offline/Recovery und Service Worker bestanden. Kein Abschluss und keine Änderung der 37 Abnahmestatus. Beleg: `docs/RNV-SOURCE-REVIEW-2026-12-26.md`.
+
+
+### 26.12.2026 ca. 04:04 MEZ — erneute Quellen-/Browserprüfung
+
+- AA-OpenData: tatsächliches Register 200 Länder; österreichischer Detailabruf erfolgreich. Öffentliche UI bestätigt Abruf 04:00:24 MEZ bei originaler Quellenzeit 24.12.2026 11:26:06 MEZ. OpenAPI erneut gelesen; Bedingungsseite direkt HTTP 400, keine Schutzumgehung.
+- Hauptseite im frischen Browser-Tab: Straßenmodus 15 geladene Kacheln; Satellitenmodus 15; Hybridmodus 30 (Bild plus Beschriftung). KVV und VRN zeigen echte aktuelle Serverstände 04:00:04, bei Beobachtung 89 Sekunden alt. Lageansicht navigierbar; vertiefte DOM-/Kachelprüfung dort durch Page.createIsolatedWorld-Timeout blockiert. Keine mobile/Deutschland-Zoom-/Gesamtabnahme daraus ableiten.
+- Warnungsworkflow 51887375702 und Pages 51887431006 erfolgreich; letzter Pages-Abschluss 04:01:21 MEZ. GitHub-CLI-HTTP-Abfrage lieferte 403, verbundener GitHub-Lesezugriff funktionierte. Keine parallelen Wiederanläufe.
+- Baustellenexport weiter Stand 13.12.2026 03:02:26 MEZ. Unabhängige Alternative tatsächlich geprüft: https://api.mobidata-bw.de/datasets/traffic/roadworks/roadworks_geojson.json liefert 498 Features (530899 Bytes), GeoJSON-Geometrien und Original-Gültigkeitsfelder starttime/endtime. Keine allgemeine Quellen-Erstellungszeit im Antwortobjekt. Lizenz laut bestehendem Quellenregister DL-DE BY 2.0. Noch keine Übernahme: erforderlich sind sicherer Adapter, quellenspezifische Prüfstände und Erhalt der fünf übrigen Archive; ein neuer globaler Zeitstempel würde deren Aktualität verfälschen. Sites-Quellzugriff nicht verfügbar. Damit ist eine unabhängige BW-Teilerneuerung technisch belegbar, jedoch nicht integriert/abgenommen.
+- NINA Karlsruhe direkt leer; DWD, GDACS, CERT, Pegel, Versammlungsfeed und Versorgungsseite tatsächlich abgerufen. CISA-Direktabruf dieser Umgebung HTTP 403, Produktionsabruf erfolgreich. Nationale Gzip-Datei dekodiert: Quellenzeit 03:45:16 MEZ, Abruf 03:45:19 MEZ, 71 Meldungen. Bekannte Betreiber-/Linien-/Haltestellen-/GPS-Lücken bleiben.
+
+Keine funktionale Statusaufwertung der 37 Bereiche. Nur neue Prüfnachweise und ausführbare Grundlage für die nächste Baustellenreparatur dokumentiert; keine Reparatur des veralteten Gesamtbestands behauptet.

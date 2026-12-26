@@ -29,6 +29,10 @@ const first=await decode(await request(bwpath+'?online'));
 assert.equal(first.sourceTime,null);assert.ok(first.featureCount>0);
 sandbox.fetch=async()=>new Response('<html>broken</html>');
 assert.deepEqual(await decode(await request(bwpath+'?bad')),first);
+for(const invalid of [{...first,featureCount:0},{...first,retrievedAt:'2020-01-01T00:00:00Z'},{...first,data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:null}]},featureCount:1}]){
+ sandbox.fetch=async()=>new Response(require('node:zlib').gzipSync(JSON.stringify(invalid)));
+ assert.deepEqual(await decode(await request(bwpath+'?invalid')),first,'invalid or older BW response must not replace the valid offline archive');
+}
 sandbox.fetch=async()=>{throw Error('offline')};
 assert.deepEqual(await decode(await request(bwpath+'?offline')),first);
 assert.ok([...stored.keys()].some(k=>k.endsWith('/'+bwpath)));

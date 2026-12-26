@@ -385,3 +385,8 @@ Fünf kuratierte Originale inhaltlich erneut geprüft; M4-Planbeginn auf ca. 00:
 - NINA Karlsruhe direkt leer; DWD, GDACS, CERT, Pegel, Versammlungsfeed und Versorgungsseite tatsächlich abgerufen. CISA-Direktabruf dieser Umgebung HTTP 403, Produktionsabruf erfolgreich. Nationale Gzip-Datei dekodiert: Quellenzeit 03:45:16 MEZ, Abruf 03:45:19 MEZ, 71 Meldungen. Bekannte Betreiber-/Linien-/Haltestellen-/GPS-Lücken bleiben.
 
 Keine funktionale Statusaufwertung der 37 Bereiche. Nur neue Prüfnachweise und ausführbare Grundlage für die nächste Baustellenreparatur dokumentiert; keine Reparatur des veralteten Gesamtbestands behauptet.
+
+
+### 26.12.2026 05:03 MEZ — BW-Adapter implementiert, Produktionsintegration offen
+
+`scripts/refresh_bw_construction.py` und `tests/test_bw_construction.py`: unabhängiger BW-Stagingabruf implementiert; drei Testfälle bestanden und 498 echte Features validiert. Beleg `docs/BW-CONSTRUCTION-ADAPTER-2026-12-26.md`. Keine Aufwertung der 37 Bereiche: Produktionsmerge, zeitlich getrennte Quellenmetadaten und UI-Abnahme noch offen. Öffentlicher Baustellenbestand bleibt veraltet.

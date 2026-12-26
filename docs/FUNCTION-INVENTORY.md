@@ -395,3 +395,8 @@ Keine funktionale Statusaufwertung der 37 Bereiche. Nur neue Prüfnachweise und 
 ### 26.12.2026 06:00 MEZ — unabhängige BW-Publikation eingerichtet, Kartenintegration offen
 
 Vorhandener Verkehrsworkflow aktualisiert künftig `traffic/construction/bw-current.json.gz` aus dem amtlichen BW-Feed. Atomarer Gzip-Export mit echter Abrufzeit; unbekannte Quellen-Erstellungszeit bleibt null. Fehler behalten die letzte gültige Datei und lassen den Workflow Fehler melden; KVV/EMS-Abrufe laufen unabhängig weiter. Vier Tests bestanden, echter Abruf 498 Features. Die sechs bisherigen Archive und ihr Datum bleiben unverändert. Die neue Datei ist noch nicht mit der Kartenanzeige verbunden; keine funktionale Statusaufwertung und keine Fertigmeldung. Code: `scripts/refresh_bw_construction.py`, Tests: `tests/test_bw_construction.py`, Ablauf: `.github/workflows/update-public-reports.yml`.
+
+
+### 26.12.2026 07:02 MEZ — getrennte BW-Kartenanzeige, Zwischenstand
+
+`bw-construction.js` in index.html und lage.html ergänzt; SW-Cache v32. Eigener BW-Abrufstatus, Suche, Original-Gültigkeit, schaltbare amtliche Geometrien (maximal 300), Originaltext sicher als Text. Keine Aktualisierung des alten Gesamtregisterdatums. Ungültiger/älterer Folgeabruf erhält den letzten geprüften Bestand; Offline-/Fehlerzustand als Archiv sichtbar. UI-Test mit echtem 498-Feature-Snapshot bestanden: Layerlimit, Suche, fehlerhafter Refresh, Offline und Recovery. Neues Testskript `tests/test-bw-construction-ui.cjs`. Echte öffentliche Browserabnahme steht noch aus; keine Gesamt-Statusaufwertung.

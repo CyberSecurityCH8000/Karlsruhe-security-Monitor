@@ -20,6 +20,19 @@ mode='bad';assert.equal((await (await request('traffic/rnv-notices.json?v=2')).j
 online=false;assert.equal((await (await request('traffic/rnv-notices.json?offline=1')).json()).updated_at,'2026-12-02T15:00:00Z');
 console.log('PASS rnv notices: allowed public route, malformed/offline retention, original clock');
 online=true;mode='ok';await request('traffic/vrn-ems.json?v=1');assert.ok([...stored.keys()].some(k=>k.endsWith('/traffic/vrn-ems.json')));mode='bad';assert.equal((await (await request('traffic/vrn-ems.json?v=2')).json()).updated_at,'2026-12-02T15:00:00Z');online=false;assert.equal((await (await request('traffic/vrn-ems.json?offline=1')).json()).updated_at,'2026-12-02T15:00:00Z');console.log('PASS EMS offline/malformed response retains original archive clock');
+// Real BW gzip must survive malformed refresh and offline reload without renewed clocks.
+const bw=fs.readFileSync('traffic/construction/bw-current.json.gz');
+online=true;sandbox.fetch=async()=>new Response(bw);
+const bwpath='traffic/construction/bw-current.json.gz';
+const decode=async r=>JSON.parse(require('node:zlib').gunzipSync(Buffer.from(await r.arrayBuffer())));
+const first=await decode(await request(bwpath+'?online'));
+assert.equal(first.sourceTime,null);assert.ok(first.featureCount>0);
+sandbox.fetch=async()=>new Response('<html>broken</html>');
+assert.deepEqual(await decode(await request(bwpath+'?bad')),first);
+sandbox.fetch=async()=>{throw Error('offline')};
+assert.deepEqual(await decode(await request(bwpath+'?offline')),first);
+assert.ok([...stored.keys()].some(k=>k.endsWith('/'+bwpath)));
+console.log('PASS real BW gzip: archived route, malformed/offline retention, original retrievedAt and null sourceTime');
 // The root URL renders index.html. It must not overwrite lage.html offline.
 online=true;mode='ok';
 sandbox.fetch=async req=>{const path=new URL(req.url||req,origin).pathname;return new Response(path.endsWith('/lage.html')?'LAGE':'START',{headers:{'content-type':'text/html'}})};

@@ -400,3 +400,12 @@ Vorhandener Verkehrsworkflow aktualisiert künftig `traffic/construction/bw-curr
 ### 26.12.2026 07:02 MEZ — getrennte BW-Kartenanzeige, Zwischenstand
 
 `bw-construction.js` in index.html und lage.html ergänzt; SW-Cache v32. Eigener BW-Abrufstatus, Suche, Original-Gültigkeit, schaltbare amtliche Geometrien (maximal 300), Originaltext sicher als Text. Keine Aktualisierung des alten Gesamtregisterdatums. Ungültiger/älterer Folgeabruf erhält den letzten geprüften Bestand; Offline-/Fehlerzustand als Archiv sichtbar. UI-Test mit echtem 498-Feature-Snapshot bestanden: Layerlimit, Suche, fehlerhafter Refresh, Offline und Recovery. Neues Testskript `tests/test-bw-construction-ui.cjs`. Echte öffentliche Browserabnahme steht noch aus; keine Gesamt-Statusaufwertung.
+
+
+### 26.12.2026 08:00–08:02 MEZ — öffentliche BW-Desktopabnahme
+
+Neue tatsächliche Browsernachweise für die bereits veröffentlichte Änderung 88abca823e8d611b4f40aadf337f92dbf26dcd48: Beide öffentlichen Ansichten zeigen den getrennten BW-Abruf 07:50:22 MEZ und 498 laufende/angekündigte Abschnitte; Quellen-Erstellungszeit ausdrücklich nicht geliefert. Hauptseite: 15 geladene Straßenkacheln; BW-Schalter erhöht SVG-Pfade 24→324. Suche Karlsruhe begrenzt auf fünf Abschnitte und 29 Gesamtpfade. Lageansicht: 15 geladene Straßenkacheln, Schalter erhöht Pfade 3938→4238. Erster automatischer Checkbox-Klick dort bestätigte keinen Zustandswechsel; nach frischem DOM war Checkbox aus, semantischer Labelklick aktivierte sie erfolgreich. Keine Anwendungs-JavaScriptfehler daraus belegt; keine künstliche Erfolgswertung des ersten Klicks.
+
+Öffentliche Kernprüfung: Sicherheitsstatus 07:35:24 MEZ alle elf Abrufe ok; KVV 07:50:16 MEZ; nationaler Gzip tatsächlich dekodiert, 180 Meldungen, Quellenzeit 07:44:15/Abruf 07:44:45 MEZ. Watchdog-Probes 07:50 alle vier ok, Wiederanlaufsteuerung 07:55 geprüft, KVV/VRN-Servertafeln 07:56–07:57 aktuell. Pages 51911589346 und Verkehrsworkflow 51911542347 erfolgreich. AA-Verzeichnis mit 200 Ländern und österreichischem Detail real erneut gelesen; Originalzeit unverändert, Nutzungsbedingungsseite aktuell nicht lesbar. Keine neue AA-Quellenzeit erfunden.
+
+Das deutschlandweite Baustellenarchiv bleibt Stand 13.12.2026 03:02:26 MEZ; private Sites-Quelle weiterhin nicht verfügbar. BW-Teilabnahme ersetzt weder Gesamtmigration noch mobile/Geräte-/Offline-/Pushabnahme. Alle 37 fachlichen Einstufungen bleiben unverändert. Fällige 08-Uhr-Nachrichtenausgabe als gekürzte Feiertags-Textausgabe bereitgestellt; keine Videoerzeugung, kein Push oder Broadcast.

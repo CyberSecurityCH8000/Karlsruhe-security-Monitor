@@ -1,0 +1,11 @@
+# Stuttgart-Veröffentlichung: begrenzte Konfliktbehandlung, 26.12.2026
+
+Belegter Fehler: Job 160339586144 hatte den neuen VVS-Verkehrstag geprüft, scheiterte danach aber beim Push, weil ein paralleler Datenworkflow main nach dem Pull fortgeschrieben hatte. Der einmalige Wiederanlauf stellte den Snapshot für den 26.12. wieder her. Ein erfolgreicher Tagesabruf allein beseitigte die Veröffentlichungsrace noch nicht.
+
+Änderung: `.github/workflows/stuttgart-netz.yml` versucht höchstens dreimal, den eigenen geprüften Snapshot nach einem normalen Pull/Rebase zu veröffentlichen. Kein Force-Push, keine Leercommits, keine Änderung von Zeitplan, Datenzeiten oder Zugriffsrechten. Ein echter Inhaltskonflikt bricht am Rebase ab; konkurrierende Daten werden nicht automatisch überschrieben. Nach drei zurückgewiesenen Pushs bleibt der Job ausdrücklich fehlgeschlagen.
+
+`tests/test_vvs_publish_retry.py` prüft mit echten temporären lokalen Git-Repositories zwei Fälle: Ein fremder unabhängiger Commit wird genau zwischen Pull und Push eingeschoben; der erste Push scheitert, der zweite bewahrt beide Änderungen und gelingt. Eine konkurrierende Änderung derselben Snapshotdatei bricht dagegen ab und bewahrt die fremde Version. Beide Tests bestanden lokal. Der bestehende VVS-Workflow führt diese Tests künftig vor der Veröffentlichung aus.
+
+Produktionsprüfung nach diesem Codecommit erforderlich: vorhandener Workflow, Pages und tatsächlicher Verkehrstag/Hash. Ein Test ohne laufende Push-Kollision bestätigt nicht, dass die Kollision in Produktion erneut aufgetreten ist.
+
+Weitere tatsächliche Kernprüfung: AA weiterhin 200 vollständige Länderhinweise, öffentlicher Abruf 26.12. 00:50:29 MEZ, jüngste Originaländerung unverändert 24.12. 11:26:06 MEZ. Amtliches Verzeichnis mit 200 IDs und Schweizer Detailtext erneut gelesen. NINA Karlsruhe leer; dies ist keine allgemeine Entwarnung. Nationales Gzip dekodiert: 201 Meldungen, Quelle 00:49:46 / Abruf 00:50:19 MEZ, darunter Frankfurttexte ohne strukturierte Linien-/Haltestellenzuordnung und ohne GPS. Watchdog vier Ziele um 01:00 MEZ ok, Wiederanlaufsteuerung 01:05 fresh_no_dispatch. Keine neue Gesamtfreigabe der 37 Funktionen und keine neue Video-/Pushproduktion.

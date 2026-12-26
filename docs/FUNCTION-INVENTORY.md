@@ -390,3 +390,8 @@ Keine funktionale Statusaufwertung der 37 Bereiche. Nur neue Prüfnachweise und 
 ### 26.12.2026 05:03 MEZ — BW-Adapter implementiert, Produktionsintegration offen
 
 `scripts/refresh_bw_construction.py` und `tests/test_bw_construction.py`: unabhängiger BW-Stagingabruf implementiert; drei Testfälle bestanden und 498 echte Features validiert. Beleg `docs/BW-CONSTRUCTION-ADAPTER-2026-12-26.md`. Keine Aufwertung der 37 Bereiche: Produktionsmerge, zeitlich getrennte Quellenmetadaten und UI-Abnahme noch offen. Öffentlicher Baustellenbestand bleibt veraltet.
+
+
+### 26.12.2026 06:00 MEZ — unabhängige BW-Publikation eingerichtet, Kartenintegration offen
+
+Vorhandener Verkehrsworkflow aktualisiert künftig `traffic/construction/bw-current.json.gz` aus dem amtlichen BW-Feed. Atomarer Gzip-Export mit echter Abrufzeit; unbekannte Quellen-Erstellungszeit bleibt null. Fehler behalten die letzte gültige Datei und lassen den Workflow Fehler melden; KVV/EMS-Abrufe laufen unabhängig weiter. Vier Tests bestanden, echter Abruf 498 Features. Die sechs bisherigen Archive und ihr Datum bleiben unverändert. Die neue Datei ist noch nicht mit der Kartenanzeige verbunden; keine funktionale Statusaufwertung und keine Fertigmeldung. Code: `scripts/refresh_bw_construction.py`, Tests: `tests/test_bw_construction.py`, Ablauf: `.github/workflows/update-public-reports.yml`.

@@ -36,12 +36,18 @@ jobs:
         id: feeds
         continue-on-error: true
         run: python3 scripts/update_public_reports.py
+      - name: BW-Adapter prüfen
+        run: python3 -m unittest discover -s tests -p test_bw_construction.py -v
+      - name: Amtlichen BW-Teilbestand unabhängig aktualisieren
+        id: bw
+        continue-on-error: true
+        run: python3 scripts/refresh_bw_construction.py traffic/construction/bw-current.json.gz
       - name: Daten veröffentlichen
         run: |
-          if ! git diff --quiet -- public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json || [ -n "$(git ls-files --others --exclude-standard public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json)" ]; then
+          if ! git diff --quiet -- public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json traffic/construction/bw-current.json.gz || [ -n "$(git ls-files --others --exclude-standard public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json traffic/construction/bw-current.json.gz)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            for file in public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json; do
+            for file in public-reports.json kvv-notices.json kvv-source-status.json traffic/vrn-ems.json traffic/construction/bw-current.json.gz; do
               if [ -f "$file" ]; then git add -- "$file"; fi
             done
             git commit -m "Update public police and transit reports"
@@ -86,5 +92,5 @@ jobs:
               assert -60 <= age <= 900, 'VRN EMS publication stale/future'
           PY
       - name: Quellenfehler melden
-        if: steps.feeds.outcome == 'failure' || steps.ems.outcome == 'failure'
+        if: steps.feeds.outcome == 'failure' || steps.ems.outcome == 'failure' || steps.bw.outcome == 'failure'
         run: exit 1

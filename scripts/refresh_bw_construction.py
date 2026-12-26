@@ -2,6 +2,7 @@
 import argparse
 import datetime as dt
 import hashlib
+import gzip
 import json
 import math
 from pathlib import Path
@@ -71,6 +72,8 @@ def refresh(output, opener=urllib.request.urlopen):
     result['responseSha256'] = hashlib.sha256(body).hexdigest()
     content = json.dumps(result, ensure_ascii=False, allow_nan=False).encode()
     output = Path(output)
+    if output.suffix == '.gz':
+        content = gzip.compress(content, mtime=0)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as staged:
         tmp = Path(staged.name)

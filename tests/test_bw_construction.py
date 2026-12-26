@@ -1,3 +1,4 @@
+import gzip
 import copy, json, pathlib, sys, tempfile, unittest
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 from refresh_bw_construction import normalize,refresh,URL
@@ -28,4 +29,9 @@ class Tests(unittest.TestCase):
  def test_atomic_success(self):
   with tempfile.TemporaryDirectory() as d:
    p=pathlib.Path(d)/'snapshot.json';refresh(p,lambda *a,**k:Reply(json.dumps(fixture()).encode()));self.assertEqual(json.loads(p.read_bytes())['featureCount'],1)
+ def test_gzip_and_failed_refresh_retains_original(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=pathlib.Path(d)/'snapshot.json.gz';refresh(p,lambda *a,**k:Reply(json.dumps(fixture()).encode()));before=p.read_bytes();self.assertEqual(json.loads(gzip.decompress(before))['featureCount'],1)
+   with self.assertRaises(ValueError):refresh(p,lambda *a,**k:Reply(b'{}'))
+   self.assertEqual(p.read_bytes(),before)
 if __name__=='__main__':unittest.main()

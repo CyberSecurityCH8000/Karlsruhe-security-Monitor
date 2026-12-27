@@ -34,16 +34,26 @@
  for(const [text,url] of [['Datensatz','https://opendata.muenchen.de/dataset/baustellen_4_weeks_opendata'],['Lizenz','https://www.govdata.de/dl-de/by-2-0']]){const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';provenance.append(a,document.createTextNode(' · '))}
  panel.append(el('h2','Straßenbaustellen · München-Teilbestand'),el('p','Unabhängiger amtlicher Abruf für die kommenden vier Wochen: Baustellen vor allem in der Innenstadt und auf Hauptstraßen, sonst teilweise; temporäre Haltverbote stadtweit. Das Sechs-Quellen-Archiv bleibt getrennt und veraltet. Keine GPS-Daten oder vollständige Baustellenabdeckung.'),status,label,search,pastLabel,focus,list,provenance);
  document.getElementById('map').after(panel);
- const layer=L.layerGroup().addTo(map);let data=null,failed=false,busy=false;
+ const layer=L.layerGroup().addTo(map);let data=null,failed=false,busy=false,shownCount=0,viewKey='';
  function planKey(value,end){const [day,time]=value.split(' ');return day.split('.').reverse().join('')+(time?time.replace(':',''):end?'2359':'0000')}
- function render(){
-  layer.clearLayers();list.replaceChildren();if(!data){status.textContent='Münchner Teilbestand nicht verfügbar; keine Entwarnung.';return}
-  const age=Math.max(0,Math.floor((Date.now()-Date.parse(data.retrievedAt))/60000)),archive=failed||navigator.onLine===false||age>=60;
+ function currentView(){
   const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),part=k=>parts.find(p=>p.type===k).value,now=['year','month','day','hour','minute'].map(part).join('');
-  const q=search.value.toLocaleLowerCase('de'),rows=data.records.filter(r=>(past.checked||planKey(r.properties.ende_datum_kombiniert,true)>=now)&&(!q||Object.values(r.properties).filter(v=>typeof v==='string').join(' ').toLocaleLowerCase('de').includes(q)));
-  status.textContent=(archive?'Archivstand · ':'Geprüfter Münchner Abruf · ')+new Date(data.retrievedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Abrufalter '+age+' Min. · '+data.count+' amtliche Datensätze · '+rows.length+' passende Planfenster · Quellen-Erstellungszeit nicht bestätigt.'+(failed?' Aktualisierung fehlgeschlagen; letzter geprüfter Stand bleibt erhalten.':'');
+  const q=search.value.toLocaleLowerCase('de'),rows=data?data.records.filter(r=>(past.checked||planKey(r.properties.ende_datum_kombiniert,true)>=now)&&(!q||Object.values(r.properties).filter(v=>typeof v==='string').join(' ').toLocaleLowerCase('de').includes(q))):[];
+  return {rows,now,key:rows.map(r=>r.contentId+':'+(planKey(r.properties.ende_datum_kombiniert,true)<now?'past':'plan')).join('|')};
+ }
+ function updateStatus(){
+  if(!data){status.textContent='Münchner Teilbestand nicht verfügbar; keine Entwarnung.';return}
+  const age=Math.max(0,Math.floor((Date.now()-Date.parse(data.retrievedAt))/60000)),archive=failed||navigator.onLine===false||age>=60;
+  status.textContent=(archive?'Archivstand · ':'Geprüfter Münchner Abruf · ')+new Date(data.retrievedAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · Abrufalter '+age+' Min. · '+data.count+' amtliche Datensätze · '+shownCount+' passende Planfenster · Quellen-Erstellungszeit nicht bestätigt.'+(failed?' Aktualisierung fehlgeschlagen; letzter geprüfter Stand bleibt erhalten.':'');
+ }
+ function clockTick(){const view=currentView();if(view.key!==viewKey)render(view);else updateStatus()}
+ function render(view=currentView()){
+  const opened=new Set([...list.querySelectorAll('details[open]')].map(n=>n.dataset.recordKey));
+  layer.clearLayers();list.replaceChildren();if(!data){updateStatus();return}
+  const {rows,now}=view;viewKey=view.key;shownCount=rows.length;updateStatus();const occurrences=new Map();
   for(const r of rows.slice(0,20)){
    const p=r.properties,detail=el('details'),ended=planKey(p.ende_datum_kombiniert,true)<now;
+   const occurrence=occurrences.get(r.contentId)||0;occurrences.set(r.contentId,occurrence+1);detail.dataset.recordKey=r.contentId+':'+occurrence;detail.open=opened.has(detail.dataset.recordKey);
    detail.append(el('summary',(ended?'Vergangenes Planfenster · ':'')+(p.strasse_hausnr||'Straße nicht angegeben')+' · '+p.art),el('p','Original-Planfenster: '+p.beginn_datum_kombiniert+' – '+p.ende_datum_kombiniert+' · lokale Angaben ohne ergänzte Uhrzeit oder Zeitzone.'));
    for(const [key,title] of [['beschreibung','Beschreibung'],['beeintraechtigung','Beeinträchtigung'],['betroffene_bereiche','Betroffene Bereiche'],['weitere_info','Weitere Originalangaben'],['kontakt_oeffentlich','Öffentlicher Kontakt']])if(p[key])detail.append(el('p',title+': '+p[key]));
    list.append(detail);
@@ -58,10 +68,11 @@
    if(!r.ok||!window.DecompressionStream)throw Error('Münchner Abruf');
    const d=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
    if(!validateMunich(d)||data&&Date.parse(d.retrievedAt)<Date.parse(data.retrievedAt))throw Error('Münchner Inhalt');
-   data=d;failed=r.headers?.get('X-SOC-Archive')==='1';
-  }catch{failed=true}finally{clearTimeout(timer);busy=false;render()}
+   const changed=!data||data.contentSha256!==d.contentSha256;data=d;failed=r.headers?.get('X-SOC-Archive')==='1';if(changed)render();else clockTick();
+  }catch{failed=true;clockTick()}finally{clearTimeout(timer);busy=false}
  }
- toggle.onchange=render;past.onchange=render;search.oninput=render;refresh();
+ toggle.onchange=()=>render();past.onchange=()=>render();search.oninput=()=>render();refresh();
  setInterval(()=>{if(!document.hidden)refresh()},300000);
- addEventListener('offline',()=>{failed=true;render()});addEventListener('online',refresh);
+ setInterval(clockTick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)clockTick()});
+ addEventListener('offline',()=>{failed=true;clockTick()});addEventListener('online',refresh);
 })();

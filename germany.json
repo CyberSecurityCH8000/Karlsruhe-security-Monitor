@@ -2,15 +2,6 @@
   "warnings": [
     {
       "district": "108326000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Schwarzwald-Baar-Kreis",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
-    },
-    {
-      "district": "108326000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Schwarzwald-Baar-Kreis",
       "level": 2,
@@ -28,13 +19,31 @@
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus westlicher, später aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen um 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "913073001",
+      "district": "112073000",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Vorpommern-Rügen - Binnenland",
+      "region": "Kreis Uckermark",
+      "level": 2,
+      "start": 1798357500000,
+      "end": 1798365600000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf."
+    },
+    {
+      "district": "913073002",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Vorpommern-Rügen - Küste",
       "level": 2,
       "start": 1798340400000,
-      "end": 1798362000000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf."
+      "end": 1798365600000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
+      "district": "913073002",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Vorpommern-Rügen - Küste",
+      "level": 2,
+      "start": 1798365600000,
+      "end": 1798412400000,
+      "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus westlicher, später aus südwestlicher Richtung auf."
     },
     {
       "district": "901054002",
@@ -46,33 +55,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus westlicher, später aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen um 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "913073002",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Vorpommern-Rügen - Küste",
-      "level": 2,
-      "start": 1798340400000,
-      "end": 1798365600000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
-      "district": "913073002",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Vorpommern-Rügen - Küste",
-      "level": 2,
-      "start": 1798365600000,
-      "end": 1798412400000,
-      "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus westlicher, später aus südwestlicher Richtung auf."
-    },
-    {
-      "district": "112073000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Uckermark",
-      "level": 2,
-      "start": 1798357500000,
-      "end": 1798365600000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf."
-    },
-    {
       "district": "913073003",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Kreis Vorpommern-Rügen - Insel Rügen",
@@ -101,24 +83,6 @@
     },
     {
       "district": "109173000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Bad Tölz-Wolfratshausen",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109173000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Bad Tölz-Wolfratshausen",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
-      "district": "109173000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Bad Tölz-Wolfratshausen",
       "level": 2,
@@ -137,39 +101,12 @@
     },
     {
       "district": "109189000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Traunstein",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109189000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Traunstein",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
-      "district": "109189000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Traunstein",
       "level": 2,
       "start": 1798362000000,
       "end": 1798390800000,
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "109776000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Lindau (Bodensee)",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
     },
     {
       "district": "109776000",
@@ -179,24 +116,6 @@
       "start": 1798354800000,
       "end": 1798405200000,
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "109776000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Lindau (Bodensee)",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
-      "district": "108315000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Breisgau-Hochschwarzwald und Stadt Freiburg",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
     },
     {
       "district": "108315000",
@@ -224,15 +143,6 @@
       "start": 1798352700000,
       "end": null,
       "description": "West bis Südwest 6 bis 7, dabei Böen von 9 Beaufort."
-    },
-    {
-      "district": "108316000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Emmendingen",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
     },
     {
       "district": "108316000",
@@ -299,15 +209,6 @@
     },
     {
       "district": "108337000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Waldshut",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
-    },
-    {
-      "district": "108337000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Waldshut",
       "level": 2,
@@ -341,24 +242,6 @@
       "start": 1798333200000,
       "end": 1798369200000,
       "description": "Es treten oberhalb 1500 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) aus westlicher Richtung auf."
-    },
-    {
-      "district": "109172000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Berchtesgadener Land",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109172000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Berchtesgadener Land",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
     },
     {
       "district": "109172000",
@@ -398,30 +281,12 @@
     },
     {
       "district": "109780000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Oberallgäu",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109780000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Oberallgäu",
       "level": 2,
       "start": 1798354800000,
       "end": 1798405200000,
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "109780000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Oberallgäu",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
     },
     {
       "district": "903462002",
@@ -452,24 +317,6 @@
     },
     {
       "district": "909187999",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis und Stadt Rosenheim",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "909187999",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis und Stadt Rosenheim",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
-      "district": "909187999",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis und Stadt Rosenheim",
       "level": 2,
@@ -497,48 +344,12 @@
     },
     {
       "district": "109182000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Miesbach",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109182000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Miesbach",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
-      "district": "109182000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Miesbach",
       "level": 2,
       "start": 1798362000000,
       "end": 1798390800000,
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "109763000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Stadt Kempten (Allgäu)",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109763000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Stadt Kempten (Allgäu)",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
     },
     {
       "district": "109278000",
@@ -596,39 +407,12 @@
     },
     {
       "district": "109187000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis und Stadt Rosenheim",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109187000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis und Stadt Rosenheim",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
-      "district": "109187000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis und Stadt Rosenheim",
       "level": 2,
       "start": 1798362000000,
       "end": 1798390800000,
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "108237000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Freudenstadt",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
     },
     {
       "district": "108237000",
@@ -647,15 +431,6 @@
       "start": 1798347600000,
       "end": 1798390800000,
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus westlicher, später aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen um 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden."
-    },
-    {
-      "district": "108317000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Ortenaukreis",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
     },
     {
       "district": "108317000",
@@ -683,15 +458,6 @@
       "start": 1798365600000,
       "end": 1798398000000,
       "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus westlicher, später aus südwestlicher Richtung auf."
-    },
-    {
-      "district": "915085002",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Harz - Bergland (Oberharz)",
-      "level": 2,
-      "start": 1798304400000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 600 m Windböen mit Geschwindigkeiten um 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen um 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
       "district": "109272000",
@@ -794,24 +560,6 @@
     },
     {
       "district": "109180000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Garmisch-Partenkirchen",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109180000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Garmisch-Partenkirchen",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
-      "district": "109180000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Garmisch-Partenkirchen",
       "level": 2,
@@ -830,15 +578,6 @@
     },
     {
       "district": "109777000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Ostallgäu",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109777000",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Ostallgäu",
       "level": 2,
@@ -847,15 +586,6 @@
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
     },
     {
-      "district": "109777000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Ostallgäu",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
-    },
-    {
       "district": "109276000",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Regen",
@@ -890,42 +620,6 @@
       "start": 1798354800000,
       "end": 1798376400000,
       "description": "Es besteht oberhalb 1000 m Glättegefahr."
-    },
-    {
-      "district": "913072001",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Rostock - Binnenland Nord",
-      "level": 2,
-      "start": 1798340400000,
-      "end": 1798362000000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf."
-    },
-    {
-      "district": "913072003",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Rostock - Binnenland Süd",
-      "level": 2,
-      "start": 1798340400000,
-      "end": 1798362000000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf."
-    },
-    {
-      "district": "109190000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Weilheim-Schongau",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es besteht vereinzelt Glättegefahr."
-    },
-    {
-      "district": "109190000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Weilheim-Schongau",
-      "level": 2,
-      "start": 1798311600000,
-      "end": 1798362000000,
-      "description": "Es tritt leichter Frost bis -2 °C auf. In Tal- und Muldenlagen sinken die Temperaturen auf Werte bis -4 °C."
     },
     {
       "district": "109190000",
@@ -935,15 +629,6 @@
       "start": 1798362000000,
       "end": 1798390800000,
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "108336000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Lörrach",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
     },
     {
       "district": "108336000",
@@ -992,15 +677,6 @@
     },
     {
       "district": "908315999",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Breisgau-Hochschwarzwald und Stadt Freiburg",
-      "level": 3,
-      "start": 1798318800000,
-      "end": 1798362000000,
-      "description": "Es treten oberhalb 1000 m Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
-    },
-    {
-      "district": "908315999",
       "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
       "region": "Kreis Breisgau-Hochschwarzwald und Stadt Freiburg",
       "level": 2,
@@ -1009,9 +685,9 @@
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
     }
   ],
-  "sourceTime": 1798361490000,
+  "sourceTime": 1798362575000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-27T08:55:39.578113+00:00",
-  "retrievedAt": "2026-12-27T08:55:39.578113+00:00",
+  "updated_at": "2026-12-27T09:10:28.005300+00:00",
+  "retrievedAt": "2026-12-27T09:10:28.005300+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

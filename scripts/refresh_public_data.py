@@ -147,6 +147,12 @@ def refresh_one(kind):
   elif kind=='utility-publications':
    from utility_publications import enrich_recent
    data=enrich_recent(parse(kind,fetch(url)),fetch)
+  elif kind=='demonstrations':
+   from assembly_calendar import collect as collect_calendar
+   try:previous=json.loads((ROOT/name).read_text()).get('calendar')
+   except (ValueError,OSError):previous=None
+   data=parse(kind,fetch(url))
+   data['calendar']=collect_calendar(fetch,previous)
   elif kind=='travel':
    try:data=parse(kind,fetch(url))
    except (SourceVerificationRequired,urllib.error.URLError,TimeoutError,ValueError,ET.ParseError) as rss_error:

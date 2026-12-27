@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-27T02:13:12.207343+00:00",
-  "coverage": "Manuell gegen rnv-Originale geprüfte Bau-, Umleitungs- und Fahrplanhinweise im Rhein-Neckar-Raum. Unvollständige Betreiberabdeckung, keine Live-Ortung. Automatischer Inhaltsvergleich aktuell gültiger kuratierter Hinweise; neue Links der ersten Betreiber-Indexseite bleiben separat ungeprüft. Alte Planfenster bleiben Archiv.",
+  "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+  "coverage": "Kuratierte sachliche Hinweise aus den bei der Prüfung erreichten rnv-Betreiberlistenseiten und separat markierte alte Planfenster. Automatischer Hauptinhalt-/Linienvergleich, keine vollständige Betriebs- oder Betreiberabdeckung, keine Live-Ortung. Nicht veröffentlichte Quellenzeiten bleiben unbekannt.",
   "license": "Eigene sachliche Zusammenfassung; Rechte der Originalveröffentlichungen bei rnv.",
   "items": [
     {
@@ -9,7 +9,7 @@
       "operator": "rnv",
       "category": "Geplanter Feiertagsfahrplan",
       "publicationTime": null,
-      "checkedAt": "2026-12-27T02:13:12.207343+00:00",
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-hd/",
       "sourceSha256": "38029bd40f46d7d6c8a69a48e0b68e36dd985a09b6526e3c7f792d276df4881f",
       "geometry": null,
@@ -37,15 +37,16 @@
       ],
       "reviewNote": "Original am 26.12. erneut inhaltlich geprüft; M4-Beginn auf etwa 00:30 Uhr korrigiert. Veröffentlichte Planung, keine Echtzeitprognose.",
       "sourceStatus": "ok",
-      "sourceCheckedAt": "2026-12-27T02:13:12.207343+00:00",
-      "originalMainSha256": "e14922eff8f54bde1869bc027ccd7ac1ec8c68b7746e134f95617cd469d72c26"
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "originalMainSha256": "e14922eff8f54bde1869bc027ccd7ac1ec8c68b7746e134f95617cd469d72c26",
+      "originalFingerprintVersion": 2
     },
     {
       "id": "rnv-feiertage-2026-ma",
       "operator": "rnv",
       "category": "Geplanter Feiertagsfahrplan",
       "publicationTime": null,
-      "checkedAt": "2026-12-27T02:13:12.207343+00:00",
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-ma-und-lu-1/",
       "sourceSha256": "2395ddc77065a3a385e7a9bfb778a9e3bef3bacbcc590e84f910e0ba6bbe7f12",
       "geometry": null,
@@ -68,8 +69,9 @@
       ],
       "reviewNote": "Veröffentlichte Planung des Betreibers; keine Echtzeitprognose.",
       "sourceStatus": "ok",
-      "sourceCheckedAt": "2026-12-27T02:13:12.207343+00:00",
-      "originalMainSha256": "c0b7dfb4aeaa5f7a94c0c07620c9111fd19b52d2b62c1e9e0d0f54afda719c33"
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "originalMainSha256": "c0b7dfb4aeaa5f7a94c0c07620c9111fd19b52d2b62c1e9e0d0f54afda719c33",
+      "originalFingerprintVersion": 2
     },
     {
       "id": "rnv-heidelberg-weihnachtsmaerkte-2026",
@@ -199,18 +201,269 @@
       "sourceStatus": "ok",
       "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00",
       "originalMainSha256": "26dc287b14fa20fccf52008b1b7c359bf5f65bfccd0278a3b9729e6abbadd379"
+    },
+    {
+      "id": "rnv-anpassung-von-fahrzeiten-im-heidelberger-verkehrsgebiet",
+      "title": "Heidelberg: Fahrplananpassungen ab 1. und 11. Januar 2027",
+      "lines": [
+        "34",
+        "37",
+        "38"
+      ],
+      "validFrom": "2027-01-01",
+      "validThrough": null,
+      "period": "Ab 01.01.2027; Linie 38 abweichend erst ab 11.01.2027. Bis auf Weiteres, kein Enddatum veröffentlicht.",
+      "details": [
+        "Für die Buslinien 34 und 37 sind ab 1. Januar angepasste Fahrzeiten angekündigt. Die Maßnahmen sollen die Betriebsstabilität verbessern.",
+        "Linie 38 folgt ab 11. Januar; angekündigt ist dann ein ganztägiger 30-Minuten-Takt auf dem gesamten Linienweg. Konkrete Abfahrtsminuten müssen in der Originalauskunft geprüft werden."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/anpassung-von-fahrzeiten-im-heidelberger-verkehrsgebiet/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "ba6ffbfa326732f844eb69763af33a202c83b275c8f5439f0f7a1cd8bcface67",
+      "validityKind": "open-ended"
+    },
+    {
+      "id": "rnv-bauarbeiten-in-der-eppelheimer-strasse",
+      "title": "Heidelberg Eppelheimer Straße: Umleitung der M2",
+      "lines": [
+        "M2"
+      ],
+      "validFrom": "2026-11-09",
+      "validThrough": "2027-03-27",
+      "period": "09.11.2026 etwa 06 Uhr bis 27.03.2027 etwa 03 Uhr; angekündigtes Bauzeitfenster.",
+      "details": [
+        "Richtung Wieblingen wird die M2 zwischen Agnesistraße und Jakobsgasse umgeleitet.",
+        "Henkel-Teroson-Straße, Marktstraße und Kranichweg/Stotz werden nicht bedient. Ersatzweise hält der Bus an Bauhaus, Im Wellengewann, Hans-Bunte-Straße und Kurpfalzring Süd."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/bauarbeiten-in-der-eppelheimer-strasse/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "a2c33d4421c391523c7f5e905ffee84ea02ffb090473e55217e702aaa40a486b",
+      "endsAt": "2027-03-27T03:00:00+01:00"
+    },
+    {
+      "id": "rnv-sperrung-der-rheinstrasse-und-der-john-zenger-strasse",
+      "title": "Heidelberg: Rheinstraße und John-Zenger-Straße gesperrt",
+      "lines": [
+        "29",
+        "M3"
+      ],
+      "validFrom": "2026-10-05",
+      "validThrough": "2028-04-01",
+      "period": "05.10.2026 bis voraussichtlich 01.04.2028; keine Anfangs-/Enduhrzeit veröffentlicht.",
+      "details": [
+        "Die 29 wird beidseitig zwischen Berthold-Mogel-Straße und Rohrbach Markt umgeleitet. Mark-Twain-Center, Marlene-Dietrich-Platz und Sickingenplatz entfallen; Saarstraße wird zusätzlich bedient.",
+        "Die M3 fährt beidseitig zwischen Berthold-Mogel-Straße und Marlene-Dietrich-Platz abweichend: Mark-Twain-Center entfällt, Saarstraße kommt hinzu. Am Marlene-Dietrich-Platz erfolgen beide Richtungsabfahrten vom selben Steig.",
+        "Zum Karlstorbahnhof verweist rnv auf Saarstraße mit der 29 und Marlene-Dietrich-Platz mit der M3."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-rheinstrasse-und-der-john-zenger-strasse/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "e0de863b90ac900ffc033126e88824080ecaa849009f75bc047e7700fe7f11b2"
+    },
+    {
+      "id": "rnv-sperrung-der-rohrlachstrasse",
+      "title": "Ludwigshafen Rohrlachstraße: Umleitung der Busse 70, 78 und 80",
+      "lines": [
+        "70",
+        "78",
+        "80"
+      ],
+      "validFrom": "2026-10-05",
+      "validThrough": "2027-12-31",
+      "period": "05.10.2026 bis voraussichtlich 31.12.2027; keine genaue Enduhrzeit veröffentlicht.",
+      "details": [
+        "Die Sperrung betrifft die Fahrtrichtung Goerdelerplatz. Richtung Adolf-Kolping-Straße beziehungsweise BASF Süd verläuft die Umleitung zwischen Marienkirche und Feierabendhaus.",
+        "Apostelkirche und Goerdelerplatz entfallen. Zusätzlich bedient werden Heinrich-Ries-Halle, LU Klinikum und Ebertpark/Fichtestraße.",
+        "Marienkirche wird in dieser Richtung abweichend an Steig F in der Bürgermeister-Grünzweig-Straße bedient."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-rohrlachstrasse/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "11a9c2d6bfbbc9ced34ccdfb9534e829d173714149a44c157350c117ae624825"
+    },
+    {
+      "id": "rnv-sperrung-des-londoner-rings",
+      "title": "Ludwigshafen Londoner Ring: verkürzter Buslinienweg",
+      "lines": [
+        "87",
+        "97"
+      ],
+      "validFrom": "2026-10-26",
+      "validThrough": "2028-04-30",
+      "period": "26.10.2026 bis voraussichtlich 30.04.2028; abschnittsweise Bauarbeiten.",
+      "details": [
+        "rnv nennt die Buslinien 87 und 97. Der verkürzte Weg liegt zwischen Oppau Fritz-Haber-Straße (BASF Tor 12+13) und Pfingstweide Zentrum.",
+        "Prager Straße und Londoner Ring werden nicht bedient. Das Original nennt keine genaueren abschnittsbezogenen Uhrzeiten oder Ersatzhaltestellen."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-des-londoner-rings/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "bc0ac36e3d6af1f768ba10cb9dda791714b0601588d5841a25ee2cc72af3e83e"
+    },
+    {
+      "id": "rnv-umleitung-der-linie-28a-in-rohrbach",
+      "title": "Heidelberg Rohrbach: Umleitung 28A verlängert",
+      "lines": [
+        "28A"
+      ],
+      "validFrom": "2026-10-26",
+      "validThrough": "2027-06-30",
+      "period": "26.10.2026 bis einschließlich 30.06.2027; zuvor bis 31.12.2026 angekündigt.",
+      "details": [
+        "Ein Bauvorhaben sperrt die Lindenstraße für die Durchfahrt. Die 28A wird nur Richtung Hasenleiser zwischen Rohrbach Markt und Quartier am Turm umgeleitet.",
+        "Fabrikstraße entfällt in dieser Richtung. Die Gegenrichtung ist laut rnv nicht betroffen."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/umleitung-der-linie-28a-in-rohrbach/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "cfb5b8861527c376581a772724f676b47d8bf0207dfee4a327ed9d26326734af"
+    },
+    {
+      "id": "rnv-umleitung-der-linie-62-im-stadtteil-jungbusch",
+      "title": "Mannheim Jungbusch: Linie 62 Richtung Kurpfalzbrücke umgeleitet",
+      "lines": [
+        "62"
+      ],
+      "validFrom": "2026-09-28",
+      "validThrough": "2027-01-10",
+      "period": "28.09.2026 bis 10.01.2027 laut Originalkopf; genaue Uhrzeiten nicht veröffentlicht.",
+      "details": [
+        "Brückenarbeiten führen zu einem abweichenden Weg zwischen Landzungenstraße und Am Salzkai, ausschließlich in Fahrtrichtung Kurpfalzbrücke.",
+        "Verbindungskanal, Handelshafen/Jungbusch Bf, Akademiestraße und Teufelsbrücke entfallen. Für Popakademie wird der Ersatzhalt in der Neckarvorlandstraße bedient."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/umleitung-der-linie-62-im-stadtteil-jungbusch/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "e6bfc9589f57f5fbb8364833be6032d5a90bd6beab31ebca83fad07bf3f2ab4d"
+    },
+    {
+      "id": "rnv-sperrung-des-nordbrueckenkopfes",
+      "title": "Ludwigshafen Nordbrückenkopf: geänderte Buswege bis auf Weiteres",
+      "lines": [
+        "75",
+        "76",
+        "95"
+      ],
+      "validFrom": "2026-08-01",
+      "validThrough": null,
+      "period": "Ab 01.08.2026 bis auf Weiteres; kein bestätigtes Enddatum.",
+      "details": [
+        "Die Kraftverkehrssperre am Knoten B44/Kurt-Schumacher-Brücke betrifft Buswege. Laut rnv bleiben die darunter verkehrenden Bahnlinien 6/6A, 12 und S44 davon unberührt.",
+        "75 Richtung Berliner Platz fährt zwischen LU Hauptbahnhof und Berliner Platz über Pasadenaallee, LU Rathaus (Steig C, Jaegerstraße) und Rhein-Galerie. Bürgermeister-Kutterer-Straße, Pfalzbau (Wilhelm-Hack-Museum) und Kaiser-Wilhelm-Straße entfallen.",
+        "76 Richtung Berliner Platz sowie 95 Richtung Berliner Platz bedienen LU Rathaus (Steig C) und Rhein-Galerie zwischen LU Hochschule beziehungsweise Valentin-Bauer-Siedlung Süd und Berliner Platz.",
+        "76 Richtung Maudach Kleestraße fährt zwischen Berliner Platz und Valentin-Bauer-Siedlung Süd über Walzmühle, Rhein-Galerie und LU Rathaus (Steig D). Kaiser-Wilhelm-Straße, Pfalzbau und Bürgermeister-Kutterer-Straße entfallen."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-des-nordbrueckenkopfes/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "6ed83e58fda1bad2c5bc47aa34687d1211b32aafbd13636d7442449cd8ffaec0",
+      "validityKind": "open-ended"
+    },
+    {
+      "id": "rnv-sperrung-des-graimbergwegs",
+      "title": "Heidelberg Graimbergweg: Linie 30 mit fahrzeugabhängiger Umleitung",
+      "lines": [
+        "30"
+      ],
+      "validFrom": "2026-06-17",
+      "validThrough": "2027-01-11",
+      "period": "17.06.2026 bis voraussichtlich 11.01.2027; genaue Enduhrzeit nicht veröffentlicht.",
+      "details": [
+        "Richtung Schlierbach HITS hängt der Umleitungsweg vom Fahrzeugtyp ab. Ob Kleinbus oder Standardbus fährt, steht im Aushangfahrplan.",
+        "Kleinbusse fahren zwischen Schloss und S-Bf Altstadt abweichend; Peterskirche entfällt.",
+        "Standardbusse werden zwischen MPIA und Peterskirche umgeleitet und bedienen Sternwarte, Molkenkur und Schloss nicht."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-des-graimbergwegs/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "eb4b376d320efb4fb4ff9902de33774aaa52929b84101805e41c5cef83fb1060"
+    },
+    {
+      "id": "rnv-sperrung-der-montpellierbruecke",
+      "title": "Heidelberg Montpellierbrücke: Endtermin im Original widersprüchlich",
+      "lines": [
+        "22",
+        "26"
+      ],
+      "validFrom": "2025-07-28",
+      "validThrough": null,
+      "period": "Seit 28.07.2025; Kopf nennt 28.02.2027, Fließtext voraussichtlich Mitte Februar 2027. Ende unbestätigt.",
+      "details": [
+        "Für die 22 gilt im Original seit 14.09.2026 ein abweichender Weg zwischen Bismarckplatz und Gadamerplatz in beiden Richtungen. Seegarten, Stadtbücherei, Ringstraße, Montpellierbrücke und HD Hauptbahnhof Süd entfallen.",
+        "Zusätzliche Halte sind Altes Hallenbad, Campus Bergheim, Volhshochschule (Schreibweise im Original), Betriebshof und Czernybrücke. Am Gadamerplatz nennt rnv Steig C Richtung Bismarckplatz und Steig D Richtung Eppelheim Kirchheimer Straße.",
+        "Für die 26 nennt der Text abweichende Steige C Richtung Bismarckplatz und D Richtung Kirchheim Friedhof am Gadamerplatz; eine getrennte Gültigkeit ist nicht angegeben.",
+        "Die im selben Original beschriebenen Umleitungen der 33 gelten ausdrücklich nur bis 13.09.2026. Sie sind ein vergangenes Planfenster und werden hier nicht als aktuelle Umleitung bestätigt.",
+        "Wegen des Widerspruchs zwischen Kopf und Fließtext wird kein exakter Endtag abgeleitet. Originalauskunft für die konkrete Fahrt prüfen."
+      ],
+      "checkedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+      "sourceStatus": "ok",
+      "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-montpellierbruecke/",
+      "geometry": null,
+      "gps": false,
+      "sourceTime": null,
+      "originalFingerprintVersion": 2,
+      "originalMainSha256": "4ac8ade49d20cb708d56df3e1b2d6c208fb4595836752d950176b25667b703ea",
+      "validityKind": "end-unconfirmed",
+      "historicalLines": [
+        "33"
+      ]
     }
   ],
   "partial": true,
-  "unreviewedSourceUrls": [
-    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/anpassung-von-fahrzeiten-im-heidelberger-verkehrsgebiet/",
-    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/bauarbeiten-in-der-eppelheimer-strasse/",
-    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-rheinstrasse-und-der-john-zenger-strasse/",
-    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-rohrlachstrasse/",
-    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-des-londoner-rings/",
-    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/umleitung-der-linie-28a-in-rohrbach/",
-    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/umleitung-der-linie-62-im-stadtteil-jungbusch/"
+  "unreviewedSourceUrls": [],
+  "indexCheckedAt": "2026-12-27T03:06:40.676026+00:00",
+  "indexPageUrls": [
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/",
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/seite/2/"
   ],
-  "indexCheckedAt": "2026-12-27T02:13:12.207343+00:00",
-  "lastAttemptAt": "2026-12-27T02:13:12.207343+00:00"
+  "indexNoticeCount": 12,
+  "lastAttemptAt": "2026-12-27T03:06:40.676026+00:00"
 }

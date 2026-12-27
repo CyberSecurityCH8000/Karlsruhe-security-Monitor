@@ -31,6 +31,9 @@ class MainText(HTMLParser):
             self.active = True
         if self.active and tag in ('script', 'style'):
             self.skip += 1
+        if self.active and not self.skip and tag == 'rnv-line':
+            # rnv renders semantic line labels in an attribute, not a text node.
+            self.parts.append('[rnv-line:' + dict(attrs).get('text', '') + ']')
 
     def handle_endtag(self, tag):
         if self.active and tag in ('script', 'style'):
@@ -75,11 +78,15 @@ class SourceLinks(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.links = set()
+        self.pages = set()
 
     def handle_starttag(self, tag, attrs):
         if tag != 'a':
             return
         url = urljoin(INDEX, dict(attrs).get('href', ''))
+        if allowed(url) and re.fullmatch(r'/fahrtinfo/verkehrsmeldungen/seite/[1-9][0-9]*/', urlsplit(url).path) and not urlsplit(url).query and not urlsplit(url).fragment:
+            self.pages.add(url)
+            return
         if (allowed(url) and url.rstrip('/') != INDEX.rstrip('/')
                 and '/seite/' not in url and not urlsplit(url).query
                 and not urlsplit(url).fragment):
@@ -111,15 +118,21 @@ def revalidate(previous, fetcher=fetch, now=None):
         if not allowed(url) or url in known:
             raise ValueError('Invalid/duplicate source URL')
         known.add(url)
-        end = dt.datetime.combine(dt.date.fromisoformat(item['validThrough'])
-                                  + dt.timedelta(days=1), dt.time(), ZoneInfo('Europe/Berlin'))
-        if now >= end:
+        if item['validThrough'] is None:
+            if item.get('validityKind') not in ('open-ended', 'end-unconfirmed'):
+                raise ValueError('Unexplained missing validity end')
+            dt.date.fromisoformat(item['validFrom'])
+            end = None
+        else:
+            end = dt.datetime.combine(dt.date.fromisoformat(item['validThrough'])
+                                      + dt.timedelta(days=1), dt.time(), ZoneInfo('Europe/Berlin'))
+        if end is not None and now >= end:
             # Past windows and confirmed removed pages stay archival; no retry loop.
             continue
         item['sourceCheckedAt'] = stamp
         try:
             expected = item.get('originalMainSha256', '')
-            if not re.fullmatch('[a-f0-9]{64}', expected):
+            if item.get('originalFingerprintVersion') != 2 or not re.fullmatch('[a-f0-9]{64}', expected):
                 raise ValueError('Original baseline requires editorial verification')
             actual = fingerprint(fetcher(url))
             if actual != expected:
@@ -132,11 +145,21 @@ def revalidate(previous, fetcher=fetch, now=None):
             item['sourceError'] = str(error)[:500]
             errors.append(item['id'])
     try:
-        links = SourceLinks()
-        links.feed(fetcher(INDEX))
-        if not links.links:
-            raise ValueError('Original index contains no notice links')
-        data['unreviewedSourceUrls'] = sorted(links.links - known)
+        pending, seen, discovered = [INDEX], set(), set()
+        while pending:
+            if len(seen) >= 5:
+                raise ValueError('Original index exceeds five-page validation bound')
+            page = pending.pop(0)
+            seen.add(page)
+            links = SourceLinks()
+            links.feed(fetcher(page))
+            if not links.links:
+                raise ValueError('Original index contains no notice links')
+            discovered.update(links.links)
+            pending.extend(sorted(links.pages - seen - set(pending)))
+        data['unreviewedSourceUrls'] = sorted(discovered - known)
+        data['indexPageUrls'] = sorted(seen)
+        data['indexNoticeCount'] = len(discovered)
         data['indexCheckedAt'] = stamp
         data.pop('indexError', None)
     except Exception as error:
@@ -159,7 +182,7 @@ def main(path):
         os.replace(temporary, path)
     print('rnv curated sources:', 'checked' if changed else 'not due',
           'errors:', ','.join(errors) or 'none',
-          'unreviewed first-index-page links:', len(result.get('unreviewedSourceUrls', [])))
+          'unreviewed index links:', len(result.get('unreviewedSourceUrls', [])))
     return bool(errors)
 
 

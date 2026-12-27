@@ -32,20 +32,29 @@ const noticeStatus=el('p','Geprüfte Bauhinweise werden geladen …');noticeStat
 const noticeList=el('div');notices.append(noticeLabel,noticeStatus,noticeList);panel.append(notices);
 let noticeData=null,noticeFailed=false,noticeBusy=false;
 const noticeKey='soc-rnv-notices-v1';
+function noticeDay(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const day=Date.parse(value+'T00:00:00Z');return Number.isFinite(day)&&new Date(day).toISOString().slice(0,10)===value;
+}
+function noticeUnknownEnd(x){
+ return x.validThrough===null&&['open-ended','end-unconfirmed'].includes(x.validityKind)&&noticeDay(x.validFrom)&&(x.endsAt===undefined||x.endsAt===null);
+}
 function noticeEnd(x){
+ if(x.validThrough===null)return noticeUnknownEnd(x)?null:NaN;
  if(x.endsAt===undefined||x.endsAt===null)return null;
  if(typeof x.endsAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(x.endsAt))return NaN;
  const end=Date.parse(x.endsAt);
  return Number.isFinite(end)&&x.endsAt.slice(0,10)===x.validThrough&&new Date(end).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})===x.validThrough?end:NaN;
 }
 function noticeWindowPast(x,now=Date.now()){
+ if(noticeUnknownEnd(x))return false;
  const end=noticeEnd(x);return end===null?new Date(now).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})>x.validThrough:Number.isFinite(end)&&now>=end;
 }
 function validNotices(d){
  if(d?.schemaVersion!==1||!Number.isFinite(Date.parse(d.checkedAt))||Date.parse(d.checkedAt)>Date.now()+60000||!Array.isArray(d.items)||d.items.length>200)return false;
  const ids=new Set();
  return d.items.every(x=>{let u;try{u=new URL(x.sourceUrl)}catch{return false}
-  if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||!Array.isArray(x.lines)||!x.lines.every(v=>typeof v==='string')||!Array.isArray(x.details)||!x.details.every(v=>typeof v==='string')||typeof x.period!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.validThrough)||Number.isNaN(noticeEnd(x))||!Number.isFinite(Date.parse(x.checkedAt))||Date.parse(x.checkedAt)>Date.now()+60000||x.geometry!==null||x.gps!==false||u.protocol!=='https:'||!['www.rnv-online.de','www.vrn.de'].includes(u.hostname))return false;
+  if(typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.title!=='string'||!Array.isArray(x.lines)||!x.lines.every(v=>typeof v==='string')||!Array.isArray(x.details)||!x.details.every(v=>typeof v==='string')||typeof x.period!=='string'||!(noticeDay(x.validThrough)&&!['open-ended','end-unconfirmed'].includes(x.validityKind)||noticeUnknownEnd(x))||Number.isNaN(noticeEnd(x))||!Number.isFinite(Date.parse(x.checkedAt))||Date.parse(x.checkedAt)>Date.now()+60000||x.geometry!==null||x.gps!==false||u.protocol!=='https:'||!['www.rnv-online.de','www.vrn.de'].includes(u.hostname))return false;
   if(x.sourceStatus!==undefined&&!['ok','error'].includes(x.sourceStatus))return false;
   if(x.sourceStatus==='error'&&(typeof x.sourceCheckedAt!=='string'||typeof x.sourceError!=='string'))return false;
   if(x.sourceCheckedAt!==undefined&&(!Number.isFinite(Date.parse(x.sourceCheckedAt))||Date.parse(x.sourceCheckedAt)>Date.now()+60000))return false;

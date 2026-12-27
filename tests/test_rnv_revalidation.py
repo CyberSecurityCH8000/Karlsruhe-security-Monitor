@@ -10,7 +10,7 @@ import revalidate_rnv_notices as rnv
 NOW = dt.datetime(2026, 12, 27, 2, 0, tzinfo=dt.timezone.utc)
 URL = rnv.INDEX + 'verified-notice/'
 DOC = '<main><h1>Original notice</h1><p>' + 'Official timetable and bus replacement details. ' * 10 + '</p></main>'
-INDEX = '<main><a href="verified-notice/">Existing</a><a href="new-notice/">New</a><a href="seite/2/">2</a><a href="https://evil.example/">Bad</a></main>'
+INDEX = '<main><a href="verified-notice/">Existing</a><a href="new-notice/">New</a><a href="https://evil.example/">Bad</a></main>'
 
 
 def fixture():
@@ -18,6 +18,7 @@ def fixture():
             'items': [{'id': 'curated', 'title': 'Human checked summary', 'details': ['Verified facts'],
                        'sourceUrl': URL, 'validThrough': '2027-01-01',
                        'checkedAt': '2026-12-26T01:00:00+00:00', 'sourceStatus': 'ok',
+                       'originalFingerprintVersion': 2,
                        'originalMainSha256': rnv.fingerprint(DOC)}]}
 
 
@@ -93,6 +94,63 @@ class Revalidation(unittest.TestCase):
     def test_outside_main_and_script_changes_do_not_rewrite_summary(self):
         self.assertEqual(rnv.fingerprint(DOC), rnv.fingerprint('<header>Different navigation</header>'+DOC+'<footer>New footer</footer>'))
         self.assertEqual(rnv.fingerprint(DOC), rnv.fingerprint(DOC.replace('</main>', '<script>dynamic123</script></main>')))
+
+    def test_custom_line_attribute_is_semantic_even_without_text_change(self):
+        first = DOC.replace('</main>', '<rnv-line text="87" color="red"></rnv-line></main>')
+        changed = first.replace('text="87"', 'text="97"')
+        self.assertNotEqual(rnv.fingerprint(first), rnv.fingerprint(changed))
+        self.assertEqual(rnv.fingerprint(first), rnv.fingerprint(first.replace('red', 'blue')))
+        old = fixture()
+        old['items'][0]['originalMainSha256'] = rnv.fingerprint(first)
+        result, errors, _ = rnv.revalidate(old, lambda u: INDEX if u == rnv.INDEX else changed, NOW)
+        self.assertEqual(errors, ['curated'])
+        self.assertEqual(result['items'][0]['checkedAt'], old['items'][0]['checkedAt'])
+
+    def test_old_fingerprint_version_requires_editorial_review(self):
+        old = fixture()
+        del old['items'][0]['originalFingerprintVersion']
+        _, errors, _ = rnv.revalidate(old, lambda u: INDEX, NOW)
+        self.assertEqual(errors, ['curated'])
+
+    def test_open_end_has_no_fabricated_date_and_is_rechecked(self):
+        old = fixture()
+        old['items'][0].update(validThrough=None, validFrom='2026-08-01', validityKind='open-ended')
+        result, errors, _ = rnv.revalidate(old, lambda u: INDEX if u == rnv.INDEX else DOC, NOW)
+        self.assertEqual(errors, [])
+        self.assertIsNone(result['items'][0]['validThrough'])
+        self.assertEqual(result['items'][0]['checkedAt'], NOW.isoformat())
+        old['items'][0].pop('validityKind')
+        with self.assertRaises(ValueError):
+            rnv.revalidate(old, lambda u: DOC, NOW)
+
+    def test_two_index_pages_and_cycle_are_bounded_and_deduplicated(self):
+        page2 = rnv.INDEX+'seite/2/'
+        docs = {rnv.INDEX: INDEX+'<a href="seite/2/">Next</a>', page2: '<a href="other/">Other</a><a href="seite/2/">Self</a>'}
+        calls = []
+        result, errors, _ = rnv.revalidate(fixture(), lambda u: calls.append(u) or docs.get(u, DOC), NOW)
+        self.assertEqual(errors, [])
+        self.assertEqual(result['indexPageUrls'], [rnv.INDEX, page2])
+        self.assertEqual(result['indexNoticeCount'], 3)
+        self.assertEqual(calls.count(page2), 1)
+
+    def test_failed_or_excessive_pagination_preserves_previous_discovery(self):
+        old = fixture()
+        old['unreviewedSourceUrls'] = ['previously-discovered']
+        def network(url):
+            if '/seite/' in url:
+                raise OSError('HTTP 503')
+            return INDEX+'<a href="seite/2/">Next</a>' if url == rnv.INDEX else DOC
+        result, errors, _ = rnv.revalidate(old, network, NOW)
+        self.assertEqual(errors, ['index'])
+        self.assertEqual(result['unreviewedSourceUrls'], old['unreviewedSourceUrls'])
+        calls = []
+        def excessive(url):
+            calls.append(url)
+            return DOC if url == URL else '<a href="new-notice/">Item</a>'+''.join('<a href="seite/%d/">Next</a>' % n for n in range(2, 8))
+        result, errors, _ = rnv.revalidate(old, excessive, NOW)
+        self.assertEqual(errors, ['index'])
+        self.assertEqual(len([u for u in calls if u != URL]), 5)
+        self.assertEqual(result['unreviewedSourceUrls'], old['unreviewedSourceUrls'])
 
 
 if __name__ == '__main__':

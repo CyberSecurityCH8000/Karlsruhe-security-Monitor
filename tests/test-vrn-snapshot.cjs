@@ -9,7 +9,7 @@
  const item={id:'window',title:'Breite Straße',lines:['1'],details:['Originaldetails bleiben erhalten'],period:'bis etwa 7 Uhr; keine bestätigte Wiederaufnahme',validThrough:'2026-12-12',endsAt:'2026-12-12T07:00:00+01:00',checkedAt:'2026-12-12T05:55:00Z',geometry:null,gps:false,sourceUrl:'https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/kurzfristige-sperrung-der-breiten-strasse/'};
  const data={schemaVersion:1,checkedAt:item.checkedAt,items:[item]};
  const c={Date:Clock,URL,Set,navigator:{onLine:true},noticeData:data,noticeFailed:false,noticeToggle:{checked:true},noticeStatus:node('p'),noticeList:node('div'),el:node,link:(a,b)=>node('a',a+' '+b)};
- vm.createContext(c);vm.runInContext(source.slice(source.indexOf('function noticeEnd('),source.indexOf('async function refreshNotices(')),c);
+ vm.createContext(c);vm.runInContext(source.slice(source.indexOf('function noticeDay('),source.indexOf('async function refreshNotices(')),c);
  const assert=require('node:assert/strict');
  assert.equal(c.validNotices(data),true);c.renderNotices();assert.ok(!c.noticeList.children[0].children[0].textContent.startsWith('Vergangenes'));
  at=Date.parse('2026-12-12T06:00:00Z');c.renderNotices();assert.match(c.noticeList.children[0].children[0].textContent,/^Vergangenes Planfenster/);
@@ -20,6 +20,18 @@
  assert.equal(c.noticeWindowPast({...item,validThrough:'2026-07-12',endsAt:'2026-07-12T07:00:00+02:00'},Date.parse('2026-07-12T05:00:00Z')),true);
  assert.equal(c.validNotices({...data,items:[{...item,validThrough:'2026-02-31',endsAt:'2026-02-31T07:00:00+01:00'}]}),false);
  c.noticeFailed=true;c.renderNotices();assert.match(c.noticeStatus.textContent,/Archivstand/);assert.match(c.noticeStatus.textContent,/12\.12\.2026/);
+ const open={...item,validThrough:null,validFrom:'2026-08-01',validityKind:'open-ended',period:'Seit 1. August bis auf Weiteres; Ende nicht veröffentlicht'};delete open.endsAt;
+ assert.equal(c.validNotices({...data,items:[open]}),true);
+ assert.equal(c.noticeWindowPast(open,Date.parse('2040-01-01T00:00:00Z')),false,'unknown end must not be invented');
+ const conflict={...open,validityKind:'end-unconfirmed',period:'Original widersprüchlich: Kopf 28.02., Text Mitte Februar; Ende unbestätigt'};
+ assert.equal(c.validNotices({...data,items:[conflict]}),true);
+ for(const bad of [{...open,validityKind:undefined},{...open,validFrom:undefined},{...open,validFrom:'2026-02-31'},{...open,validFrom:'2026-99-99'},{...open,endsAt:'2026-12-12T07:00:00+01:00'},{...open,validThrough:'2026-12-12'}])assert.equal(c.validNotices({...data,items:[bad]}),false);
+ assert.equal(c.validNotices({...data,items:[{...legacy,validThrough:'2026-02-31'}]}),false);
+ const real=JSON.parse(fs.readFileSync('traffic/rnv-notices.json','utf8')),original=JSON.stringify(real);at=Date.parse(real.checkedAt)+1000;
+ assert.equal(c.validNotices(real),true,'real production snapshot must pass without changing source clocks');
+ c.noticeData=real;c.renderNotices();assert.equal(c.noticeList.children.length,real.items.length);
+ assert.equal(c.validNotices({...real,items:[real.items[0],real.items[0]]}),false);
+ at+=7*86400000;c.renderNotices();assert.match(c.noticeStatus.textContent,/Archivstand/);assert.equal(JSON.stringify(real),original);
  console.log('PASS rnv planned end time: before/exact boundary, Berlin summer/winter, day-only fallback, invalid/offsetless/mismatched clocks rejected, original details and no-reopening disclaimer retained');
 }
 const assert=require('node:assert/strict'),M=require('../mannheim-netz.js');

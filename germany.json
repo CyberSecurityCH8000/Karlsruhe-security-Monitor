@@ -19,6 +19,15 @@
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus westlicher, später aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen um 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden."
     },
     {
+      "district": "112073000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Uckermark",
+      "level": 2,
+      "start": 1798357500000,
+      "end": 1798365600000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf."
+    },
+    {
       "district": "901054002",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Kreis Nordfriesland - Küste",
@@ -44,15 +53,6 @@
       "start": 1798365600000,
       "end": 1798412400000,
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus westlicher, später aus südwestlicher Richtung auf."
-    },
-    {
-      "district": "112073000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Uckermark",
-      "level": 2,
-      "start": 1798357500000,
-      "end": 1798365600000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf."
     },
     {
       "district": "913073003",
@@ -140,9 +140,9 @@
       "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor STARKWIND",
       "region": "Östlich Rügen",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "West bis Südwest 6 bis 7, dabei Böen von 9 Beaufort."
+      "description": "Südwest 6, dabei Böen von 8 Beaufort."
     },
     {
       "district": "108316000",
@@ -158,27 +158,27 @@
       "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor BÖEN",
       "region": "Elbe von Hamburg bis Cuxhaven",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "Böen von 7 Beaufort aus West bis Südwest, strichweise Gewitter."
+      "description": "Westteil Böen von 7 Beaufort aus Südwest."
     },
     {
       "district": "501000005",
       "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor STARKWIND",
       "region": "Nordfriesische Küste",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort, strichweise Gewitter."
+      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort."
     },
     {
       "district": "501000006",
-      "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor STARKWIND",
+      "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor BÖEN",
       "region": "Flensburg bis Fehmarn",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort."
+      "description": "Böen von 7 Beaufort aus Südwest."
     },
     {
       "district": "903352002",
@@ -194,18 +194,18 @@
       "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor STARKWIND",
       "region": "Östlich Fehmarn bis Rügen",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "West bis Südwest 6 bis 7, dabei Böen von 9 Beaufort."
+      "description": "Südwest 6, dabei Böen von 8 Beaufort."
     },
     {
       "district": "501000001",
       "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor STARKWIND",
       "region": "Ostfriesische Küste",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort, strichweise Gewitter."
+      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort."
     },
     {
       "district": "108337000",
@@ -221,18 +221,18 @@
       "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor STARKWIND",
       "region": "Helgoland",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort, strichweise Gewitter."
+      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort."
     },
     {
       "district": "501000003",
       "title": "Amtliche Warnung des Seewetterdienstes Hamburg vor STARKWIND",
       "region": "Elbe-/Wesermündung",
       "level": 2,
-      "start": 1798352700000,
+      "start": 1798363740000,
       "end": null,
-      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort, strichweise Gewitter."
+      "description": "West bis Südwest 6, dabei Böen von 8 Beaufort."
     },
     {
       "district": "109172000",
@@ -685,9 +685,9 @@
       "description": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
     }
   ],
-  "sourceTime": 1798363205000,
+  "sourceTime": 1798363705000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-27T09:25:24.179417+00:00",
-  "retrievedAt": "2026-12-27T09:25:24.179417+00:00",
+  "updated_at": "2026-12-27T09:30:00.468164+00:00",
+  "retrievedAt": "2026-12-27T09:30:00.468164+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

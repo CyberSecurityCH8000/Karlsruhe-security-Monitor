@@ -27,16 +27,17 @@ const bwpath='traffic/construction/bw-current.json.gz';
 const decode=async r=>JSON.parse(require('node:zlib').gunzipSync(Buffer.from(await r.arrayBuffer())));
 const first=await decode(await request(bwpath+'?online'));
 assert.equal(first.sourceTime,null);assert.ok(first.featureCount>0);
+sandbox.fetch=async()=>new Response(bw,{status:503});const bwHTTP=await request(bwpath+'?http-error');assert.equal(bwHTTP.headers.get('X-SOC-Archive'),'1');assert.deepEqual(await decode(bwHTTP),first);
 sandbox.fetch=async()=>new Response('<html>broken</html>');
-assert.deepEqual(await decode(await request(bwpath+'?bad')),first);
+const bwBad=await request(bwpath+'?bad');assert.equal(bwBad.headers.get('X-SOC-Archive'),'1');assert.deepEqual(await decode(bwBad),first);
 for(const invalid of [{...first,featureCount:0},{...first,retrievedAt:'2020-01-01T00:00:00Z'},{...first,data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:null}]},featureCount:1}]){
  sandbox.fetch=async()=>new Response(require('node:zlib').gzipSync(JSON.stringify(invalid)));
  assert.deepEqual(await decode(await request(bwpath+'?invalid')),first,'invalid or older BW response must not replace the valid offline archive');
 }
 sandbox.fetch=async()=>{throw Error('offline')};
-assert.deepEqual(await decode(await request(bwpath+'?offline')),first);
+const bwOffline=await request(bwpath+'?offline');assert.equal(bwOffline.headers.get('X-SOC-Archive'),'1');assert.deepEqual(await decode(bwOffline),first);await cache.put(new URL(bwpath,origin).href,new Response(require('node:zlib').gzipSync('{}')));assert.equal((await request(bwpath+'?poisoned')).status,503);sandbox.fetch=async()=>new Response(bw);const bwRecovered=await request(bwpath+'?recover');assert.equal(bwRecovered.headers.get('X-SOC-Archive'),null);assert.deepEqual(await decode(bwRecovered),first);
 assert.ok([...stored.keys()].some(k=>k.endsWith('/'+bwpath)));
-console.log('PASS real BW gzip: archived route, malformed/offline retention, original retrievedAt and null sourceTime');
+console.log('PASS real BW gzip: HTTP503/malformed/older/offline archive flags, poisoned cache rejected, recovery, original clocks preserved');
 // Real AA snapshot: disabled/partial/older responses must not poison the reload archive.
 const aa=JSON.parse(fs.readFileSync('travel-updates.json','utf8')),aapath='travel-updates.json';
 sandbox.fetch=async()=>new Response(JSON.stringify(aa));
@@ -88,5 +89,6 @@ console.log('PASS GDACS push routing; malformed/stale payload; Julia and DWD pre
 
 console.log('PASS offline root/index identity and separate situation view; original timestamps, HTTP503/malformed retention, API/third-party exclusion');
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
 

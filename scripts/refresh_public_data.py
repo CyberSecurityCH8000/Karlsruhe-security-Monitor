@@ -170,7 +170,11 @@ def refresh_one(kind):
    except Exception as primary_error:
     # A Berlin outage must not suppress a separately validated calendar result.
     # Preserve the last successful Berlin clock, including on an initial outage.
-    data=assembly_archive(previous,url) or dict(events=[],updated_at=None,retrievedAt=None,source=url,sourceTime=None,coverage='Kein bestätigter Berliner Terminbestand; keine Aussage über stattfindende Versammlungen.')
+    retained=assembly_archive(previous,url)
+    if retained is None and calendar.get('ok') is not True:
+     # Neither source produced a usable result. Do not replace any existing file.
+     raise
+    data=retained or dict(events=[],updated_at=None,retrievedAt=None,source=url,sourceTime=None,coverage='Kein bestätigter Berliner Terminbestand; keine Aussage über stattfindende Versammlungen.')
     checked=now();error=f'{type(primary_error).__name__}: {primary_error}'
     data.update(calendar=calendar,berlinStatus=dict(ok=False,checkedAt=checked,error=error))
     atomic(name,data)
@@ -208,4 +212,5 @@ def main(kinds=None):
  for kind,result in results.items():print(kind,'OK' if result['ok'] else result['error'])
  return 0 if all(x['ok'] for x in results.values()) else 1
 if __name__=='__main__':sys.exit(main(sys.argv[1:] or None))
+
 

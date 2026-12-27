@@ -16,9 +16,10 @@ BEGIN
       (a.published_age < (%s)) = a.fresh_expected AND
       (a.dispatch_age < (%s)) = a.cool_expected
      ) FROM (VALUES
-      (''security'',interval ''299 seconds'',interval ''599 seconds'',true,true),
-      (''security'',interval ''300 seconds'',interval ''600 seconds'',false,false),
+      (''security'',interval ''299 seconds'',interval ''539 seconds'',true,true),
+      (''security'',interval ''300 seconds'',interval ''540 seconds'',false,false),
       (''security'',interval ''15 minutes'',interval ''30 minutes'',false,false),
+      (''security'',interval ''10 minutes'',interval ''599.89 seconds'',false,false),
       (''national'',interval ''899 seconds'',interval ''899 seconds'',true,true),
       (''national'',interval ''900 seconds'',interval ''900 seconds'',false,false),
       (''kvv'',interval ''1499 seconds'',interval ''1799 seconds'',true,true),
@@ -37,4 +38,4 @@ BEGIN
   END IF;
 END;
 $test$;
-SELECT 'PASS: installed policy, nine boundary cases, existing safety guards' AS result;
+SELECT 'PASS: installed policy, ten boundary cases, existing safety guards' AS result;

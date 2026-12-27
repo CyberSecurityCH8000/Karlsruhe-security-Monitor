@@ -59,3 +59,5 @@ require('node:child_process').execFileSync(process.execPath,['tests/test-bw-cons
 
 // Independent Munich geometry and offline provenance regression.
 require('node:child_process').execFileSync(process.execPath,['tests/test-munich-construction.cjs'],{stdio:'inherit'});
+
+require('node:child_process').execFileSync(process.execPath,['tests/test-vrn-netz-ui.cjs'],{stdio:'inherit'});

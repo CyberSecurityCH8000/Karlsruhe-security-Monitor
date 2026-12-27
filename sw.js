@@ -59,6 +59,16 @@ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(a
  }
  await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
+function validVrnSnapshot(d,kind){
+ const ids={lines:'fc43e7c42c5a484d996a55516fc3692f',stops:'cc9263a2f51c400cb84679b148058bec'},at=Date.parse(d?.retrievedAt),source=Date.parse(d?.sourceTime);
+ if(!ids[kind]||d?.schemaVersion!==1||d.kind!==kind||d.source!=='https://geoportal.vrn.de/services/sharing/rest/content/items/'+ids[kind]+'/data'||d.license!=='DL-DE BY 2.0'||!Number.isFinite(at)||at<0||at>Date.now()+60000||!Number.isFinite(source)||source<0||source>at+60000||d.data?.type!=='FeatureCollection'||!Array.isArray(d.data.features)||!d.data.features.length||d.data.features.length>25000)return false;
+ const coord=p=>Array.isArray(p)&&p.length===2&&p.every(n=>typeof n==='number'&&Number.isFinite(n))&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+ const inside=p=>p[0]>=8.25&&p[0]<=8.90&&p[1]>=48.95&&p[1]<=49.70;
+ return d.data.features.every(f=>{const g=f?.geometry;if(f?.type!=='Feature'||typeof f.properties?.name!=='string'||!f.properties.name.trim())return false;
+  if(kind==='stops')return g?.type==='Point'&&coord(g.coordinates)&&inside(g.coordinates);
+  return g?.type==='MultiLineString'&&Array.isArray(g.coordinates)&&g.coordinates.length>0&&g.coordinates.every(part=>Array.isArray(part)&&part.length>=2&&part.every(coord)&&part.some(inside));
+ });
+}
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url),base=new URL('./',self.registration.scope);
  if(req.method!=='GET'||u.origin!==base.origin)return;
@@ -90,15 +100,19 @@ self.addEventListener('fetch',event=>{
      if(!validBW(d))throw Error('Invalid BW snapshot');
      const prior=await cache.match(key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validBW(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older BW snapshot')}
-    }if(relative.startsWith('traffic/vrn-netz/')){const kind=relative.includes('/lines.')?'lines':'stops',at=Date.parse(d.retrievedAt),source=Date.parse(d.sourceTime);if(d.schemaVersion!==1||d.kind!==kind||d.license!=='DL-DE BY 2.0'||!Number.isFinite(at)||at>Date.now()+60000||!Number.isFinite(source)||source>at+60000||d.data?.type!=='FeatureCollection'||!Array.isArray(d.data.features)||!d.data.features.length||d.data.features.length>25000)throw Error('Invalid VRN snapshot')}}
+    }if(relative.startsWith('traffic/vrn-netz/')){
+     const kind=relative.includes('/lines.')?'lines':'stops';if(!validVrnSnapshot(d,kind))throw Error('Invalid VRN snapshot');
+     const prior=await cache.match(key);
+     if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validVrnSnapshot(old,kind)&&(Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt)||Date.parse(d.sourceTime)<Date.parse(old.sourceTime)))throw Error('Older VRN snapshot')}
+    }}
     await cache.put(key,response.clone());
    }
    return response;
   }catch{
    const archived=await cache.match(key);
    if(archived){
-    if(relative==='traffic/construction/munich-current.json.gz'||relative==='travel-updates.json'||relative==='traffic/construction/bb-current.json.gz'||relative==='traffic/construction/bw-current.json.gz'){
-     try{const aa=relative==='travel-updates.json',validate=aa?validTravel:relative==='traffic/construction/munich-current.json.gz'?validateMunich:relative==='traffic/construction/bw-current.json.gz'?validBW:validateBB,body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if(validate(await body.json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
+    if(relative.startsWith('traffic/vrn-netz/')||relative==='traffic/construction/munich-current.json.gz'||relative==='travel-updates.json'||relative==='traffic/construction/bb-current.json.gz'||relative==='traffic/construction/bw-current.json.gz'){
+     try{const aa=relative==='travel-updates.json',validate=relative.startsWith('traffic/vrn-netz/')?d=>validVrnSnapshot(d,relative.includes('/lines.')?'lines':'stops'):aa?validTravel:relative==='traffic/construction/munich-current.json.gz'?validateMunich:relative==='traffic/construction/bw-current.json.gz'?validBW:validateBB,body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if(validate(await body.json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
     }else return archived;
    }
    return isJson?new Response(JSON.stringify({error:'offline',updated_at:null}),{status:503,headers:{'Content-Type':'application/json'}}):new Response('<!doctype html><html lang="de"><meta charset="utf-8"><h1>Offlinearchiv fehlt</h1><p>Diese Ansicht wurde noch nicht online geladen. Keine Entwarnung.</p></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});

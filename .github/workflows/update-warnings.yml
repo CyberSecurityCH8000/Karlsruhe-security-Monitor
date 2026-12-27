@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'mannheim-netz.js'
       - '.github/workflows/update-warnings.yml'
       - 'scripts/**'
       - 'sw.js'

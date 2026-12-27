@@ -3,11 +3,22 @@
 Request srsName=EPSG:4326; the default response is EPSG:25832.
 No source modification time is inferred from WFS response timeStamp.
 License: DL-DE BY 2.0; attribution: Landeshauptstadt München.
-This module validates input only; it does not refresh the published archive.
+Snapshot writing is atomic and preserves the previous file on invalid input.
+This module does not refresh the existing six-source construction archive.
 """
 import datetime as dt
 import json
 import math
+import gzip
+import hashlib
+import os
+import pathlib
+import tempfile
+
+
+SOURCE = ('https://geoportal.muenchen.de/geoserver/mor_wfs/ows?service=WFS&'
+          'version=1.1.0&request=GetFeature&typeName=mor_wfs:baustellen_opendata&'
+          'outputFormat=application/json&srsName=EPSG:4326')
 
 
 def validate(raw):
@@ -77,8 +88,105 @@ def validate(raw):
     return data
 
 
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True,
+                      separators=(',', ':'), allow_nan=False).encode('utf-8')
+
+
+def snapshot(raw, retrieved_at):
+    # Caller must pass the actual completed-fetch time, never processing time.
+    if not isinstance(retrieved_at, dt.datetime) or retrieved_at.utcoffset() is None:
+        raise ValueError('Actual timezone-aware retrieval time required')
+    if retrieved_at > dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=60):
+        raise ValueError('Future retrieval time')
+    data = validate(raw)
+    records = []
+    for feature in data['features']:
+        # Response IDs are enumeration, not enduring construction-project IDs.
+        content = {'geometry': feature['geometry'], 'properties': feature['properties']}
+        records.append({'contentId': hashlib.sha256(canonical(content)).hexdigest(),
+                        'sourceResponseId': feature['id'], **content})
+    records.sort(key=lambda item: (item['contentId'], item['sourceResponseId']))
+    # Retain identical records and their multiplicity; never silently deduplicate.
+    fingerprint = hashlib.sha256(canonical(sorted(item['contentId'] for item in records))).hexdigest()
+    return {'schemaVersion': 1, 'source': SOURCE, 'sourceTime': None,
+            'retrievedAt': retrieved_at.astimezone(dt.timezone.utc).isoformat(),
+            'responseGeneratedAt': data.get('timeStamp'),
+            'rawSha256': hashlib.sha256(raw).hexdigest(), 'contentSha256': fingerprint,
+            'identityBasis': 'content hash; changes are not linked to an enduring project ID',
+            'license': 'DL-DE BY 2.0', 'licenseUrl': 'https://www.govdata.de/dl-de/by-2-0',
+            'attribution': 'Landeshauptstadt München – opendata.muenchen.de',
+            'scope': 'München: kommende vier Wochen; Baustellen vor allem Innenstadt und Hauptstraßen, sonst teilweise; temporäre Haltverbote stadtweit. Keine GPS-Daten.',
+            'sourceTimeNote': 'Keine bestätigte Änderungszeit; WFS timeStamp ist nur Antworterzeugung.',
+            'count': len(records), 'records': records}
+
+
+def write_snapshot(raw, destination, retrieved_at):
+    result = snapshot(raw, retrieved_at)  # Validate everything before touching the archive.
+    encoded = gzip.compress(canonical(result), mtime=0)
+    destination = pathlib.Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as handle:
+            temporary = handle.name
+            handle.write(encoded)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, destination)
+    finally:
+        if temporary and os.path.exists(temporary):
+            os.unlink(temporary)
+    return result
+
+
+def refresh(destination):
+    import urllib.request
+    destination = pathlib.Path(destination)
+    # Existing hourly job may run more often; avoid repeated large downloads.
+    if destination.exists():
+        try:
+            old = json.loads(gzip.decompress(destination.read_bytes()))
+            stamp = dt.datetime.fromisoformat(old['retrievedAt'])
+            age = (dt.datetime.now(dt.timezone.utc) - stamp).total_seconds()
+            records = old['records']
+            hashes = [hashlib.sha256(canonical({'geometry': r['geometry'], 'properties': r['properties']})).hexdigest() for r in records]
+            assert old['schemaVersion'] == 1 and old['source'] == SOURCE
+            assert old['count'] == len(records) and len(records) > 0
+            assert hashes == [r['contentId'] for r in records]
+            assert old['contentSha256'] == hashlib.sha256(canonical(sorted(hashes))).hexdigest()
+            if 0 <= age < 3600:
+                return old
+        except (ValueError, KeyError, TypeError, AssertionError, OSError):
+            pass  # Corrupt/unverifiable cache never suppresses a real fetch.
+    with urllib.request.urlopen(SOURCE, timeout=30) as response:
+        if response.status != 200:
+            raise ValueError('Munich WFS HTTP failure')
+        raw = response.read(15_000_001)
+        retrieved_at = dt.datetime.now(dt.timezone.utc)
+    return write_snapshot(raw, destination, retrieved_at)
+
+
 if __name__ == '__main__':
-    import pathlib
-    import sys
-    result = validate(pathlib.Path(sys.argv[1]).read_bytes())
-    print('Validated Munich WGS84 features:', len(result['features']))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('input', type=pathlib.Path, nargs='?')
+    parser.add_argument('--output', type=pathlib.Path)
+    parser.add_argument('--fetch', action='store_true', help='Fetch official WFS at most hourly')
+    parser.add_argument('--retrieved-at', type=dt.datetime.fromisoformat,
+                        help='Actual completed-fetch timestamp, including timezone')
+    args = parser.parse_args()
+    if args.fetch:
+        if not args.output or args.input or args.retrieved_at:
+            parser.error('--fetch requires --output only')
+        result = refresh(args.output)
+        print('Munich snapshot:', result['count'], result['retrievedAt'], result['contentSha256'])
+        raise SystemExit(0)
+    if not args.input:
+        parser.error('input or --fetch required')
+    raw = args.input.read_bytes()
+    if args.output:
+        result = write_snapshot(raw, args.output, args.retrieved_at)
+        print('Saved Munich WGS84 records:', result['count'], result['contentSha256'])
+    else:
+        print('Validated Munich WGS84 features:', len(validate(raw)['features']))

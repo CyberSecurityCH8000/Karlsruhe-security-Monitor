@@ -1,7 +1,20 @@
 import copy
 import json
 import unittest
-from scripts.munich_construction import validate
+import datetime as dt
+import gzip
+import pathlib
+import tempfile
+from unittest.mock import patch
+from scripts.munich_construction import validate, snapshot as make_snapshot, write_snapshot as save_snapshot, refresh
+
+FETCHED = dt.datetime(2026, 12, 27, 14, 0, tzinfo=dt.timezone.utc)
+
+def snapshot(raw):
+    return make_snapshot(raw, FETCHED)
+
+def write_snapshot(raw, path):
+    return save_snapshot(raw, path, FETCHED)
 
 
 class MunichValidation(unittest.TestCase):
@@ -59,8 +72,76 @@ class MunichValidation(unittest.TestCase):
         self.data.update(numberMatched=2, numberReturned=2, totalFeatures=2)
         with self.assertRaises(ValueError): self.check(self.data)
 
+    def test_retrieval_time_must_be_explicit_and_aware(self):
+        raw = json.dumps(self.data).encode()
+        for invalid in (None, dt.datetime(2026, 12, 27), dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)):
+            with self.assertRaises(ValueError): make_snapshot(raw, invalid)
+        self.assertEqual(snapshot(raw)['retrievedAt'], FETCHED.isoformat())
+
+    def test_refresh_throttles_and_keeps_real_retrieval_time(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / 'snapshot.gz'
+            now = dt.datetime.now(dt.timezone.utc)
+            saved = save_snapshot(json.dumps(self.data).encode(), path, now)
+            with patch('urllib.request.urlopen', side_effect=AssertionError('unexpected network')):
+                self.assertEqual(refresh(path), saved)
+
+    def test_failed_fetch_preserves_stale_archive(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / 'snapshot.gz'
+            save_snapshot(json.dumps(self.data).encode(), path, dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2))
+            before = path.read_bytes()
+            with patch('urllib.request.urlopen', side_effect=OSError('upstream unavailable')):
+                with self.assertRaises(OSError): refresh(path)
+            self.assertEqual(path.read_bytes(), before)
+
     def test_html_error(self):
         with self.assertRaises(ValueError): validate(b'<html>Unavailable</html>')
+
+    def test_content_identity_ignores_response_renumbering(self):
+        other = copy.deepcopy(self.data['features'][0])
+        other['id'] = 'example.2'
+        other['properties']['strasse_hausnr'] = 'Andere Straße'
+        self.data['features'].append(other)
+        self.data.update(numberMatched=2, numberReturned=2, totalFeatures=2)
+        before = snapshot(json.dumps(self.data).encode())
+        self.data['features'].reverse()
+        for index, feature in enumerate(self.data['features']): feature['id'] = str(index)
+        after = snapshot(json.dumps(self.data).encode())
+        self.assertEqual(before['contentSha256'], after['contentSha256'])
+        self.assertEqual([r['contentId'] for r in before['records']], [r['contentId'] for r in after['records']])
+
+    def test_changed_content_changes_fingerprint(self):
+        before = snapshot(json.dumps(self.data).encode())
+        self.data['features'][0]['properties']['beschreibung'] = 'Geänderte Einschränkung'
+        self.assertNotEqual(before['contentSha256'], snapshot(json.dumps(self.data).encode())['contentSha256'])
+
+    def test_identical_contents_keep_multiplicity(self):
+        before = snapshot(json.dumps(self.data).encode())
+        other = copy.deepcopy(self.data['features'][0]); other['id'] = 'example.2'
+        self.data['features'].append(other)
+        self.data.update(numberMatched=2, numberReturned=2, totalFeatures=2)
+        after = snapshot(json.dumps(self.data).encode())
+        self.assertEqual(after['count'], 2)
+        self.assertEqual(after['records'][0]['contentId'], after['records'][1]['contentId'])
+        self.assertNotEqual(before['contentSha256'], after['contentSha256'])
+
+    def test_response_generation_is_not_source_modification(self):
+        self.data['timeStamp'] = '2026-12-27T14:00:00Z'
+        result = snapshot(json.dumps(self.data).encode())
+        self.assertIsNone(result['sourceTime'])
+        self.assertEqual(result['responseGeneratedAt'], self.data['timeStamp'])
+
+    def test_atomic_archive_survives_invalid_response(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / 'munich.json.gz'
+            result = write_snapshot(json.dumps(self.data).encode(), path)
+            before = path.read_bytes()
+            self.assertEqual(json.loads(gzip.decompress(before)), result)
+            for bad in (b'<html>Unavailable</html>', b'{"features":[]}'):
+                with self.assertRaises(ValueError): write_snapshot(bad, path)
+                self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(list(path.parent.iterdir()), [path])
 
 
 if __name__ == '__main__': unittest.main()

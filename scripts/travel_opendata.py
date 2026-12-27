@@ -75,8 +75,16 @@ def collect(fetch, previous=None):
     if isinstance(previous,dict) and previous.get('type') == 'complete_official_country_details':
         cached = {r.get('id'):r for r in previous.get('updates',[]) if isinstance(r,dict)}
     rows = {}; pending = []
+    prior_directory = previous.get('directoryMetadata', {}) if isinstance(previous, dict) else {}
     for key, expected in countries.items():
-        try: rows[key] = detail(cached[key], expected)
+        try:
+            rows[key] = detail(cached[key], expected)
+            # Directory and detail countryName may legitimately differ. Track
+            # directory metadata separately so a name-only change is fetched
+            # once, without re-fetching permanently different labels every run.
+            baseline = prior_directory.get(key, metadata(cached[key]))
+            if baseline != metadata(expected):
+                pending.append(key)
         except (KeyError,ValueError,TypeError): pending.append(key)
     def load(key):
         response = envelope(fetch(SOURCE+'/'+key))
@@ -97,6 +105,7 @@ def collect(fetch, previous=None):
     if len(updates) != len(countries) or sum(len(r['content']) for r in updates) > 24_000_000:
         raise ValueError('AA incomplete or oversized detail collection')
     return dict(updates=updates, type='complete_official_country_details',
+                directoryMetadata={key:metadata(row) for key,row in countries.items()},
                 countryCount=len(updates), sourceTime=stamp(max(r['lastModified'] for r in updates)),
                 indexSourceTime=index_time, source=SOURCE, terms=TERMS,
                 attribution='Auswärtiges Amt',

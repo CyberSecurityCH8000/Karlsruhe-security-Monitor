@@ -21,7 +21,8 @@ class SourceVerificationRequired(RuntimeError):
 def fetch(url):
  from additional_sources import CERT_FEEDS
  cert_source=url in {u for _,u,_ in CERT_FEEDS}
- attempts=2 if url==URLS['gdacs'][1] or cert_source else 1
+ dwd_source=url==URLS['dwd'][1]
+ attempts=2 if url==URLS['gdacs'][1] or dwd_source or cert_source else 1
  for attempt in range(attempts):
   try:
    req=urllib.request.Request(url,headers={'User-Agent':'KarlsruheSecurityMonitor/1.1 (+public-information-dashboard)','Cache-Control':'no-cache'})
@@ -40,7 +41,7 @@ def fetch(url):
    reset=isinstance(exc,ConnectionResetError) or isinstance(getattr(exc,'reason',None),ConnectionResetError)
    transient=timeout or (cert_source and reset)
    if attempt+1>=attempts or not transient: raise
-   print(('CERT/BSI official RSS transport failed' if cert_source else 'GDACS official RSS timed out')+'; retrying the same source once')
+   print(('CERT/BSI official RSS transport failed' if cert_source else 'DWD official JSON timed out' if dwd_source else 'GDACS official RSS timed out')+'; retrying the same source once')
 
 def atomic(name, data):
  p=ROOT/name; tmp=p.with_suffix(p.suffix+'.tmp')

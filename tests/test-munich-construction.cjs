@@ -12,7 +12,7 @@ async function settled(){for(let i=0;i<200;i++){if(anchor.afterNode&&!anchor.aft
 (async()=>{
  vm.runInNewContext(source,context);await settled();
  const panel=anchor.afterNode,status=panel.children[2],toggle=panel.children[3].children[0],search=panel.children[4],past=panel.children[5].children[0],focus=panel.children[6];
- a.match(status.textContent,/Geprüfter Münchner Abruf/);a.match(status.textContent,/4090 amtliche Datensätze/);
+ a.match(status.textContent,/Geprüfter Münchner Abruf/);a.ok(status.textContent.includes(original.count+' amtliche Datensätze'));
  toggle.checked=true;toggle.onchange();a.ok(paths>0&&paths<=300);const before=paths;
  search.value='no-such-munich-street';search.oninput();a.equal(paths,0);search.value='';search.oninput();a.equal(paths,before);
  focus.onclick();a.equal(center[1],12);a.equal(center[0][0],48.137);
@@ -28,7 +28,7 @@ async function settled(){for(let i=0;i<200;i++){if(anchor.afterNode&&!anchor.aft
  // Optional labels remain unknown; provider markup is rendered as text, never HTML.
  data=JSON.parse(pristine);data.records[0].properties.strasse_hausnr=null;data.records[0].properties.weitere_info='<img src=x onerror=attack()>';await events.online();past.checked=true;past.onchange();a.equal(data.records[0].properties.strasse_hausnr,null);const texts=n=>[n.textContent,...n.children.flatMap(texts)];a.ok(texts(panel).some(t=>t.includes('Straße nicht angegeben')));a.ok(texts(panel).some(t=>t.includes('<img src=x onerror=attack()>')));
  a.equal(JSON.stringify(original),pristine);a.deepEqual(fs.readFileSync('traffic/construction/munich-current.json.gz'),bytes);
- console.log('PASS Munich UI: real untouched 4090-record snapshot; layer/search, missing label, original local validity; 59/60-minute/day/week archive; invalid/older/offline/header retention and recovery');
+ console.log('PASS Munich UI: real untouched official snapshot; layer/search, missing label, original local validity; 59/60-minute/day/week archive; invalid/older/offline/header retention and recovery');
 
  const handlers={},stored=new Map(),origin='https://example.test/monitor/';let response=()=>new Response(bytes);
  const cache={put:async(k,v)=>stored.set(new URL(k,origin).href,v.clone()),match:async k=>stored.get(new URL(k,origin).href)?.clone()};

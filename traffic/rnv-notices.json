@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-26T01:07:15.124960+00:00",
-  "coverage": "Manuell gegen rnv-Originale geprüfte Bau-, Umleitungs- und Fahrplanhinweise im Rhein-Neckar-Raum. Unvollständige Betreiberabdeckung, keine Live-Ortung.",
+  "checkedAt": "2026-12-27T02:13:12.207343+00:00",
+  "coverage": "Manuell gegen rnv-Originale geprüfte Bau-, Umleitungs- und Fahrplanhinweise im Rhein-Neckar-Raum. Unvollständige Betreiberabdeckung, keine Live-Ortung. Automatischer Inhaltsvergleich aktuell gültiger kuratierter Hinweise; neue Links der ersten Betreiber-Indexseite bleiben separat ungeprüft. Alte Planfenster bleiben Archiv.",
   "license": "Eigene sachliche Zusammenfassung; Rechte der Originalveröffentlichungen bei rnv.",
   "items": [
     {
@@ -9,7 +9,7 @@
       "operator": "rnv",
       "category": "Geplanter Feiertagsfahrplan",
       "publicationTime": null,
-      "checkedAt": "2026-12-26T01:07:15.124960+00:00",
+      "checkedAt": "2026-12-27T02:13:12.207343+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-hd/",
       "sourceSha256": "38029bd40f46d7d6c8a69a48e0b68e36dd985a09b6526e3c7f792d276df4881f",
       "geometry": null,
@@ -37,14 +37,15 @@
       ],
       "reviewNote": "Original am 26.12. erneut inhaltlich geprüft; M4-Beginn auf etwa 00:30 Uhr korrigiert. Veröffentlichte Planung, keine Echtzeitprognose.",
       "sourceStatus": "ok",
-      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
+      "sourceCheckedAt": "2026-12-27T02:13:12.207343+00:00",
+      "originalMainSha256": "e14922eff8f54bde1869bc027ccd7ac1ec8c68b7746e134f95617cd469d72c26"
     },
     {
       "id": "rnv-feiertage-2026-ma",
       "operator": "rnv",
       "category": "Geplanter Feiertagsfahrplan",
       "publicationTime": null,
-      "checkedAt": "2026-12-26T01:07:15.124960+00:00",
+      "checkedAt": "2026-12-27T02:13:12.207343+00:00",
       "sourceUrl": "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/rnv-angebot-an-weihnachten-und-zum-jahreswechsel-in-ma-und-lu-1/",
       "sourceSha256": "2395ddc77065a3a385e7a9bfb778a9e3bef3bacbcc590e84f910e0ba6bbe7f12",
       "geometry": null,
@@ -67,7 +68,8 @@
       ],
       "reviewNote": "Veröffentlichte Planung des Betreibers; keine Echtzeitprognose.",
       "sourceStatus": "ok",
-      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
+      "sourceCheckedAt": "2026-12-27T02:13:12.207343+00:00",
+      "originalMainSha256": "c0b7dfb4aeaa5f7a94c0c07620c9111fd19b52d2b62c1e9e0d0f54afda719c33"
     },
     {
       "id": "rnv-heidelberg-weihnachtsmaerkte-2026",
@@ -133,7 +135,8 @@
       ],
       "reviewNote": "Vollständiger Originaltext erneut geprüft; kuratierte Betriebsangaben unverändert. Kein Wiederaufnahmebeleg aus abgelaufenem Zeitfenster.",
       "sourceStatus": "ok",
-      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00",
+      "originalMainSha256": "38ce02e158ff921e2e8a81b89e3fc44028d40fecb9d314aa604999d99a6a486d"
     },
     {
       "id": "rnv-breite-strasse",
@@ -165,7 +168,8 @@
       "reviewNote": "Originaltext nennt Ende am 12.12. gegen 7 Uhr. Ungefähres Planfenster abgelaufen; keine unabhängig bestätigte Betriebsfreigabe.",
       "endsAt": "2026-12-12T07:00:00+01:00",
       "sourceStatus": "ok",
-      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00",
+      "originalMainSha256": "bc6765b47a78f6967bb236937d88c90d6c489a860231abf0ad3372e6a0fcb5e0"
     },
     {
       "id": "rnv-feudenheim",
@@ -193,8 +197,20 @@
       "reviewNote": "Vollständiger Originaltext erneut geprüft; kuratierte Betriebsangaben unverändert. Kein Wiederaufnahmebeleg aus abgelaufenem Zeitfenster.",
       "endsAt": "2026-12-11T06:00:00+01:00",
       "sourceStatus": "ok",
-      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00"
+      "sourceCheckedAt": "2026-12-26T01:07:15.124960+00:00",
+      "originalMainSha256": "26dc287b14fa20fccf52008b1b7c359bf5f65bfccd0278a3b9729e6abbadd379"
     }
   ],
-  "partial": true
+  "partial": true,
+  "unreviewedSourceUrls": [
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/anpassung-von-fahrzeiten-im-heidelberger-verkehrsgebiet/",
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/bauarbeiten-in-der-eppelheimer-strasse/",
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-rheinstrasse-und-der-john-zenger-strasse/",
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-der-rohrlachstrasse/",
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/sperrung-des-londoner-rings/",
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/umleitung-der-linie-28a-in-rohrbach/",
+    "https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/umleitung-der-linie-62-im-stadtteil-jungbusch/"
+  ],
+  "indexCheckedAt": "2026-12-27T02:13:12.207343+00:00",
+  "lastAttemptAt": "2026-12-27T02:13:12.207343+00:00"
 }

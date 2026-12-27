@@ -23,6 +23,37 @@ class Calendar(unittest.TestCase):
   d=collect(lambda u:RAW.replace(b'DTSTAMP:20261227T195805Z',b'DTSTAMP:20261229T195805Z'),clock=lambda:NOW);self.assertFalse(d['ok']);self.assertIsNone(d['retrievedAt'])
  def test_cancelled_status_is_preserved(self):self.assertEqual(parse(RAW.replace(b'STATUS:CONFIRMED',b'STATUS:CANCELLED'))['providerStatus'],'CANCELLED')
 class Pipeline(unittest.TestCase):
+ def test_berlin_failure_keeps_calendar_independent_and_original_berlin_clock(self):
+  import tempfile,json
+  from unittest.mock import patch
+  import refresh_public_data as rp
+  berlin={'events':[dict(id='berlin-fixture',title='Official fixture',city='Berlin',start='2026-12-28T10:00:00+01:00',location='Originalplatz',url='https://www.berlin.de/polizei/fixture')],'coverage':'Berlin fixture','sourceTime':None}
+  with tempfile.TemporaryDirectory() as tmp:
+   root=pathlib.Path(tmp);current=[NOW]
+   def collector(fetch,previous=None):return collect(fetch,previous,lambda:current[0])
+   def net(url):return RAW if url==SOURCE else b'primary'
+   with patch.object(rp,'ROOT',root),patch.object(rp,'now',side_effect=lambda:current[0].isoformat()),patch('assembly_calendar.collect',side_effect=collector),patch.object(rp,'fetch',side_effect=net):
+    with patch.object(rp,'parse',return_value=berlin.copy()):
+     _,status=rp.refresh_one('demonstrations')
+    self.assertTrue(status['ok']);first=json.loads((root/'demonstrations.json').read_text());current[0]+=dt.timedelta(hours=2)
+    with patch.object(rp,'parse',side_effect=ValueError('Berlin partial response')):
+     _,status=rp.refresh_one('demonstrations')
+    failed=json.loads((root/'demonstrations.json').read_text());self.assertFalse(status['ok']);self.assertEqual(status['lastSuccessfulAt'],first['updated_at']);self.assertTrue(status['retained']);self.assertEqual(failed['updated_at'],first['updated_at']);self.assertEqual(failed['retrievedAt'],first['retrievedAt']);self.assertEqual(failed['events'],first['events']);self.assertFalse(failed['berlinStatus']['ok']);self.assertTrue(failed['calendar']['ok']);self.assertEqual(failed['calendar']['retrievedAt'],current[0].isoformat())
+    current[0]+=dt.timedelta(minutes=1)
+    with patch.object(rp,'parse',return_value=berlin.copy()):
+     _,status=rp.refresh_one('demonstrations')
+    recovered=json.loads((root/'demonstrations.json').read_text());self.assertTrue(status['ok']);self.assertTrue(recovered['berlinStatus']['ok']);self.assertNotEqual(recovered['updated_at'],first['updated_at']);self.assertEqual(recovered['calendar'],failed['calendar'])
+ def test_initial_berlin_failure_or_poisoned_archive_cannot_invent_primary_success(self):
+  import tempfile,json
+  from unittest.mock import patch
+  import refresh_public_data as rp
+  for previous in [None,dict(source=rp.URLS['demonstrations'][1],updated_at=NOW.isoformat(),events=[dict(id='bad',title='bad',city='Berlin',start='x',location='x',url='javascript:invalid')])]:
+   with self.subTest(previous=previous),tempfile.TemporaryDirectory() as tmp:
+    root=pathlib.Path(tmp)
+    if previous is not None:(root/'demonstrations.json').write_text(json.dumps(previous))
+    with patch.object(rp,'ROOT',root),patch.object(rp,'now',return_value=NOW.isoformat()),patch.object(rp,'parse',side_effect=ValueError('invalid primary')),patch.object(rp,'fetch',return_value=RAW),patch('assembly_calendar.collect',side_effect=lambda fetch,prior:collect(fetch,prior,lambda:NOW)):
+     _,status=rp.refresh_one('demonstrations')
+    d=json.loads((root/'demonstrations.json').read_text());self.assertFalse(status['ok']);self.assertFalse(status['retained']);self.assertIsNone(status['lastSuccessfulAt']);self.assertIsNone(d['updated_at']);self.assertIsNone(d['retrievedAt']);self.assertEqual(d['events'],[]);self.assertTrue(d['calendar']['ok'])
  def test_partial_calendar_failure_preserves_berlin_and_calendar_original_clock(self):
   import tempfile,json
   from unittest.mock import patch
@@ -44,3 +75,4 @@ class Pipeline(unittest.TestCase):
      kind,status=rp.refresh_one('demonstrations')
     after=json.loads((root/'demonstrations.json').read_text());self.assertTrue(status['ok']);self.assertEqual(after['events'],first['events']);self.assertFalse(after['calendar']['ok']);self.assertEqual(after['calendar']['retrievedAt'],first['calendar']['retrievedAt']);self.assertEqual(after['calendar']['events'],first['calendar']['events'])
 if __name__=='__main__':unittest.main()
+

@@ -133,6 +133,20 @@ def parse(kind, raw):
   return dict(vulnerabilities=rows,sourceTime=d['dateReleased'],dateReleased=d['dateReleased'],scope='CISA Known Exploited Vulnerabilities, keine Feststellung lokaler Vorfälle')
  raise ValueError('Unknown source')
 
+def assembly_archive(previous, source):
+ """Only a structurally valid original Berlin snapshot may be retained."""
+ try:
+  if not isinstance(previous,dict) or previous.get('source')!=source:return None
+  if not isinstance(previous.get('updated_at'),str) or previous.get('retrievedAt')!=previous['updated_at']:return None
+  stamp=dt.datetime.fromisoformat(previous['updated_at'].replace('Z','+00:00'))
+  if stamp.tzinfo is None or stamp>dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=5):return None
+  events=previous['events']
+  if not isinstance(events,list) or len(events)>5000:return None
+  if any(not isinstance(e,dict) or any(not isinstance(e.get(k),str) for k in ['id','title','city','start','location','url']) or not e['url'].startswith('https://www.berlin.de/polizei/') for e in events):return None
+  if len({e['id'] for e in events})!=len(events):return None
+  return dict(previous)
+ except (KeyError,TypeError,ValueError):return None
+
 def refresh_one(kind):
  name,url=URLS[kind];checked=now()
  try:
@@ -149,10 +163,19 @@ def refresh_one(kind):
    data=enrich_recent(parse(kind,fetch(url)),fetch)
   elif kind=='demonstrations':
    from assembly_calendar import collect as collect_calendar
-   try:previous=json.loads((ROOT/name).read_text()).get('calendar')
+   try:previous=json.loads((ROOT/name).read_text())
    except (ValueError,OSError):previous=None
-   data=parse(kind,fetch(url))
-   data['calendar']=collect_calendar(fetch,previous)
+   calendar=collect_calendar(fetch,previous.get('calendar') if isinstance(previous,dict) else None)
+   try:data=parse(kind,fetch(url))
+   except Exception as primary_error:
+    # A Berlin outage must not suppress a separately validated calendar result.
+    # Preserve the last successful Berlin clock, including on an initial outage.
+    data=assembly_archive(previous,url) or dict(events=[],updated_at=None,retrievedAt=None,source=url,sourceTime=None,coverage='Kein bestätigter Berliner Terminbestand; keine Aussage über stattfindende Versammlungen.')
+    checked=now();error=f'{type(primary_error).__name__}: {primary_error}'
+    data.update(calendar=calendar,berlinStatus=dict(ok=False,checkedAt=checked,error=error))
+    atomic(name,data)
+    return kind,dict(ok=False,checkedAt=checked,lastSuccessfulAt=data['updated_at'],source=url,file=name,error=error,retained=data['updated_at'] is not None)
+   data.update(calendar=calendar,berlinStatus=dict(ok=True,checkedAt=now()))
   elif kind=='travel':
    try:data=parse(kind,fetch(url))
    except (SourceVerificationRequired,urllib.error.URLError,TimeoutError,ValueError,ET.ParseError) as rss_error:
@@ -185,3 +208,4 @@ def main(kinds=None):
  for kind,result in results.items():print(kind,'OK' if result['ok'] else result['error'])
  return 0 if all(x['ok'] for x in results.values()) else 1
 if __name__=='__main__':sys.exit(main(sys.argv[1:] or None))
+

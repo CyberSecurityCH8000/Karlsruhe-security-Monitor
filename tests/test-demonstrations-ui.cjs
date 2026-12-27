@@ -32,7 +32,16 @@ async function setup(first){
  await regional.refresh({...newer,calendar:{...calendar,ok:false,events:[],retrievedAt:null}});assert.equal(rl.children.length,1,'failed empty supplement keeps local last-good event');assert.match(rs.textContent,/ARCHIV/);
  await regional.refresh({...newer,calendar:{...calendar,events:[{...calEvent,url:'javascript:invalid'}]}});assert.equal(rl.children[0].children[2].href,calEvent.url);assert.match(rs.textContent,/ARCHIV/);
  await regional.refresh({...newer,calendar});assert.match(rs.textContent,/Geprüfter Einzelkalender/);
+ const brokenBerlin={ok:false,checkedAt:fresh.updated_at,error:'Berlin unavailable'};
+ await regional.refresh({...fresh,berlinStatus:brokenBerlin,calendar});assert.match(regional.panel.children[1].textContent,/Archiv|fehlgeschlagen/);assert.match(rs.textContent,/Geprüfter Einzelkalender/);assert.equal(rl.children.length,1);
+ const initialRegional=await setup({events:[],updated_at:null,retrievedAt:null,berlinStatus:brokenBerlin,calendar});assert.equal(initialRegional.panel.children[4].children.length,1);assert.match(initialRegional.panel.children[1].textContent,/Kein bestätigter Berliner/);assert.match(initialRegional.panel.children[6].textContent,/Geprüfter Einzelkalender/);
+ const archivedBerlin=await setup({...fresh,source:'https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/index.php/index/all.json?q=',updated_at:'2020-01-01T00:00:00Z',berlinStatus:brokenBerlin,calendar});assert.equal(archivedBerlin.panel.children[4].children.length,50);assert.match(archivedBerlin.panel.children[1].textContent,/2020/);assert.match(archivedBerlin.panel.children[1].textContent,/Archiv/);assert.match(archivedBerlin.panel.children[6].textContent,/Geprüfter Einzelkalender/);
+ await initialRegional.refresh(new Error('offline'));assert.equal(initialRegional.panel.children[4].children.length,1,'calendar-only initial archive survives a later whole-file failure');assert.match(initialRegional.panel.children[6].textContent,/ARCHIV/);
+ await initialRegional.refresh({...fresh,calendar});assert.equal(initialRegional.panel.children[4].children.length,50);assert.ok(!initialRegional.panel.children[1].textContent.includes('Archiv'),'successful primary recovery clears only the primary error');
+ await regional.refresh(new Error('offline'));assert.match(rs.textContent,/ARCHIV/);await regional.refresh({...fresh,calendar});assert.match(rs.textContent,/Geprüfter Einzelkalender/);
  await regional.advance(61*60000);assert.match(rs.textContent,/ARCHIV/);assert.equal(rl.children.length,1);assert.equal(calEvent.responseGeneratedAt,fresh.updated_at);
+ console.log('PASS independent sources: Berlin error/initial outage/stale archive preserves fresh Karlsruhe; HTTP failure archives both; independent recovery retains original clocks');
  console.log('PASS regional assembly UI: Berlin preserved; independent public-calendar identity, Berlin local time, duration conflict, no invented points/official confirmation, source failure/empty/malformed retention, recovery and minute archive age');
  console.log('PASS assembly UI: both views, bounded pagination, long-term search, original clocks, text/link safety, duplicate/stale rejection, persistent offline archive, empty recovery and layer toggle; no invented points');
 })().catch(e=>{console.error(e);process.exitCode=1});
+

@@ -1,7 +1,7 @@
 /* Only public, same-origin app assets are archived. No GPS, subscriptions or API bodies. */
-const CACHE='ka-monitor-v34-bw-validated-archive';
-const SHELL=['./bb-construction.js','./bw-construction.js','./demonstrations-ui.js','./stuttgart-verkehr.js','./mannheim-netz.js','./mannheim-verkehr.js','./kvv-departures.js','./utility-publications.js','./additional-sources.js','./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./soc-icon-192.png','./soc-icon-512.png','./startbild-gold.webp','./monitor-status.js','./device-location.js','./nina-national.js','./kvv-panel.js','./traffic-alerts.js','./traffic-platform.css','./construction-model.js','./construction-layer.js','./route-archive-model.js','./route-archive.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
-const PUBLIC_JSON=['traffic/construction/bb-current.json.gz','traffic/construction/bw-current.json.gz','traffic/vrn-ems.json','traffic/vrn-netz/lines.json.gz','traffic/vrn-netz/stops.json.gz','traffic/rnv-notices.json','stuttgart-netz.json','kvv-departures.json','utility-publications.json','cert-bund.json','pegel-maxau.json','traffic/route-archive.json.gz','traffic/construction/status.json','traffic/construction/index.json.gz','traffic/construction/cities.json.gz','traffic/construction/adb-short.json.gz','traffic/construction/adb-long.json.gz','traffic/construction/bw-roads.json.gz','traffic/construction/nrw-roads.json.gz','traffic/construction/bb-roads.json.gz','traffic/construction/munich-roads.json.gz','traffic/national-alerts.json.gz','kvv-notices.json','kvv-source-status.json','nina-national.json','warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
+const CACHE='ka-monitor-v35-munich-archive';
+const SHELL=['./munich-construction.js','./bb-construction.js','./bw-construction.js','./demonstrations-ui.js','./stuttgart-verkehr.js','./mannheim-netz.js','./mannheim-verkehr.js','./kvv-departures.js','./utility-publications.js','./additional-sources.js','./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./soc-icon-192.png','./soc-icon-512.png','./startbild-gold.webp','./monitor-status.js','./device-location.js','./nina-national.js','./kvv-panel.js','./traffic-alerts.js','./traffic-platform.css','./construction-model.js','./construction-layer.js','./route-archive-model.js','./route-archive.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
+const PUBLIC_JSON=['traffic/construction/munich-current.json.gz','traffic/construction/bb-current.json.gz','traffic/construction/bw-current.json.gz','traffic/vrn-ems.json','traffic/vrn-netz/lines.json.gz','traffic/vrn-netz/stops.json.gz','traffic/rnv-notices.json','stuttgart-netz.json','kvv-departures.json','utility-publications.json','cert-bund.json','pegel-maxau.json','traffic/route-archive.json.gz','traffic/construction/status.json','traffic/construction/index.json.gz','traffic/construction/cities.json.gz','traffic/construction/adb-short.json.gz','traffic/construction/adb-long.json.gz','traffic/construction/bw-roads.json.gz','traffic/construction/nrw-roads.json.gz','traffic/construction/bb-roads.json.gz','traffic/construction/munich-roads.json.gz','traffic/national-alerts.json.gz','kvv-notices.json','kvv-source-status.json','nina-national.json','warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
  function validBW(d){
   if(d?.schemaVersion!==1||d.sourceId!=='bw-roads'||d.sourceTime!==null||d.gps!==false||!Number.isFinite(Date.parse(d.retrievedAt))||Date.parse(d.retrievedAt)>Date.now()+60000||d.data?.type!=='FeatureCollection'||!Array.isArray(d.data.features)||!d.data.features.length||d.data.features.length>20000||d.featureCount!==d.data.features.length)return false;
   const ids=new Set(),depths={Point:0,MultiPoint:1,LineString:1,MultiLineString:2,Polygon:2,MultiPolygon:3};
@@ -27,7 +27,37 @@ const PUBLIC_JSON=['traffic/construction/bb-current.json.gz','traffic/constructi
   const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
   return raw.features.every(f=>{const p=f?.properties,g=f?.geometry;if(f?.type!=='Feature'||f.srsName!==crs||!p||typeof p.ID!=='string'||!p.ID||ids.has(p.ID)||!['Art','Ortsangabe','Straßenummner','Verkehrsinformation','Status_Fahrstreifen'].every(k=>typeof p[k]==='string')||!['Baustellen_Beginn','Baustellen_Ende','Zeitstempel'].every(k=>day(p[k]))||p.Baustellen_Ende<p.Baustellen_Beginn||!g||!Object.hasOwn(depths,g.type)||!coords(g.coordinates,depths[g.type]))return false;ids.add(p.ID);return true});
  }
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
+ function validateMunich(d){
+  const at=Date.parse(d?.retrievedAt),source='https://geoportal.muenchen.de/geoserver/mor_wfs/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=mor_wfs:baustellen_opendata&outputFormat=application/json&srsName=EPSG:4326';
+  if(d?.schemaVersion!==1||d.source!==source||d.sourceTime!==null||d.license!=='DL-DE BY 2.0'||!/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(d.retrievedAt)||!Number.isFinite(at)||at>Date.now()+60000||!Array.isArray(d.records)||!d.records.length||d.records.length>20000||d.count!==d.records.length||!['rawSha256','contentSha256'].every(k=>typeof d[k]==='string'&&/^[a-f0-9]{64}$/.test(d[k])))return false;
+  const ids=new Set();
+  function day(value,start){
+   if(start&&value==='Beginn vor mehr als einem Jahr')return true;
+   if(typeof value!=='string')return false;
+   const m=/^(\d\d)\.(\d\d)\.(\d{4})(?: (\d\d):(\d\d))?$/.exec(value);if(!m)return false;
+   const y=+m[3],mo=+m[2],da=+m[1],date=new Date(Date.UTC(y,mo-1,da));
+   return date.getUTCFullYear()===y&&date.getUTCMonth()===mo-1&&date.getUTCDate()===da&&(!m[4]||+m[4]<24&&+m[5]<60);
+  }
+  function geometry(g){
+   if(!g||!['Polygon','MultiPolygon'].includes(g.type))return false;
+   const polygons=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+   return Array.isArray(polygons)&&polygons.length>0&&polygons.every(p=>Array.isArray(p)&&p.length>0&&p.every(r=>Array.isArray(r)&&r.length>=4&&r.every(c=>Array.isArray(c)&&c.length===2&&c.every(x=>typeof x==='number'&&Number.isFinite(x))&&c[0]>=11&&c[0]<=12.2&&c[1]>=47.7&&c[1]<=48.6)&&r[0][0]===r.at(-1)[0]&&r[0][1]===r.at(-1)[1]));
+  }
+  return d.records.every(r=>{
+   const p=r?.properties;if(!p||typeof r.sourceResponseId!=='string'||!r.sourceResponseId||ids.has(r.sourceResponseId)||typeof r.contentId!=='string'||!/^[a-f0-9]{64}$/.test(r.contentId)||!geometry(r.geometry))return false;
+   ids.add(r.sourceResponseId);
+   return ['strasse_hausnr','art','beschreibung','beeintraechtigung','betroffene_bereiche','weitere_info','kontakt_oeffentlich','fachliche_id'].every(k=>p[k]===null||typeof p[k]==='string')&&day(p.beginn_datum_kombiniert,true)&&day(p.ende_datum_kombiniert,false);
+  });
+ }
+
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{
+ // Preserve public snapshot clocks during a shell-cache upgrade; never copy private routes.
+ for(const name of (await caches.keys()).reverse()){
+  if(!name.startsWith('ka-monitor-')||name===CACHE)continue;
+  const previous=await caches.open(name);
+  for(const path of PUBLIC_JSON){const key=new URL(path,self.registration.scope).href;if(await cache.match(key))continue;const saved=await previous.match(key);if(saved?.ok)await cache.put(key,saved)}
+ }
+ await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url),base=new URL('./',self.registration.scope);
@@ -44,7 +74,11 @@ self.addEventListener('fetch',event=>{
    if(!response.ok)throw Error('Snapshot HTTP '+response.status);
    if(response.ok){
     // Never replace a successful archive with a malformed JSON/error page.
-    if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='traffic/construction/bb-current.json.gz'){
+    if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='traffic/construction/munich-current.json.gz'){
+     if(!validateMunich(d))throw Error('Invalid Munich snapshot');
+     const prior=await cache.match(key);
+     if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validateMunich(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older Munich snapshot')}
+    }if(relative==='traffic/construction/bb-current.json.gz'){
      if(!validateBB(d))throw Error('Invalid BB snapshot');
      const prior=await cache.match(key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validateBB(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older BB snapshot')}
@@ -63,8 +97,8 @@ self.addEventListener('fetch',event=>{
   }catch{
    const archived=await cache.match(key);
    if(archived){
-    if(relative==='travel-updates.json'||relative==='traffic/construction/bb-current.json.gz'||relative==='traffic/construction/bw-current.json.gz'){
-     try{const aa=relative==='travel-updates.json',validate=aa?validTravel:relative==='traffic/construction/bw-current.json.gz'?validBW:validateBB,body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if(validate(await body.json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
+    if(relative==='traffic/construction/munich-current.json.gz'||relative==='travel-updates.json'||relative==='traffic/construction/bb-current.json.gz'||relative==='traffic/construction/bw-current.json.gz'){
+     try{const aa=relative==='travel-updates.json',validate=aa?validTravel:relative==='traffic/construction/munich-current.json.gz'?validateMunich:relative==='traffic/construction/bw-current.json.gz'?validBW:validateBB,body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if(validate(await body.json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
     }else return archived;
    }
    return isJson?new Response(JSON.stringify({error:'offline',updated_at:null}),{status:503,headers:{'Content-Type':'application/json'}}):new Response('<!doctype html><html lang="de"><meta charset="utf-8"><h1>Offlinearchiv fehlt</h1><p>Diese Ansicht wurde noch nicht online geladen. Keine Entwarnung.</p></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});
@@ -107,6 +141,3 @@ self.addEventListener('notificationclick',event=>{
  try{const u=new URL(event.notification.data?.url||'./lage.html',self.registration.scope);if(u.origin===target.origin&&u.pathname.startsWith(new URL(self.registration.scope).pathname))target=u}catch{}
  event.waitUntil(self.clients.openWindow(target.href));
 });
-
-
-

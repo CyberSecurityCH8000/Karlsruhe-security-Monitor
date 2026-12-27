@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm');let n=0;
 for(const f of ['index.html','lage.html'])for(const m of fs.readFileSync(f,'utf8').matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)){new vm.Script(m[1],{filename:f});n++}
-for(const f of ['bb-construction.js','mannheim-netz.js','mannheim-verkehr.js','kvv-departures.js','utility-publications.js','additional-sources.js','sw.js','monitor-status.js','device-location.js','nina-national.js','demonstrations-ui.js','kvv-panel.js','traffic-alerts.js','construction-model.js','construction-layer.js'])new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});
+for(const f of ['munich-construction.js','bb-construction.js','mannheim-netz.js','mannheim-verkehr.js','kvv-departures.js','utility-publications.js','additional-sources.js','sw.js','monitor-status.js','device-location.js','nina-national.js','demonstrations-ui.js','kvv-panel.js','traffic-alerts.js','construction-model.js','construction-layer.js'])new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});
 console.log(`PASS ${n} inline scripts + service worker/status syntax`);
 
 
@@ -56,3 +56,6 @@ require('node:child_process').execFileSync(process.execPath,['tests/test-bb-cons
 
 // BW archive provenance must stay explicit even while the browser is online.
 require('node:child_process').execFileSync(process.execPath,['tests/test-bw-construction-ui.cjs'],{stdio:'inherit'});
+
+// Independent Munich geometry and offline provenance regression.
+require('node:child_process').execFileSync(process.execPath,['tests/test-munich-construction.cjs'],{stdio:'inherit'});

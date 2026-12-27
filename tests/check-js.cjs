@@ -53,3 +53,6 @@ const lines={type:'FeatureCollection',features:[{type:'Feature',properties:{lini
 
 // Independent BB UI regression is part of both existing CI entry points.
 require('node:child_process').execFileSync(process.execPath,['tests/test-bb-construction-ui.cjs'],{stdio:'inherit'});
+
+// BW archive provenance must stay explicit even while the browser is online.
+require('node:child_process').execFileSync(process.execPath,['tests/test-bw-construction-ui.cjs'],{stdio:'inherit'});

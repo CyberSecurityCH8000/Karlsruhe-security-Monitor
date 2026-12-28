@@ -1,8 +1,30 @@
+-- Read actual installed expressions; do not test a disconnected copy of old policy.
 DO $test$
-DECLARE d text := pg_get_functiondef('soc_watchdog.recover()'::regprocedure);
+DECLARE
+  d text := pg_get_functiondef('soc_watchdog.recover()'::regprocedure);
+  freshness text;
+  cooldown text;
+  good boolean;
 BEGIN
- IF position('p.published_at>stamp-(CASE WHEN a.target=''national'' THEN interval ''15 minutes'' ELSE interval ''25 minutes'' END)' in d)=0 OR position('a.last_dispatch_at>stamp-(CASE WHEN a.target=''national'' THEN interval ''15 minutes'' ELSE interval ''30 minutes'' END)' in d)=0 THEN RAISE EXCEPTION 'Actual recovery thresholds differ'; END IF;
- IF (SELECT count(*) FROM cron.job WHERE jobname='security-monitor-public-watchdog' AND schedule='*/5 * * * *' AND active)<>1 THEN RAISE EXCEPTION 'Existing watchdog cron changed'; END IF;
- IF EXISTS(WITH cases(target,age_minutes,expected_fresh,expected_cooldown) AS (VALUES ('national',14,true,true),('national',15,false,false),('national',23,false,false),('security',23,true,true),('security',26,false,true),('kvv',29,false,true),('kvv',30,false,false)) SELECT 1 FROM cases WHERE (age_minutes < CASE WHEN target='national' THEN 15 ELSE 25 END)<>expected_fresh OR (age_minutes < CASE WHEN target='national' THEN 15 ELSE 30 END)<>expected_cooldown) THEN RAISE EXCEPTION 'Recovery boundary regression'; END IF;
+  SELECT m[1] INTO freshness FROM regexp_matches(d,
+    $r$p\.published_at>stamp-\((CASE[^\n]+END)\)$r$) m;
+  SELECT m[1] INTO cooldown FROM regexp_matches(d,
+    $r$a\.last_dispatch_at>stamp-\((CASE[^\n]+END)\)$r$) m;
+  IF freshness IS NULL OR cooldown IS NULL THEN RAISE EXCEPTION 'Missing installed recovery policy'; END IF;
+  IF (SELECT count(*) FROM cron.job WHERE jobname='security-monitor-public-watchdog'
+    AND schedule='*/5 * * * *' AND active)<>1 THEN RAISE EXCEPTION 'Existing watchdog cron changed'; END IF;
+  EXECUTE format('SELECT bool_and(
+    (a.age < (%s))=a.expected_fresh AND (a.age < (%s))=a.expected_cooldown)
+    FROM (VALUES
+      (''national'',interval ''14 minutes'',true,true),
+      (''national'',interval ''15 minutes'',false,false),
+      (''national'',interval ''23 minutes'',false,false),
+      (''security'',interval ''23 minutes'',false,false),
+      (''security'',interval ''26 minutes'',false,false),
+      (''kvv'',interval ''29 minutes'',false,false),
+      (''kvv'',interval ''30 minutes'',false,false)
+    ) AS a(target,age,expected_fresh,expected_cooldown)',freshness,cooldown) INTO good;
+  IF good IS DISTINCT FROM true THEN RAISE EXCEPTION 'Installed recovery boundary regression'; END IF;
 END;
 $test$;
+SELECT 'PASS: seven installed policy cases and unchanged five-minute cron' AS result;

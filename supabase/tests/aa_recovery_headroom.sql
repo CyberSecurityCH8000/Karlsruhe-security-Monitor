@@ -22,8 +22,10 @@ BEGIN
       (''security'',interval ''10 minutes'',interval ''599.89 seconds'',false,false),
       (''national'',interval ''899 seconds'',interval ''899 seconds'',true,true),
       (''national'',interval ''900 seconds'',interval ''900 seconds'',false,false),
-      (''kvv'',interval ''1499 seconds'',interval ''1799 seconds'',true,true),
-      (''kvv'',interval ''1500 seconds'',interval ''1800 seconds'',false,false),
+      (''kvv'',interval ''299 seconds'',interval ''539 seconds'',true,true),
+      (''kvv'',interval ''300 seconds'',interval ''540 seconds'',false,false),
+      (''kvv'',interval ''10 minutes'',interval ''599.89 seconds'',false,false),
+      (''kvv'',interval ''25 minutes'',interval ''30 minutes'',false,false),
       (''stuttgart'',interval ''82799 seconds'',interval ''1799 seconds'',true,true),
       (''stuttgart'',interval ''82800 seconds'',interval ''1800 seconds'',false,false)
      ) AS a(target,published_age,dispatch_age,fresh_expected,cool_expected)',
@@ -38,4 +40,4 @@ BEGIN
   END IF;
 END;
 $test$;
-SELECT 'PASS: installed policy, ten boundary cases, existing safety guards' AS result;
+SELECT 'PASS: installed policy, twelve boundary cases, existing safety guards' AS result;

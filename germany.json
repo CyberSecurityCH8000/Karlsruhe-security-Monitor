@@ -64,24 +64,6 @@
       "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 75 km/h (21 m/s, 41 kn, Bft 9) aus westlicher Richtung auf."
     },
     {
-      "district": "103156000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Göttingen",
-      "level": 3,
-      "start": 1798458840000,
-      "end": 1798563600000,
-      "description": "Es treten oberhalb 600 m Sturmböen mit Geschwindigkeiten zwischen 55 km/h (15 m/s, 30 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus westlicher, später aus südwestlicher Richtung auf."
-    },
-    {
-      "district": "109472000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis und Stadt Bayreuth",
-      "level": 3,
-      "start": 1798412400000,
-      "end": 1798498800000,
-      "description": "Es treten oberhalb 800 m Sturmböen mit Geschwindigkeiten zwischen 65 km/h (18 m/s, 35 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
-    },
-    {
       "district": "913073002",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Vorpommern-Rügen - Küste",
@@ -107,6 +89,24 @@
       "start": 1798513200000,
       "end": 1798585200000,
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus südwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
+      "district": "109472000",
+      "title": "Amtliche WARNUNG vor STURMBÖEN",
+      "region": "Kreis und Stadt Bayreuth",
+      "level": 3,
+      "start": 1798412400000,
+      "end": 1798498800000,
+      "description": "Es treten oberhalb 800 m Sturmböen mit Geschwindigkeiten zwischen 65 km/h (18 m/s, 35 kn, Bft 8) und 85 km/h (24 m/s, 47 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf."
+    },
+    {
+      "district": "103156000",
+      "title": "Amtliche WARNUNG vor STURMBÖEN",
+      "region": "Kreis Göttingen",
+      "level": 3,
+      "start": 1798458840000,
+      "end": 1798563600000,
+      "description": "Es treten oberhalb 600 m Sturmböen mit Geschwindigkeiten zwischen 55 km/h (15 m/s, 30 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus westlicher, später aus südwestlicher Richtung auf."
     },
     {
       "district": "901054002",
@@ -640,15 +640,6 @@
       "description": "Es treten oberhalb 600 m Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen um 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "103153000",
-      "title": "Amtliche WARNUNG vor STURMBÖEN",
-      "region": "Kreis Goslar",
-      "level": 3,
-      "start": 1798458840000,
-      "end": 1798563600000,
-      "description": "Es treten oberhalb 600 m Sturmböen mit Geschwindigkeiten zwischen 55 km/h (15 m/s, 30 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus westlicher, später aus südwestlicher Richtung auf."
-    },
-    {
       "district": "901051001",
       "title": "Amtliche WARNUNG vor WINDBÖEN",
       "region": "Kreis Dithmarschen - Binnenland",
@@ -656,6 +647,15 @@
       "start": 1798477200000,
       "end": 1798614000000,
       "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus nordwestlicher, später aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen um 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden."
+    },
+    {
+      "district": "103153000",
+      "title": "Amtliche WARNUNG vor STURMBÖEN",
+      "region": "Kreis Goslar",
+      "level": 3,
+      "start": 1798458840000,
+      "end": 1798563600000,
+      "description": "Es treten oberhalb 600 m Sturmböen mit Geschwindigkeiten zwischen 55 km/h (15 m/s, 30 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus westlicher, später aus südwestlicher Richtung auf."
     },
     {
       "district": "901051002",
@@ -1000,9 +1000,9 @@
       "description": "Es treten oberhalb 600 m Sturmböen mit Geschwindigkeiten zwischen 55 km/h (15 m/s, 30 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus westlicher, später aus südwestlicher Richtung auf."
     }
   ],
-  "sourceTime": 1798483285000,
+  "sourceTime": 1798483900000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2026-12-28T18:50:30.260304+00:00",
-  "retrievedAt": "2026-12-28T18:50:30.260304+00:00",
+  "updated_at": "2026-12-28T18:52:56.631685+00:00",
+  "retrievedAt": "2026-12-28T18:52:56.631685+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

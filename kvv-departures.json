@@ -2,33 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-28T01:05:27+01:00",
+  "sourceTime": "2026-12-28T01:20:26+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "a6565935a469ea29477211da2ff0de6fbdca5ef828cbbf80fc0b26c0d8ea40a3",
-      "operatorTripKey": "j27-kvv-21004-R-E.309",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-28T01:07:00+01:00",
-      "expectedAt": "2026-12-28T01:07:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "f41661500098fe339f807b2a048270312dfa64ef7dabc3829eab20c868094a55",
-      "operatorTripKey": "j27-kvv-21007-H-E.1370",
-      "line": "E",
-      "direction": "Essenweinstraße",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-28T01:19:00+01:00",
-      "expectedAt": "2026-12-28T01:19:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "1948fb1a9dc67a16d065c3281bd37d2e1af739ea1efd58fafc813ff29ef692f2",
       "operatorTripKey": "j27-kvv-21007-R-E.1",
@@ -366,11 +342,11 @@
       "positionType": "none"
     },
     {
-      "id": "070e26bc9ff97c5a753c8e5703df179c79848b6486a5edb4eb13f65251551109",
-      "operatorTripKey": "j27-kvv-21004-H-E.1117",
+      "id": "21eb2226d439163f7c92f2e5721e42ae111fb126c5a704b797556d7a8614c6b4",
+      "operatorTripKey": "j27-kvv-21004-R-E.22",
       "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
       "plannedAt": "2026-12-28T06:59:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -378,11 +354,11 @@
       "positionType": "none"
     },
     {
-      "id": "21eb2226d439163f7c92f2e5721e42ae111fb126c5a704b797556d7a8614c6b4",
-      "operatorTripKey": "j27-kvv-21004-R-E.22",
+      "id": "070e26bc9ff97c5a753c8e5703df179c79848b6486a5edb4eb13f65251551109",
+      "operatorTripKey": "j27-kvv-21004-H-E.1117",
       "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
       "plannedAt": "2026-12-28T06:59:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
@@ -484,6 +460,30 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "0644d112868bf0ab706e70a3c5b3ce6147aca223c39b4116bc08de1344aeaa38",
+      "operatorTripKey": "j27-kvv-21004-R-E.37",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-28T07:39:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "9733b9b6e6a4c30ac9abd875ac484eca9533d21291b576ca9989405557544876",
+      "operatorTripKey": "j27-kvv-21004-H-E.1128",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-28T07:39:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-28T00:05:28.169917+00:00",
-  "retrievedAt": "2026-12-28T00:05:28.169917+00:00",
+  "updated_at": "2026-12-28T00:20:27.293405+00:00",
+  "retrievedAt": "2026-12-28T00:20:27.293405+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

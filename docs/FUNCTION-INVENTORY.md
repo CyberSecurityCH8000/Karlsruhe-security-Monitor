@@ -850,3 +850,7 @@ Gzip Quelle20:35:16/Abruf20:35:37 ab21:05 über30Minuten alt. AutonomerLauf52374
 
 
 21-Uhr-Folgeabnahme: ReparierterLauf52375547080 undDaten-Pages52376087592 erfolgreich; echterSparse-Fetch undalle11Tests auchimRunner bestanden. ÖffentlichesGzip237Meldungen, Quelle21:10:16/Abruf21:10:35MEZ, Hash/Anzahl/Uhren mitöffentlichemStatus identisch. StartseitezeigtwiederaktuellenStand. AlteJoblogsbelegenzehnMinutenhängendenGit-Fetch, genaueUrsacheoffen. LageansichtzeigtKVV-Änderungen; derenabschließendenationaleBrowserabfrageTimeout, keinevollständigevisuelleAbnahme. DurlacherTorlautgesichertemBetreiberoriginalbeendet, Folgeausfällemöglich. VollständigesProtokoll docs/master-run-20261228-2100.md. Gesamtbaustellenarchiv/privateSites, Nutzungsbedingungen undGesamtabnahme bleibenoffen;37Zahlenunverändert.
+
+
+### 28.12.2026 ·23Uhr · neuer begrenzter Browsernachweis
+Lageansicht wieder erreichbar; nationalesGzip199Meldungen mit echterQuelle22:49:46/Abruf22:50:19 sowie KVV/VRN-Prognosen imBrowser bestätigt. Straßenkarte nach einmaligemReload mit Deutschlandbild/OSM-Attribution sichtbar. Vollständige Satelliten-/Hybrid-/Mobilabnahme weiterhin offen. AA200IDs und Bangladeschdetails gelesen/abgeglichen. Alle vier Watchdog-Probes22:55ok; achtTafeln88–103Sekundenalt. Protokoll docs/master-run-20261228-2300.md. Gesamtbaustellenarchiv rund380Stundenalt/privateSites blockiert; Nutzungsbedingungen und übrige Gesamtabnahmen offen. Keine Änderung der37Funktionszahlen.

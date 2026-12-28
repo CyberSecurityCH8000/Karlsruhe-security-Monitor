@@ -181,16 +181,20 @@ def refresh_one(kind):
     return kind,dict(ok=False,checkedAt=checked,lastSuccessfulAt=data['updated_at'],source=url,file=name,error=error,retained=data['updated_at'] is not None)
    data.update(calendar=calendar,berlinStatus=dict(ok=True,checkedAt=now()))
   elif kind=='travel':
-   try:data=parse(kind,fetch(url))
+   # RSS is only a list of recent changes, never a complete country archive.
+   # A recovered RSS transport must not downgrade validated OpenData coverage.
+   try:parse(kind,fetch(url))
    except (SourceVerificationRequired,urllib.error.URLError,TimeoutError,ValueError,ET.ParseError) as rss_error:
-    from travel_opendata import collect,SOURCE
-    try:previous=json.loads((ROOT/name).read_text())
-    except (ValueError,OSError):previous=None
-    try:data=collect(fetch,previous)
-    except Exception as api_error:
-     raise RuntimeError(f'AA RSS unavailable ({rss_error}); documented OpenData fallback failed ({api_error}); retained previous data; contact https://www.diplo.de/kontakt') from api_error
-    url=SOURCE
-    data['fallbackReason']=str(rss_error)
+    rss_reason=str(rss_error)
+   else:rss_reason='RSS available but limited to recent updates; complete OpenData country details required'
+   from travel_opendata import collect,SOURCE
+   try:previous=json.loads((ROOT/name).read_text())
+   except (ValueError,OSError):previous=None
+   try:data=collect(fetch,previous)
+   except Exception as api_error:
+    raise RuntimeError(f'AA RSS status ({rss_reason}); documented OpenData fallback failed ({api_error}); retained previous data; contact https://www.diplo.de/kontakt') from api_error
+   url=SOURCE
+   data['fallbackReason']=rss_reason
   else:data=parse(kind,fetch(url))
   retrieved=now()
   data.update(updated_at=retrieved,retrievedAt=retrieved,source=url)

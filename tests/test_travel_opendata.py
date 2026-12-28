@@ -53,4 +53,23 @@ class OpenData(unittest.TestCase):
    _,status=feeds.refresh_one('travel');d=json.loads((pathlib.Path(root)/'travel-updates.json').read_text())
    self.assertTrue(status['ok']);self.assertEqual(status['source'],aa.SOURCE);self.assertEqual(d['countryCount'],150)
    self.assertEqual(d['sourceTime'],status['sourceTime']);self.assertNotEqual(d['sourceTime'],d['retrievedAt'])
+ def test_recovered_rss_never_downgrades_complete_country_coverage(self):
+  rss=b'<rss><channel><item><title>Recent update</title><link>https://www.auswaertiges-amt.de/de/example</link></item></channel></rss>'
+  previous=aa.collect(self.fetch);previous['updated_at']='2026-12-27T10:00:00Z'
+  for blocked in (False,True):
+   with self.subTest(blocked=blocked),tempfile.TemporaryDirectory() as root:
+    path=pathlib.Path(root)/'travel-updates.json';path.write_text(json.dumps(previous));old=path.read_bytes()
+    def fetch(url):
+     if url==feeds.URLS['travel'][1]:return rss
+     if blocked:raise ValueError('OpenData unavailable')
+     return self.fetch(url)
+    with patch.object(feeds,'ROOT',pathlib.Path(root)),patch.object(feeds,'fetch',side_effect=fetch):
+     _,status=feeds.refresh_one('travel')
+    if blocked:
+     self.assertFalse(status['ok']);self.assertEqual(path.read_bytes(),old)
+     self.assertEqual(status['lastSuccessfulAt'],previous['updated_at'])
+    else:
+     d=json.loads(path.read_text());self.assertTrue(status['ok'])
+     self.assertEqual(d['type'],'complete_official_country_details');self.assertEqual(d['countryCount'],150)
+     self.assertEqual(d['sourceTime'],previous['sourceTime']);self.assertEqual(status['source'],aa.SOURCE)
 if __name__=='__main__':unittest.main()

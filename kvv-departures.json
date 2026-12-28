@@ -2,33 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-28T23:05:30+01:00",
+  "sourceTime": "2026-12-28T23:20:31+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "cb7e17f7cd9e366e46badafa29bc771419b419c87e8edc2ac33c02ef0c8795db",
-      "operatorTripKey": "j27-kvv-21004-R-E.475",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-28T23:07:00+01:00",
-      "expectedAt": "2026-12-28T23:07:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "8d7e5de90ef288a4ab522301c85155eb13dfb23ad7a5228dadf2c0cc8a55ef77",
-      "operatorTripKey": "j27-kvv-17031-R-E.48",
-      "line": "ALT31",
-      "direction": "Hagsfeld Bahnhof",
-      "platform": "Bstg. A",
-      "plannedAt": "2026-12-28T23:18:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
-      "positionType": "none"
-    },
     {
       "id": "2f1361d549ce7aa1d6311dd83f0204e9551319ba6d6049d2480a435c1a3b98b0",
       "operatorTripKey": "j27-kvv-21004-H-E.1523",
@@ -96,9 +72,9 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-29T00:20:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-29T00:20:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -474,12 +450,36 @@
       "positionType": "none"
     },
     {
+      "id": "3c0cc96242c96bf11611a383dbd68f28c9197effc0465f6f6a227ea6e9cfb9a4",
+      "operatorTripKey": "j27-kvv-21004-R-E.197",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-29T06:49:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
       "id": "aebdb9654b0fbe8575e11314cec443f30d1205f5efaa9ff10d8443d668d29728",
       "operatorTripKey": "j27-kvv-21004-H-E.1268",
       "line": "4",
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-29T06:49:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "f2abbae0bbf67255e863794f8d22990eb0bd18adbfd5c527481ee3a1fc28e294",
+      "operatorTripKey": "j27-kvv-21004-H-E.1272",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-29T06:59:00+01:00",
       "expectedAt": null,
       "delayMinutes": null,
       "status": "scheduled-only",
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-28T22:05:30.860705+00:00",
-  "retrievedAt": "2026-12-28T22:05:30.860705+00:00",
+  "updated_at": "2026-12-28T22:20:31.697197+00:00",
+  "retrievedAt": "2026-12-28T22:20:31.697197+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

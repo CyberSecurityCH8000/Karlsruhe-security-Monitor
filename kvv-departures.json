@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-29T16:56:03+01:00",
+  "sourceTime": "2026-12-29T17:02:29+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
     {
@@ -14,18 +14,6 @@
       "plannedAt": "2026-12-29T16:59:00+01:00",
       "expectedAt": "2026-12-29T17:02:00+01:00",
       "delayMinutes": 3,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "ef35e883307f4d020b65e3e0b0e1f621d6b1fa543681e89e732087b2e372d082",
-      "operatorTripKey": "j27-kvv-21004-H-E.1456",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-29T16:59:00+01:00",
-      "expectedAt": "2026-12-29T16:59:00+01:00",
-      "delayMinutes": 0,
       "status": "prediction",
       "positionType": "none"
     },
@@ -108,8 +96,8 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-29T17:29:00+01:00",
-      "expectedAt": "2026-12-29T17:29:00+01:00",
-      "delayMinutes": 0,
+      "expectedAt": "2026-12-29T17:30:00+01:00",
+      "delayMinutes": 1,
       "status": "prediction",
       "positionType": "none"
     },
@@ -484,6 +472,18 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "c87e8b206ef230bd526eebcd69a36d4416d12aa8181bf10719e2b15ec839f374",
+      "operatorTripKey": "j27-kvv-21004-R-E.458",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-29T20:17:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-29T15:56:04.149181+00:00",
-  "retrievedAt": "2026-12-29T15:56:04.149181+00:00",
+  "updated_at": "2026-12-29T16:02:30.556919+00:00",
+  "retrievedAt": "2026-12-29T16:02:30.556919+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

@@ -854,3 +854,7 @@ Gzip Quelle20:35:16/Abruf20:35:37 ab21:05 über30Minuten alt. AutonomerLauf52374
 
 ### 28.12.2026 ·23Uhr · neuer begrenzter Browsernachweis
 Lageansicht wieder erreichbar; nationalesGzip199Meldungen mit echterQuelle22:49:46/Abruf22:50:19 sowie KVV/VRN-Prognosen imBrowser bestätigt. Straßenkarte nach einmaligemReload mit Deutschlandbild/OSM-Attribution sichtbar. Vollständige Satelliten-/Hybrid-/Mobilabnahme weiterhin offen. AA200IDs und Bangladeschdetails gelesen/abgeglichen. Alle vier Watchdog-Probes22:55ok; achtTafeln88–103Sekundenalt. Protokoll docs/master-run-20261228-2300.md. Gesamtbaustellenarchiv rund380Stundenalt/privateSites blockiert; Nutzungsbedingungen und übrige Gesamtabnahmen offen. Keine Änderung der37Funktionszahlen.
+
+
+### 29.12.2026 ·1Uhr · nationaler Wiederanlauf mit mehr Vorlauf
+Neue Datenwiederherstellung durch schon vorhandenen Lauf52412354045/Pages52413151907: öffentlich163Meldungen, Quelle00:59:16/Abruf00:59:41MEZ, Hashbestätigung. Vorher Queue00:55:01–00:59:32. Nur nationale Recovery-Politik15/15 auf5/9Minuten geändert;19SQL-Grenzfälle bestanden, Definition/Rechte abgesichert. Automatischer Folgestart unter neuerPolitik noch offen, keine Dauertaktgarantie. Protokoll docs/master-run-20261229-0100.md und SQL-Testdatei. AA200IDs/Bangladeschdetail geprüft; Bedingungen/privateSites/Gesamtabnahme unverändert offen. Keine Änderung der37Funktionszahlen.

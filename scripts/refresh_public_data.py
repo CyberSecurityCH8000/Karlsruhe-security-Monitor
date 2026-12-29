@@ -195,6 +195,17 @@ def refresh_one(kind):
     raise RuntimeError(f'AA RSS status ({rss_reason}); documented OpenData fallback failed ({api_error}); retained previous data; contact https://www.diplo.de/kontakt') from api_error
    url=SOURCE
    data['fallbackReason']=rss_reason
+  elif kind=='cyber':
+   try:data=parse(kind,fetch(url))
+   except (urllib.error.URLError,TimeoutError,ValueError) as primary_error:
+    from cisa_mirror import collect as collect_mirror,MIRROR
+    try:previous=json.loads((ROOT/name).read_text())
+    except (ValueError,OSError):previous=None
+    try:data=collect_mirror(fetch,previous)
+    except Exception as mirror_error:
+     raise RuntimeError(f'CISA primary failed ({primary_error}); official mirror failed ({mirror_error}); retained previous data') from mirror_error
+    data['fallbackReason']=f'{type(primary_error).__name__}: {primary_error}'
+    url=MIRROR
   else:data=parse(kind,fetch(url))
   retrieved=now()
   data.update(updated_at=retrieved,retrievedAt=retrieved,source=url)

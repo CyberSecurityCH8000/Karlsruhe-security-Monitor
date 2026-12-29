@@ -180,6 +180,20 @@ def refresh_one(kind):
     atomic(name,data)
     return kind,dict(ok=False,checkedAt=checked,lastSuccessfulAt=data['updated_at'],source=url,file=name,error=error,retained=data['updated_at'] is not None)
    data.update(calendar=calendar,berlinStatus=dict(ok=True,checkedAt=now()))
+  elif kind=='gdacs':
+   try:data=parse(kind,fetch(url))
+   except (TimeoutError,urllib.error.URLError) as primary_error:
+    # Access denials, rate limits, invalid content and DNS failures never switch paths.
+    if isinstance(primary_error,urllib.error.HTTPError) or not (isinstance(primary_error,TimeoutError) or isinstance(getattr(primary_error,'reason',None),TimeoutError)):
+     raise
+    from gdacs_rss import timeout_fallback,TIMEOUT_FALLBACK
+    try:previous=json.loads((ROOT/name).read_text())
+    except (ValueError,OSError):previous=None
+    try:data=timeout_fallback(fetch(TIMEOUT_FALLBACK),previous)
+    except Exception as fallback_error:
+     raise RuntimeError(f'GDACS primary timed out; documented weekly fallback failed ({fallback_error}); retained previous data; contact https://www.gdacs.org/About/contactus.aspx') from fallback_error
+    url=TIMEOUT_FALLBACK
+    data['fallbackReason']='Primary GDACS RSS transport timed out; using the officially documented seven-day feed'
   elif kind=='travel':
    # RSS is only a list of recent changes, never a complete country archive.
    # A recovered RSS transport must not downgrade validated OpenData coverage.
@@ -227,5 +241,6 @@ def main(kinds=None):
  for kind,result in results.items():print(kind,'OK' if result['ok'] else result['error'])
  return 0 if all(x['ok'] for x in results.values()) else 1
 if __name__=='__main__':sys.exit(main(sys.argv[1:] or None))
+
 
 

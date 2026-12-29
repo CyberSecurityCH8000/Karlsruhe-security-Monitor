@@ -884,3 +884,7 @@ AA erneut mit 200 IDs/Metadaten und zwei vollständigen Originaltexten abgeglich
 
 
 12-Uhr-Folgeabnahme: Codecommit1c48698, Warnungs-CI52509232384 mit222Python-Tests/3übersprungen und vorhandenenJS-Prüfungen erfolgreich; Verkehrsworkflow52509232305 erfolgreich. Pages52509358447 erfolgreich12:20:01MEZ; neuerAdapter,AuditbelegundProtokollöffentlichbytegleich. NationalerFolge-Gzip280Meldungen,Quelle12:14:46/Abruf12:15:26MEZ,Hash/Uhren/Anzahlgleich. NeuesMIA-WerkzeugbleibtnurlokaleVorprüfungohneNetzwerkundohneProduktionsintegration;NutzungsumfangbeimWiederveröffentlicherungeklärt,Sites-/37-Funktionen-Gesamtabnahmeweiteroffen.
+
+
+### 29.12.2026 · 13 Uhr · VRN-Erneuerung vor der Archivgrenze
+Bestätigte Ursache: täglicher Lauf 52496613551 übersprang den noch knapp unter 24 Stunden alten Bestand; nächste tägliche Prüfung wäre zu spät. Vorhandener VRN-Workflow auf stündliche lokale Prüfung, Erneuerungsgrenze auf 23 Stunden vorgezogen. Neue Grenz-/Fehlerfalltests und bestehende VRN-Tests lokal erfolgreich. Frische Bestände erzeugen keine Quellenanfrage. Produktivabruf, CI, Pages und Kartenabnahme stehen noch aus; keine Wiederherstellung vor deren Nachweis. AA 200 Einträge und zwei Volltexte identisch; National 271 aktuelle Meldungen; Watchdog/Cron/Boards tatsächlich geprüft. Protokoll docs/master-run-20261229-1300.md. Gesamtbaustellenarchiv rund 394 Stunden alt, Nutzungsumfang MIA-Wiederveröffentlichung ungeklärt; keine Änderung der 37-Funktionen-Zählung.

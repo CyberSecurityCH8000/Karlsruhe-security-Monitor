@@ -1,7 +1,7 @@
 name: VRN statisches Netz prüfen
 on:
   schedule:
-    - cron: '42 2 * * *'
+    - cron: '42 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -10,6 +10,7 @@ on:
       - 'scripts/update-vrn-netz.cjs'
       - 'mannheim-netz.js'
       - 'tests/test-vrn-snapshot.cjs'
+      - 'tests/test-vrn-refresh.cjs'
 permissions:
   contents: write
 concurrency:
@@ -27,7 +28,9 @@ jobs:
         with:
           node-version: 24
       - name: Validate geometry provenance and archive behavior
-        run: node tests/test-vrn-snapshot.cjs
+        run: |
+          node tests/test-vrn-snapshot.cjs
+          node tests/test-vrn-refresh.cjs
       - name: Refresh missing or stale daily geometry snapshots
         run: node scripts/update-vrn-netz.cjs
       - name: Publish only verified public VRN geometry
@@ -39,3 +42,4 @@ jobs:
           git commit -m 'Update verified daily VRN geometry cache'
           git pull --rebase
           git push
+

@@ -10,10 +10,12 @@ async function read(url,limit){
  for await(const part of r.body){n+=part.length;if(n>limit)throw Error('VRN source exceeds bounded size');parts.push(part)}
  return Buffer.concat(parts);
 }
-async function refresh(root=path.join(__dirname,'..'),rawDir=null){
- const output=path.join(root,'traffic/vrn-netz'),now=Date.now();let fresh=true;
- for(const kind of ['lines','stops']){try{const d=JSON.parse(zlib.gunzipSync(await fs.readFile(path.join(output,kind+'.json.gz'))));M.snapshot(d,kind,now);if(now-Date.parse(d.retrievedAt)>=86400000)fresh=false}catch{fresh=false}}
- if(fresh&&!rawDir){console.log('Verified VRN snapshots are less than 24h old; no large download');return}
+// Hourly checks need headroom before the UI's 24h archive boundary.
+const REFRESH_AFTER_MS=23*60*60*1000;
+async function refresh(root=path.join(__dirname,'..'),rawDir=null,now=Date.now()){
+ const output=path.join(root,'traffic/vrn-netz');let fresh=true;
+ for(const kind of ['lines','stops']){try{const d=JSON.parse(zlib.gunzipSync(await fs.readFile(path.join(output,kind+'.json.gz'))));M.snapshot(d,kind,now);if(now-Date.parse(d.retrievedAt)>=REFRESH_AFTER_MS)fresh=false}catch{fresh=false}}
+ if(fresh&&!rawDir){console.log('Verified VRN snapshots are less than 23h old; no source request or large download');return}
  const stage=[];
  for(const kind of ['lines','stops']){
   const f=M.feeds[kind],meta=JSON.parse(await read(f.url.replace(/\/data$/,'?f=json'),1000000));
@@ -30,5 +32,6 @@ async function refresh(root=path.join(__dirname,'..'),rawDir=null){
  await fs.mkdir(output,{recursive:true});for(const[k,b]of stage)await fs.writeFile(path.join(output,k+'.json.gz.tmp'),b);
  for(const[k]of stage)await fs.rename(path.join(output,k+'.json.gz.tmp'),path.join(output,k+'.json.gz'));
 }
-module.exports={refresh};
+module.exports={refresh,REFRESH_AFTER_MS};
 if(require.main===module)refresh(path.join(__dirname,'..'),process.argv[2]||null).catch(e=>{console.error(e.message);process.exitCode=1});
+

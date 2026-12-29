@@ -858,3 +858,7 @@ Lageansicht wieder erreichbar; nationalesGzip199Meldungen mit echterQuelle22:49:
 
 ### 29.12.2026 ·1Uhr · nationaler Wiederanlauf mit mehr Vorlauf
 Neue Datenwiederherstellung durch schon vorhandenen Lauf52412354045/Pages52413151907: öffentlich163Meldungen, Quelle00:59:16/Abruf00:59:41MEZ, Hashbestätigung. Vorher Queue00:55:01–00:59:32. Nur nationale Recovery-Politik15/15 auf5/9Minuten geändert;19SQL-Grenzfälle bestanden, Definition/Rechte abgesichert. Automatischer Folgestart unter neuerPolitik noch offen, keine Dauertaktgarantie. Protokoll docs/master-run-20261229-0100.md und SQL-Testdatei. AA200IDs/Bangladeschdetail geprüft; Bedingungen/privateSites/Gesamtabnahme unverändert offen. Keine Änderung der37Funktionszahlen.
+
+
+### 29.12.2026 · Stuttgart-Netztransport · neue Reparatur, Live-Abnahme zunächst offen
+Wiederkehrender Browserabruffehler bei12,9MBJSON. Neuer verlustfreier Gzip-Transport im bestehenden Workflow, Client-JSON-Fallback, SW-Archivpfad. Echter Snapshot1.155.146Byte statt12.896.282Byte, bytegleicher Roundtrip ohne neue Quellenzeit. 7neue Transportfälle+8UI-Prüfungen+21Python-Tests bestanden. Veröffentlichung/Browsernachprüfung separat zu bestätigen; keine Gesamtstatus-/37-Funktionen-Zählung geändert. Details docs/master-run-20261229-0600.md.

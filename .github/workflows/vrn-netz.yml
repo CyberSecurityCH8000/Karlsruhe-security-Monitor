@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '42 * * * *'
   workflow_dispatch:
+  # The existing Supabase watchdog dispatches this upstream workflow independently.
+  # Use only its completion event; never download or execute upstream artifacts.
+  workflow_run:
+    workflows: ['Amtliche Warnungen aktualisieren']
+    branches: [main]
+    types: [completed]
   push:
     branches: [main]
     paths:
@@ -18,6 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

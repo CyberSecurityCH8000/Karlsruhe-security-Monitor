@@ -61,3 +61,6 @@ require('node:child_process').execFileSync(process.execPath,['tests/test-bw-cons
 require('node:child_process').execFileSync(process.execPath,['tests/test-munich-construction.cjs'],{stdio:'inherit'});
 
 require('node:child_process').execFileSync(process.execPath,['tests/test-vrn-netz-ui.cjs'],{stdio:'inherit'});
+
+// CISA supplies dateAdded as a calendar day, without a publication clock.
+require('node:child_process').execFileSync(process.execPath,['tests/test-cisa-dates.cjs'],{stdio:'inherit'});

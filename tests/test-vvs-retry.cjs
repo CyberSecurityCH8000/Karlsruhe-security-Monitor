@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const source=fs.readFileSync('stuttgart-verkehr.js','utf8');
-const start=source.indexOf('async function refresh(force=false)'),end=source.indexOf('\ntry{const d=JSON.parse(localStorage',start);
+const start=source.indexOf('async function fetchSnapshot('),end=source.indexOf('\ntry{const d=JSON.parse(localStorage',start);
 assert(start>0&&end>start);
 let now=Date.parse('2026-12-13T14:00:00Z'),calls=0,mode='offline';
 const prior={retrieved_at:'2026-12-13T13:00:00Z',marker:'retained'},fresh={retrieved_at:'2026-12-13T14:01:00Z',marker:'new'};

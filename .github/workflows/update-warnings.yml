@@ -52,6 +52,7 @@ jobs:
           node tests/test-kvv-departures-ui.cjs
           node tests/test-vrn-snapshot.cjs
           node tests/test-vvs-current.cjs
+          node tests/test-vvs-fetch.cjs
           node tests/test-vvs-retry.cjs
           node tests/test-julia-release.mjs
           node tests/check-js.cjs

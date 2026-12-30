@@ -1,6 +1,12 @@
 name: Stuttgart VVS Soll-Netz
 on:
   workflow_dispatch:
+  # The existing independent watchdog drives the warning workflow.
+  # Recheck the VVS service day after completion; consume no upstream artifacts.
+  workflow_run:
+    workflows: ['Amtliche Warnungen aktualisieren']
+    branches: [main]
+    types: [completed]
   push:
     branches: [main]
     paths:
@@ -26,6 +32,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

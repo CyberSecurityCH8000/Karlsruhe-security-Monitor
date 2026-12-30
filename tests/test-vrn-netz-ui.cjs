@@ -6,15 +6,34 @@ const feature={type:'Feature',properties:{name:'Original geprüfte Linie'},geome
 const data={type:'FeatureCollection',features:[feature]};
 function packed(at=originalAt,sourceTime=originalSource){return {schemaVersion:1,kind:'lines',source:M.feeds.lines.url,license:'DL-DE BY 2.0',retrievedAt:new Date(at).toISOString(),sourceTime:new Date(sourceTime).toISOString(),data}}
 function node(tag,text){return{tag,textContent:text||'',style:{},children:[],append(...v){this.children.push(...v)},prepend(v){this.children.unshift(v)},setAttribute(){}}}
-async function scenario(cacheValue,server,archive=false){
+async function scenario(cacheValue,server,archive=false,options={}){
  let at=originalAt+600000,drawn=[],removed=0,fetches=0;const events={},timers=[],panel=node('section'),storage=new Map([['soc-vrn-netz-v1:lines',JSON.stringify(cacheValue)],['soc-vrn-netz-v1:lines:enabled','true']]);
  class Clock extends Date{constructor(...v){super(...(v.length?v:[at]))}static now(){return at}}
- const context={window:{securityMap:{removeLayer(){removed++},setView(){}}},document:{hidden:false,createElement:node,getElementById:()=>panel},navigator:{onLine:true},location:{origin:'https://example.test'},L:{canvas:()=>({}),geoJSON:d=>{drawn.push(JSON.parse(JSON.stringify(d)));return{addTo(){return this}}}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},Date:Clock,URL,AbortController,Uint8Array,TextDecoder,Blob,Response,DecompressionStream,console,Map,Set,setTimeout,clearTimeout,setInterval:f=>timers.push(f),addEventListener:(k,f)=>{const prior=events[k];events[k]=()=>{if(prior)prior();f()}},fetch:async()=>{fetches++;if(server instanceof Error)throw server;return{ok:true,headers:{get:()=>archive?'1':null},url:'https://example.test/traffic/vrn-netz/lines.json.gz',arrayBuffer:async()=>new TextEncoder().encode(JSON.stringify(server)).buffer}}};
+ const context={window:{securityMap:{removeLayer(){removed++},setView(){}}},document:{hidden:false,createElement:node,getElementById:()=>panel},navigator:{onLine:true},location:{origin:'https://example.test'},L:{canvas:()=>({}),geoJSON:d=>{if(options.drawError)throw new TypeError('renderer failed');drawn.push(JSON.parse(JSON.stringify(d)));return{addTo(){return this}}}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},Date:Clock,URL,AbortController,Uint8Array,TextDecoder,Blob,Response,DecompressionStream,console,Map,Set,setTimeout,clearTimeout,setInterval:f=>timers.push(f),addEventListener:(k,f)=>{const prior=events[k];events[k]=()=>{if(prior)prior();f()}},fetch:async()=>{fetches++;if(server instanceof Error)throw server;return{ok:options.http===undefined||options.http===200,status:options.http||200,headers:{get:()=>archive?'1':null},url:'https://example.test/traffic/vrn-netz/lines.json.gz',arrayBuffer:async()=>{if(options.readError)throw new TypeError('body failed');return options.bytes||new TextEncoder().encode(JSON.stringify(server)).buffer}}}};
  context.window.L=context.L;vm.runInNewContext(source,context);await new Promise(r=>setTimeout(r,40));const row=panel.children[0].children[4],status=row.children[1],toggle=row.children[0].children[0];
  return{status,storage,drawn,events,context,timers,toggle,fetches,removed,setTime:n=>at=n};
 }
 (async()=>{
  const cached={at:originalAt,sourceTime:originalSource,data};
+ const errors=[
+  [new TypeError('Failed to fetch'),{},/Transport · TypeError: Failed to fetch/],
+  [Object.assign(new Error('aborted'),{name:'AbortError'}),{},/Transport · AbortError/],
+  [packed(),{http:503},/Transport · Error: Serverexport HTTP 503/],
+  [packed(),{readError:true},/Antwort lesen · TypeError/],
+  [packed(),{bytes:new TextEncoder().encode('{').buffer},/JSON · SyntaxError/],
+  [packed(),{bytes:new Uint8Array([31,139,0,0]).buffer},/Gzip · /],
+  [{...packed(),source:'https://invalid.example/'},{},/Validierung · Error/],
+  [packed(),{drawError:true},/Kartenaufbau · TypeError/],
+ ];
+ for(const [reply,options,message] of errors){
+  const failed=await scenario(null,reply,false,options);
+  a.match(failed.status.textContent,/Netzexport nicht bestätigt/);
+  a.match(failed.status.textContent,message);
+  a.equal(failed.drawn.length,0,'failed processing cannot publish a geometry');
+  a.equal(failed.storage.get('soc-vrn-netz-v1:lines'),'null','failed processing cannot invent an archive or clocks');
+ }
+ console.log('PASS 8 actual VRN UI failure stages: transport/type, abort, HTTP503, body read, JSON, gzip, provenance, renderer; no synthetic archive/clocks');
+
  let s=await scenario(cached,packed(originalAt-60000));a.match(s.status.textContent,/Archivstand/);a.equal(s.drawn.length,1,'older server response must not replace the cached geometry');a.match(s.status.textContent,/19:00:00/,'original retrieval clock remains visible');a.match(s.status.textContent,/Quellenänderung/,'source clock survives archive restore');
  s=await scenario(cached,packed(originalAt+60000,originalSource-60000));a.equal(s.drawn.length,1,'new retrieval cannot hide a regressed source clock');a.match(s.status.textContent,/Archivstand/);
  s=await scenario(cached,new Error('offline'));a.equal(s.drawn.length,1);a.match(s.status.textContent,/Archivstand/);a.match(s.status.textContent,/Quellenänderung/);

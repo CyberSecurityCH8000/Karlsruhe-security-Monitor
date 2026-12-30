@@ -65,7 +65,36 @@ for(const [kind,f] of Object.entries(M.feeds)){
   return {at:d.at,sourceTime,data};
  }catch{}return null};
  function show(){if(!input.checked){status.textContent='Ebene ausgeschaltet.';return}const age=state.at?Math.floor((Date.now()-state.at)/3600000):null;status.textContent=state.at?(state.failed||age>=24?'Archivstand · ':'Netzexport · ')+new Date(state.at).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' (Abrufzeit, nicht Gültigkeitsdatum). '+state.count+(kind==='lines'?' Original-Linienabschnitte. ':' Haltestellenpunkte. ')+(state.sourceTime?'Quellenänderung '+new Date(state.sourceTime).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+'. ':'')+(state.failed?'Nächster Abruf automatisch; keine aktuelle Streckenbestätigung.'+(state.error?' '+state.error:''):'Keine Betriebszustandsaussage.'):(state.busy?'Originaldaten werden geladen …':state.failed?'Netzexport nicht bestätigt · '+state.error+' · letzter geprüfter Stand bleibt erhalten.':'Noch kein bestätigter Netzexport. Originalquelle verfügbar.');}
- async function refresh(){if(!input.checked||state.busy||navigator.onLine===false)return;if(state.at&&Date.now()-state.at<86400000&&!state.failed)return;if(Date.now()-state.attempt<900000)return;state.busy=true;state.attempt=Date.now();show();const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),30000);try{const r=await fetch(f.snapshot,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctl.signal});if(!r.ok||new URL(r.url).origin!==location.origin)throw Error('Serverexport nicht erreichbar');const packed=new Uint8Array(await r.arrayBuffer());if(packed.byteLength>15000000)throw Error('Netzexport zu groß');const body=packed[0]===31&&packed[1]===139?await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(packed);if(body.length>50000000)throw Error('Netzexport zu groß');const checked=M.snapshot(JSON.parse(body),kind);if(state.at&&(checked.at<state.at||state.sourceTime!==null&&checked.sourceTime<state.sourceTime))throw Error('Älterer Netzexport; letzter geprüfter Stand bleibt erhalten');draw(checked.data);const d=checked.data;state.at=checked.at;state.sourceTime=checked.sourceTime;state.failed=r.headers?.get('X-SOC-Archive')==='1'||Date.now()-state.at>=86400000;state.error=r.headers?.get('X-SOC-Archive')==='1'?'Serverabruf fehlgeschlagen; geprüfter Offlinebestand':'';try{const serial=JSON.stringify({at:state.at,sourceTime:state.sourceTime,data:d});if(serial.length<1800000)localStorage.setItem(key,serial)}catch{}}catch(e){state.failed=true;state.error=String(e?.message||'Abruf fehlgeschlagen').slice(0,120)}finally{clearTimeout(timeout);state.busy=false;show()}}
+ async function refresh(){
+  if(!input.checked||state.busy||navigator.onLine===false)return;
+  if(state.at&&Date.now()-state.at<86400000&&!state.failed)return;
+  if(Date.now()-state.attempt<900000)return;
+  state.busy=true;state.attempt=Date.now();show();
+  const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),30000);
+  let stage='Transport';
+  try{
+   const r=await fetch(f.snapshot,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctl.signal});
+   if(!r.ok)throw Error('Serverexport HTTP '+r.status);
+   if(new URL(r.url).origin!==location.origin)throw Error('Unerwartete Antwortquelle');
+   stage='Antwort lesen';const packed=new Uint8Array(await r.arrayBuffer());
+   if(packed.byteLength>15000000)throw Error('Netzexport zu groß');
+   stage='Gzip';
+   const body=packed[0]===31&&packed[1]===139?await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(packed);
+   if(body.length>50000000)throw Error('Netzexport zu groß');
+   stage='JSON';const parsed=JSON.parse(body);
+   stage='Validierung';const checked=M.snapshot(parsed,kind);
+   if(state.at&&(checked.at<state.at||state.sourceTime!==null&&checked.sourceTime<state.sourceTime))throw Error('Älterer Netzexport; letzter geprüfter Stand bleibt erhalten');
+   stage='Kartenaufbau';draw(checked.data);
+   const d=checked.data;state.at=checked.at;state.sourceTime=checked.sourceTime;
+   state.failed=r.headers?.get('X-SOC-Archive')==='1'||Date.now()-state.at>=86400000;
+   state.error=r.headers?.get('X-SOC-Archive')==='1'?'Serverabruf fehlgeschlagen; geprüfter Offlinebestand':'';
+   try{const serial=JSON.stringify({at:state.at,sourceTime:state.sourceTime,data:d});if(serial.length<1800000)localStorage.setItem(key,serial)}catch{}
+  }catch(e){
+   state.failed=true;
+   const name=['AbortError','TypeError','SyntaxError','Error'].includes(e?.name)?e.name:'Error';
+   state.error=stage+' · '+name+': '+String(e?.message||'Abruf fehlgeschlagen').slice(0,120);
+  }finally{clearTimeout(timeout);state.busy=false;show()}
+ }
  input.onchange=()=>{try{localStorage.setItem(key+':enabled',String(input.checked))}catch{}if(!input.checked){if(state.layer)window.securityMap?.removeLayer(state.layer);show();return}if(state.layer)state.layer.addTo(window.securityMap);else{const d=cache();if(d){try{draw(d.data);state.at=d.at;state.sourceTime=d.sourceTime;state.failed=true}catch{}}}show();refresh()};
  try{input.checked=localStorage.getItem(key+':enabled')==='true'}catch{}if(input.checked)input.onchange();
  setInterval(()=>{if(!document.hidden){show();refresh()}},900000);addEventListener('online',refresh);addEventListener('offline',()=>{state.failed=true;show()});

@@ -63,13 +63,53 @@ class Revalidation(unittest.TestCase):
         self.assertEqual(result['items'], old['items'])
         self.assertEqual(errors, [])
 
-    def test_hourly_limit_without_network_or_mutation(self):
+    def test_minimum_interval_without_network_or_mutation(self):
         old = fixture()
-        old['lastAttemptAt'] = (NOW-dt.timedelta(seconds=3599)).isoformat()
+        old['lastAttemptAt'] = (NOW-dt.timedelta(seconds=2699)).isoformat()
         result, errors, changed = rnv.revalidate(old, lambda u: self.fail('unexpected network'), NOW)
         self.assertFalse(changed)
         self.assertEqual(result, old)
         self.assertEqual(errors, [])
+
+    def test_quarter_hour_runs_with_jitter_check_before_one_hour(self):
+        old = fixture()
+        old['lastAttemptAt'] = NOW.isoformat()
+        old['checkedAt'] = NOW.isoformat()
+        old['items'][0]['checkedAt'] = NOW.isoformat()
+        calls = []
+        def network(url):
+            calls.append(url)
+            return INDEX if url == rnv.INDEX else DOC
+        # A run just before the 45-minute boundary waits. The next run still
+        # checks before an hour, rather than skipping the hour boundary too.
+        for seconds in (899, 1799, 2699):
+            result, errors, changed = rnv.revalidate(old, network, NOW+dt.timedelta(seconds=seconds))
+            self.assertFalse(changed)
+            self.assertEqual(result, old)
+            self.assertEqual(errors, [])
+        self.assertEqual(calls, [])
+        check = NOW+dt.timedelta(seconds=3599)
+        result, errors, changed = rnv.revalidate(old, network, check)
+        self.assertTrue(changed)
+        self.assertEqual(errors, [])
+        self.assertEqual(calls, [URL, rnv.INDEX])
+        self.assertEqual(result['items'][0]['checkedAt'], check.isoformat())
+        self.assertEqual(result['lastAttemptAt'], check.isoformat())
+
+    def test_exact_interval_permits_check_but_failure_keeps_verified_clock(self):
+        old = fixture()
+        old['lastAttemptAt'] = NOW.isoformat()
+        checked = old['items'][0]['checkedAt']
+        def network(url):
+            if url == rnv.INDEX:
+                return INDEX
+            raise OSError('HTTP 503')
+        result, errors, changed = rnv.revalidate(old, network, NOW+dt.timedelta(seconds=2700))
+        self.assertTrue(changed)
+        self.assertEqual(errors, ['curated'])
+        self.assertEqual(result['items'][0]['checkedAt'], checked)
+        self.assertEqual(result['items'][0]['details'], old['items'][0]['details'])
+        self.assertEqual(result['items'][0]['sourceStatus'], 'error')
 
     def test_unknown_links_remain_unreviewed_not_new_verified_items(self):
         result, _, _ = rnv.revalidate(fixture(), lambda u: INDEX if u == rnv.INDEX else DOC, NOW)
@@ -155,3 +195,4 @@ class Revalidation(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

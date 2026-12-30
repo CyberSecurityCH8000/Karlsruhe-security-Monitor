@@ -1,7 +1,8 @@
 """Revalidate curated rnv summaries against previously human-checked main text.
 
 No automatic semantic rewrite: changed sources retain the last verified summary.
-Run inside the existing traffic workflow; at most one attempt per hour.
+Run inside the existing traffic workflow; attempts are at least 45 minutes apart.
+The quarter-hour scheduler needs headroom below the one-hour freshness limit.
 """
 import copy
 import datetime as dt
@@ -17,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 INDEX = 'https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/'
 UTC = dt.timezone.utc
+MIN_ATTEMPT_INTERVAL_SECONDS = 45 * 60
 
 
 class MainText(HTMLParser):
@@ -108,7 +110,7 @@ def revalidate(previous, fetcher=fetch, now=None):
     if data.get('schemaVersion') != 1 or not 1 <= len(data.get('items', [])) <= 100:
         raise ValueError('Invalid curated snapshot')
     last = data.get('lastAttemptAt')
-    if last and -60 <= (now - instant(last)).total_seconds() < 3600:
+    if last and -60 <= (now - instant(last)).total_seconds() < MIN_ATTEMPT_INTERVAL_SECONDS:
         return data, [], False
     stamp = now.isoformat()
     errors = []
@@ -189,3 +191,4 @@ def main(path):
 if __name__ == '__main__':
     import sys
     sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else 'traffic/rnv-notices.json'))
+

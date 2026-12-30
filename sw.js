@@ -55,10 +55,32 @@ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(a
  for(const name of (await caches.keys()).reverse()){
   if(!name.startsWith('ka-monitor-')||name===CACHE)continue;
   const previous=await caches.open(name);
-  for(const path of PUBLIC_JSON){const key=new URL(path,self.registration.scope).href;if(await cache.match(key))continue;const saved=await previous.match(key);if(saved?.ok)await cache.put(key,saved)}
+  for(const path of PUBLIC_JSON){const key=new URL(path,self.registration.scope).href;if(await cache.match(key))continue;const saved=await previous.match(key);if(saved?.ok){try{await cache.put(key,saved)}catch{ /* Keep the previous cache for read-through if storage is full. */ }}}
  }
  await Promise.all(SHELL.map(async path=>{try{const r=await fetch(path,{cache:'reload'});if(r.ok)await cache.put(path,r)}catch{}}))}).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ka-monitor-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const current=await caches.open(CACHE);
+ for(const name of await caches.keys()){
+  if(!name.startsWith('ka-monitor-')||name===CACHE)continue;
+  const previous=await caches.open(name);let complete=true;
+  for(const path of [...PUBLIC_JSON,...SHELL]){
+   const key=new URL(path,self.registration.scope).href;
+   if(await previous.match(key)&&!await current.match(key)){complete=false;break}
+  }
+  // An incomplete migration must not destroy the only confirmed offline copy.
+  if(complete)await caches.delete(name);
+ }
+ await self.clients.claim();
+})()));
+async function matchArchive(cache,key){
+ const saved=await cache.match(key);if(saved)return saved;
+ let names;try{names=await caches.keys()}catch{return}
+ for(const name of names.reverse()){
+  if(!name.startsWith('ka-monitor-')||name===CACHE)continue;
+  const previous=await caches.open(name),older=await previous.match(key);
+  if(older)return older;
+ }
+}
 function validVrnSnapshot(d,kind){
  const ids={lines:'fc43e7c42c5a484d996a55516fc3692f',stops:'cc9263a2f51c400cb84679b148058bec'},at=Date.parse(d?.retrievedAt),source=Date.parse(d?.sourceTime);
  if(!ids[kind]||d?.schemaVersion!==1||d.kind!==kind||d.source!=='https://geoportal.vrn.de/services/sharing/rest/content/items/'+ids[kind]+'/data'||d.license!=='DL-DE BY 2.0'||!Number.isFinite(at)||at<0||at>Date.now()+60000||!Number.isFinite(source)||source<0||source>at+60000||d.data?.type!=='FeatureCollection'||!Array.isArray(d.data.features)||!d.data.features.length||d.data.features.length>25000)return false;
@@ -94,23 +116,23 @@ self.addEventListener('fetch',event=>{
     // Never replace a successful archive with a malformed JSON/error page.
     if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='traffic/construction/munich-current.json.gz'){
      if(!validateMunich(d))throw Error('Invalid Munich snapshot');
-     const prior=await cache.match(key);
+     const prior=await matchArchive(cache,key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validateMunich(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older Munich snapshot')}
     }if(relative==='traffic/construction/bb-current.json.gz'){
      if(!validateBB(d))throw Error('Invalid BB snapshot');
-     const prior=await cache.match(key);
+     const prior=await matchArchive(cache,key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validateBB(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older BB snapshot')}
     }if(relative==='travel-updates.json'){
      if(!validTravel(d))throw Error('Invalid AA snapshot');
-     const prior=await cache.match(key);
+     const prior=await matchArchive(cache,key);
      if(prior){const old=await prior.json();if(validTravel(old)&&Date.parse(d.updated_at)<Date.parse(old.updated_at))throw Error('Older AA snapshot')}
     }if(relative==='traffic/construction/bw-current.json.gz'){
      if(!validBW(d))throw Error('Invalid BW snapshot');
-     const prior=await cache.match(key);
+     const prior=await matchArchive(cache,key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validBW(old)&&Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt))throw Error('Older BW snapshot')}
     }if(relative.startsWith('traffic/vrn-netz/')){
      const kind=relative.includes('/lines.')?'lines':'stops';if(!validVrnSnapshot(d,kind))throw Error('Invalid VRN snapshot');
-     const prior=await cache.match(key);
+     const prior=await matchArchive(cache,key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validVrnSnapshot(old,kind)&&(Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt)||Date.parse(d.sourceTime)<Date.parse(old.sourceTime)))throw Error('Older VRN snapshot')}
     }}
     try{await cache.put(key,response.clone())}catch(error){
@@ -123,7 +145,7 @@ self.addEventListener('fetch',event=>{
    }
    return response;
   }catch{
-   const archived=await cache.match(key);
+   const archived=await matchArchive(cache,key);
    if(archived){
     if(relative.startsWith('traffic/vrn-netz/')||relative==='traffic/construction/munich-current.json.gz'||relative==='travel-updates.json'||relative==='traffic/construction/bb-current.json.gz'||relative==='traffic/construction/bw-current.json.gz'){
      try{const aa=relative==='travel-updates.json',validate=relative.startsWith('traffic/vrn-netz/')?d=>validVrnSnapshot(d,relative.includes('/lines.')?'lines':'stops'):aa?validTravel:relative==='traffic/construction/munich-current.json.gz'?validateMunich:relative==='traffic/construction/bw-current.json.gz'?validBW:validateBB,body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if(validate(await body.json())){const bytes=await archived.arrayBuffer(),headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');headers.delete('Content-Encoding');headers.delete('Content-Length');return new Response(bytes,{status:archived.status,statusText:archived.statusText,headers})}}catch{}

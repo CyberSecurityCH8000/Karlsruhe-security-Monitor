@@ -84,3 +84,21 @@ async function scenario(cacheValue,server,archive=false,options={}){
  stored.clear();a.equal((await request()).status,503,'interrupted body without confirmed archive remains an error');
  console.log('PASS actual public SW storage/body regression: valid AA remains HTTP200 on quota error; cache limitation header; original archive retained; interrupted body selects validated archive or HTTP503; decoded transfer headers removed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+(async()=>{
+ const handlers={},scope='https://example.test/monitor/',oldName='ka-monitor-before-quota',entries=new Map(),deleted=[],fresh=new Map();
+ const data={type:'complete_official_country_details',updated_at:'2026-12-27T18:00:00Z',sourceTime:'2026-12-20T12:00:00Z',countryCount:1,
+  updates:[{id:'212208',countryCode:'CU',title:'Kuba',url:'https://www.auswaertiges-amt.de/test',content:'Geprüfter Testbestand',disclaimer:'Test-Haftung',lastChanges:'Test',warning:false,partialWarning:false,situationWarning:false,situationPartWarning:false}]};
+ const key=scope+'travel-updates.json';entries.set(key,new Response(JSON.stringify(data)));
+ let quota=true,networkDown=false,skipped=0,claimed=0;
+ const old={match:async k=>entries.get(new URL(k,scope).href)?.clone()};
+ const current={match:async k=>fresh.get(new URL(k,scope).href)?.clone(),put:async(k,r)=>{if(quota)throw Object.assign(new Error('full'),{name:'QuotaExceededError'});fresh.set(new URL(k,scope).href,r.clone())}};
+ const cacheAPI={keys:async()=>[oldName],open:async name=>name===oldName?old:current,delete:async name=>{deleted.push(name);return true}};
+ vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self:{registration:{scope},clients:{claim:async()=>claimed++},skipWaiting:async()=>skipped++,addEventListener:(k,h)=>handlers[k]=h},caches:cacheAPI,Date,URL,Request,Response,Headers,DecompressionStream,fetch:async()=>{if(networkDown)throw new TypeError('offline');return new Response('shell')}});
+ async function lifecycle(name){let p;handlers[name]({waitUntil:x=>p=x});await p}
+ await lifecycle('install');a.equal(skipped,1,'quota cannot block installation of the recovery worker');
+ await lifecycle('activate');a.equal(claimed,1);a.deepEqual(deleted,[],'incomplete migration cannot delete the last confirmed archive');
+ networkDown=true;let response;handlers.fetch({request:new Request(key),respondWith:p=>response=p});const r=await response;a.equal(r.headers.get('X-SOC-Archive'),'1');a.deepEqual(await r.json(),data,'new worker must read through the retained old archive with original clocks');
+ quota=false;fresh.set(key,entries.get(key).clone());await lifecycle('activate');a.deepEqual(deleted,[oldName],'old cache may be retired only after all its known entries are present');
+ console.log('PASS actual SW quota migration: installation/activation succeed; incomplete archive preserved and read through; original clocks; old cache retired only after verified copy');
+})().catch(e=>{console.error(e);process.exitCode=1});

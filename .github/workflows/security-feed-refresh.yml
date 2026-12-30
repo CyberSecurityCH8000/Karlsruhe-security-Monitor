@@ -21,6 +21,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -v
           node tests/test-kvv-departures-ui.cjs
+          node tests/test_kvv_resume.cjs
           node tests/test-gdacs-push.mjs
           node tests/check-js.cjs
           node tests/test-sw.cjs
@@ -79,4 +80,5 @@ jobs:
       - name: Report partial source failure
         if: steps.feeds.outcome == 'failure'
         run: exit 1
+
 

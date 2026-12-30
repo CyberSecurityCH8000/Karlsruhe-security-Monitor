@@ -50,6 +50,7 @@ jobs:
           python3 -m unittest discover -s tests -v
           node tests/test-gdacs-push.mjs
           node tests/test-kvv-departures-ui.cjs
+          node tests/test_kvv_resume.cjs
           node tests/test-vrn-snapshot.cjs
           node tests/test-vvs-current.cjs
           node tests/test-vvs-fetch.cjs
@@ -125,3 +126,4 @@ jobs:
             echo '::error::Initial source fetch failed and publication recovery was not fully verified.'
             exit 1
           fi
+

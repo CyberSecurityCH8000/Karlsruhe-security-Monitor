@@ -8,7 +8,7 @@ import os, pathlib, subprocess, tempfile
 
 FILES = ('kvv-departures.json','utility-publications.json','warnings.json','germany.json','global-disasters.json','travel-updates.json',
          'cert-bund.json','pegel-maxau.json','source-status.json','cyber-warnings.json','demonstrations.json','nina-national.json')
-NODE_TESTS = ('test-kvv-departures-ui.cjs','test-utility-ui.cjs','check-js.cjs','test-sw.cjs','test-kvv-sw.cjs','test-monitor-status.cjs',
+NODE_TESTS = ('test-kvv-departures-ui.cjs','test_kvv_resume.cjs','test-utility-ui.cjs','check-js.cjs','test-sw.cjs','test-kvv-sw.cjs','test-monitor-status.cjs',
               'test-additional-sources-ui.cjs','test-push.cjs','test-kvv-events.cjs','test-kvv-subscriptions.cjs',
               'test-location.cjs','test-nina-ui.cjs','test-construction.cjs',
               'test-construction-ui.cjs','test-kvv-ui.cjs','test-route-archive.cjs',
@@ -86,3 +86,4 @@ if __name__ == '__main__':
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         raise SystemExit('CLI publication is restricted to the existing GitHub Actions runner')
     raise SystemExit(publish(pathlib.Path.cwd()))
+

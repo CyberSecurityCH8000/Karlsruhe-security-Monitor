@@ -1,5 +1,5 @@
 /* Only public, same-origin app assets are archived. No GPS, subscriptions or API bodies. */
-const CACHE='ka-monitor-v38-vrn-diagnostics';
+const CACHE='ka-monitor-v39-buffered-public-json';
 const SHELL=['./munich-construction.js','./bb-construction.js','./bw-construction.js','./demonstrations-ui.js','./stuttgart-verkehr.js','./mannheim-netz.js','./mannheim-verkehr.js','./kvv-departures.js','./utility-publications.js','./additional-sources.js','./lage.html','./index.html','./manifest.webmanifest','./icon.svg','./soc-icon-192.png','./soc-icon-512.png','./startbild-gold.webp','./monitor-status.js','./device-location.js','./nina-national.js','./kvv-panel.js','./traffic-alerts.js','./traffic-platform.css','./construction-model.js','./construction-layer.js','./route-archive-model.js','./route-archive.js','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
 const PUBLIC_JSON=['traffic/construction/munich-current.json.gz','traffic/construction/bb-current.json.gz','traffic/construction/bw-current.json.gz','traffic/vrn-ems.json','traffic/vrn-netz/lines.json.gz','traffic/vrn-netz/stops.json.gz','traffic/rnv-notices.json','stuttgart-netz.json.gz','stuttgart-netz.json','kvv-departures.json','utility-publications.json','cert-bund.json','pegel-maxau.json','traffic/route-archive.json.gz','traffic/construction/status.json','traffic/construction/index.json.gz','traffic/construction/cities.json.gz','traffic/construction/adb-short.json.gz','traffic/construction/adb-long.json.gz','traffic/construction/bw-roads.json.gz','traffic/construction/nrw-roads.json.gz','traffic/construction/bb-roads.json.gz','traffic/construction/munich-roads.json.gz','traffic/national-alerts.json.gz','kvv-notices.json','kvv-source-status.json','nina-national.json','warnings.json','germany.json','global-disasters.json','travel-updates.json','public-reports.json','cyber-warnings.json','source-status.json','demonstrations.json'];
  function validBW(d){
@@ -80,8 +80,16 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
   try{
-   const response=await fetch(new Request(req,{cache:'no-store'}));
+   let response=await fetch(new Request(req,{cache:'no-store'}));
    if(!response.ok)throw Error('Snapshot HTTP '+response.status);
+   // Finish reading public data while errors can still select the validated archive.
+   // Return owned bytes, rather than a network stream teed during validation/caching.
+   if(isJson){
+    const bytes=await response.arrayBuffer(),headers=new Headers(response.headers);
+    // Fetch exposes decoded bytes; upstream transfer encodings/length no longer apply.
+    headers.delete('Content-Encoding');headers.delete('Content-Length');
+    response=new Response(bytes,{status:response.status,statusText:response.statusText,headers});
+   }
    if(response.ok){
     // Never replace a successful archive with a malformed JSON/error page.
     if(isJson){const body=relative.endsWith('.gz')?new Response(response.clone().body.pipeThrough(new DecompressionStream('gzip'))):response.clone();const d=await body.json();if(!d||typeof d!=='object'||d.error)throw Error('Invalid snapshot');if(relative==='traffic/construction/munich-current.json.gz'){
@@ -105,14 +113,20 @@ self.addEventListener('fetch',event=>{
      const prior=await cache.match(key);
      if(prior){const old=await new Response(prior.body.pipeThrough(new DecompressionStream('gzip'))).json();if(validVrnSnapshot(old,kind)&&(Date.parse(d.retrievedAt)<Date.parse(old.retrievedAt)||Date.parse(d.sourceTime)<Date.parse(old.sourceTime)))throw Error('Older VRN snapshot')}
     }}
-    await cache.put(key,response.clone());
+    try{await cache.put(key,response.clone())}catch(error){
+     if(!isJson)throw error;
+     // A storage failure must not discard a completely read, validated network result.
+     // The previous archive is retained; callers can distinguish reduced offline cover.
+     const headers=new Headers(response.headers);headers.set('X-SOC-Cache-Error','write-failed');
+     return new Response(await response.arrayBuffer(),{status:response.status,statusText:response.statusText,headers});
+    }
    }
    return response;
   }catch{
    const archived=await cache.match(key);
    if(archived){
     if(relative.startsWith('traffic/vrn-netz/')||relative==='traffic/construction/munich-current.json.gz'||relative==='travel-updates.json'||relative==='traffic/construction/bb-current.json.gz'||relative==='traffic/construction/bw-current.json.gz'){
-     try{const aa=relative==='travel-updates.json',validate=relative.startsWith('traffic/vrn-netz/')?d=>validVrnSnapshot(d,relative.includes('/lines.')?'lines':'stops'):aa?validTravel:relative==='traffic/construction/munich-current.json.gz'?validateMunich:relative==='traffic/construction/bw-current.json.gz'?validBW:validateBB,body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if(validate(await body.json())){const headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');return new Response(archived.body,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
+     try{const aa=relative==='travel-updates.json',validate=relative.startsWith('traffic/vrn-netz/')?d=>validVrnSnapshot(d,relative.includes('/lines.')?'lines':'stops'):aa?validTravel:relative==='traffic/construction/munich-current.json.gz'?validateMunich:relative==='traffic/construction/bw-current.json.gz'?validBW:validateBB,body=aa?archived.clone():new Response(archived.clone().body.pipeThrough(new DecompressionStream('gzip')));if(validate(await body.json())){const bytes=await archived.arrayBuffer(),headers=new Headers(archived.headers);headers.set('X-SOC-Archive','1');headers.delete('Content-Encoding');headers.delete('Content-Length');return new Response(bytes,{status:archived.status,statusText:archived.statusText,headers})}}catch{}
     }else return archived;
    }
    return isJson?new Response(JSON.stringify({error:'offline',updated_at:null}),{status:503,headers:{'Content-Type':'application/json'}}):new Response('<!doctype html><html lang="de"><meta charset="utf-8"><h1>Offlinearchiv fehlt</h1><p>Diese Ansicht wurde noch nicht online geladen. Keine Entwarnung.</p></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});

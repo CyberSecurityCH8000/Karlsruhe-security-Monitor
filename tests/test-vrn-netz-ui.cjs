@@ -62,3 +62,25 @@ async function scenario(cacheValue,server,archive=false,options={}){
  http=200;payload=packed(originalAt+60000);const recovered=await request();a.equal(recovered.headers.get('X-SOC-Archive'),null);a.deepEqual(await decode(recovered),payload);
  console.log('PASS actual VRN service worker: canonical geometry/source validation; older retrieval/source rejected; last-good gzip retained with archive header; HTTP503; poisoned cache rejected; valid recovery with genuine clocks');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+(async()=>{
+ const handlers={},stored=new Map(),scope='https://example.test/monitor/';
+ const aa=at=>({type:'complete_official_country_details',updated_at:at,sourceTime:'2026-12-20T12:00:00Z',countryCount:1,
+  updates:[{id:'212208',countryCode:'CU',title:'Kuba',url:'https://www.auswaertiges-amt.de/test',content:'Vollständiger Testinhalt',disclaimer:'Test-Haftungshinweis',lastChanges:'Test',warning:false,partialWarning:false,situationWarning:false,situationPartWarning:false}]});
+ let payload=aa('2026-12-27T18:00:00Z'),writeFailure=false,readFailure=false;
+ const cache={match:async k=>stored.get(String(k))?.clone(),put:async(k,r)=>{if(writeFailure)throw Object.assign(new Error('quota'),{name:'QuotaExceededError'});stored.set(String(k),r.clone())}};
+ const cacheAPI={open:async()=>cache};
+ vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self:{registration:{scope},clients:{claim:async()=>{}},addEventListener:(k,h)=>handlers[k]=h},caches:cacheAPI,Date,URL,Request,Response,Headers,DecompressionStream,fetch:async()=>{
+  if(readFailure)return new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode('{"updates":'));c.error(new TypeError('network body interrupted'))}}));
+  return new Response(JSON.stringify(payload),{headers:{'Content-Type':'application/json','Content-Encoding':'br','Content-Length':'123'}});
+ }});
+ async function request(){let p;handlers.fetch({request:new Request(scope+'travel-updates.json'),respondWith:r=>p=r});return await p}
+ writeFailure=true;
+ let r=await request();a.equal(r.status,200,'cache quota must not turn valid current AA data into HTTP503');a.equal(r.headers.get('X-SOC-Cache-Error'),'write-failed');a.deepEqual(await r.json(),payload);a.equal(stored.size,0,'no invented archive');
+ a.equal(r.headers.get('Content-Encoding'),null,'decoded bytes cannot retain upstream compression metadata');a.equal(r.headers.get('Content-Length'),null);
+ writeFailure=false;r=await request();a.deepEqual(await r.json(),payload);const key=scope+'travel-updates.json',prior=payload;
+ writeFailure=true;payload=aa('2026-12-27T18:01:00Z');r=await request();a.deepEqual(await r.json(),payload,'valid newer data remains available with a full cache');a.deepEqual(await stored.get(key).clone().json(),prior,'failed write preserves original archive');
+ readFailure=true;r=await request();a.equal(r.headers.get('X-SOC-Archive'),'1');a.deepEqual(await r.json(),prior,'interrupted response is rejected before returning data and uses original archive');
+ stored.clear();a.equal((await request()).status,503,'interrupted body without confirmed archive remains an error');
+ console.log('PASS actual public SW storage/body regression: valid AA remains HTTP200 on quota error; cache limitation header; original archive retained; interrupted body selects validated archive or HTTP503; decoded transfer headers removed');
+})().catch(e=>{console.error(e);process.exitCode=1});

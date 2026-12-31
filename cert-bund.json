@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "title": "[NEU] [mittel] SQLite: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5617",
+      "published": "2026-12-31T10:00:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [mittel] DENX U-Boot: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5616",
+      "published": "2026-12-31T09:55:46+00:00",
+      "feedId": "wid"
+    },
+    {
+      "title": "[NEU] [mittel] OpenCTI: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5615",
+      "published": "2026-12-31T09:55:46+00:00",
+      "feedId": "wid"
+    },
+    {
       "title": "[NEU] [UNGEPATCHT] [hoch] Asterisk: Schwachstelle ermöglicht Denial of Service und Manipulation von Daten",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5614",
       "published": "2026-12-31T09:35:46+00:00",
@@ -601,24 +619,6 @@
       "feedId": "wid"
     },
     {
-      "title": "[UPDATE] [mittel] Linux Kernel: Schwachstelle ermöglicht nicht spezifizierten Angriff",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5235",
-      "published": "2026-12-30T08:33:50+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [hoch] Samba: Mehrere Schwachstellen",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5228",
-      "published": "2026-12-30T08:33:50+00:00",
-      "feedId": "wid"
-    },
-    {
-      "title": "[UPDATE] [mittel] sudo: Schwachstelle ermöglicht Denial of Service",
-      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5221",
-      "published": "2026-12-30T08:33:50+00:00",
-      "feedId": "wid"
-    },
-    {
       "title": "Adobe Photoshop: Mehrere Schwachstellen ermöglichen Codeausführung",
       "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f49df0d0-7aca-41a3-a70a-1bb7da13476c",
       "published": "2026-12-23T11:00:49+00:00",
@@ -965,28 +965,28 @@
     {
       "id": "wid",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
-      "sourceTime": "2026-12-31T09:35:46+00:00",
-      "retrievedAt": "2026-12-31T09:55:53.687414+00:00",
+      "sourceTime": "2026-12-31T10:00:46+00:00",
+      "retrievedAt": "2026-12-31T10:11:00.693216+00:00",
       "items": 100
     },
     {
       "id": "buerger-cert",
       "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
       "sourceTime": "2026-12-30T12:30:47+00:00",
-      "retrievedAt": "2026-12-31T09:55:54.653944+00:00",
+      "retrievedAt": "2026-12-31T10:11:01.483597+00:00",
       "items": 30
     },
     {
       "id": "bsi-bits",
       "url": "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
       "sourceTime": "2026-12-21T14:00:00+00:00",
-      "retrievedAt": "2026-12-31T09:55:55.409598+00:00",
+      "retrievedAt": "2026-12-31T10:11:02.233790+00:00",
       "items": 30
     }
   ],
-  "sourceTime": "2026-12-31T09:35:46+00:00",
+  "sourceTime": "2026-12-31T10:00:46+00:00",
   "scope": "Drei amtliche RSS-Teilfeeds: CERT-Bund WID, BürgerCERT und BSI BITS; keine vollständige BSI-/Herstellerabdeckung oder lokalen Angriffsmeldungen. Bei einem Teilabruf-Fehler bleibt der gesamte letzte gültige Stand erhalten.",
-  "updated_at": "2026-12-31T09:55:55.409702+00:00",
-  "retrievedAt": "2026-12-31T09:55:55.409702+00:00",
+  "updated_at": "2026-12-31T10:11:02.233832+00:00",
+  "retrievedAt": "2026-12-31T10:11:02.233832+00:00",
   "source": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 }

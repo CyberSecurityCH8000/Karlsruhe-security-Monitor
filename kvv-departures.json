@@ -2,33 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-31T20:25:50+01:00",
+  "sourceTime": "2026-12-31T20:40:50+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "dd8fbc000ef6079fb40217aa0e0c6e18734fecc76cbc26783f37a1d21dd177cc",
-      "operatorTripKey": "j27-kvv-21004-R-E.281",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-31T20:37:00+01:00",
-      "expectedAt": "2026-12-31T20:37:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "5368da7d4268e5a1b935ea7a7bc2aa82a59899079e3c26c99134068cfba4ce2f",
-      "operatorTripKey": "j27-kvv-17031-R-E.40",
-      "line": "ALT31",
-      "direction": "Hagsfeld Bahnhof",
-      "platform": "Bstg. A",
-      "plannedAt": "2026-12-31T20:38:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
-      "positionType": "none"
-    },
     {
       "id": "ed18f77d4c6b351f75105b2ea3b70091d72520f2ccae2d633a131a80aabdd7c9",
       "operatorTripKey": "j27-kvv-21004-H-E.1352",
@@ -36,8 +12,8 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-31T20:40:00+01:00",
-      "expectedAt": "2026-12-31T20:40:00+01:00",
-      "delayMinutes": 0,
+      "expectedAt": "2026-12-31T20:42:00+01:00",
+      "delayMinutes": 2,
       "status": "prediction",
       "positionType": "none"
     },
@@ -48,8 +24,8 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-31T20:57:00+01:00",
-      "expectedAt": "2026-12-31T20:57:00+01:00",
-      "delayMinutes": 0,
+      "expectedAt": "2026-12-31T20:58:00+01:00",
+      "delayMinutes": 1,
       "status": "prediction",
       "positionType": "none"
     },
@@ -144,9 +120,9 @@
       "direction": "Oberreut",
       "platform": "Gleis 1",
       "plannedAt": "2026-12-31T21:40:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-31T21:40:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -484,6 +460,30 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "4b53b05a8041ac290437b147518251f2a636ecee29a787bbd44cb3f2996cd738",
+      "operatorTripKey": "j27-kvv-21001-R-N.106",
+      "line": "NL1",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2027-01-01T03:04:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "bad9b20c99eda955d20f6abad5da062fb68e99348f4ef2e50685355e61a6f0dd",
+      "operatorTripKey": "j27-kvv-21007-H-E.1400",
+      "line": "E",
+      "direction": "Essenweinstraße",
+      "platform": "Gleis 1",
+      "plannedAt": "2027-01-01T03:18:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-31T19:25:50.610578+00:00",
-  "retrievedAt": "2026-12-31T19:25:50.610578+00:00",
+  "updated_at": "2026-12-31T19:40:51.582435+00:00",
+  "retrievedAt": "2026-12-31T19:40:51.582435+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

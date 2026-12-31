@@ -2,45 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2026-12-31T15:17:47+01:00",
+  "sourceTime": "2026-12-31T15:26:00+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "e9e650dcf35fa9667fb168b13dce76c1c4a4eba5964056d8962edcc16ede5e57",
-      "operatorTripKey": "j27-kvv-21004-R-E.193",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2026-12-31T15:17:00+01:00",
-      "expectedAt": "2026-12-31T15:20:00+01:00",
-      "delayMinutes": 3,
-      "status": "prediction",
-      "positionType": "none"
-    },
-    {
-      "id": "ed32070e565a8e5f9082bc02cb079e03ed33a64b2a1d97713c457d4d0b59deba",
-      "operatorTripKey": "j27-kvv-17031-R-E.24",
-      "line": "ALT31",
-      "direction": "Hagsfeld Bahnhof",
-      "platform": "Bstg. A",
-      "plannedAt": "2026-12-31T15:18:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
-      "positionType": "none"
-    },
-    {
-      "id": "1065b5a7e52664136f4524fbe43737008cb1cc0c1dbc022f125f4f0b3f4475f2",
-      "operatorTripKey": "j27-kvv-21004-H-E.1473",
-      "line": "4",
-      "direction": "Oberreut",
-      "platform": "Gleis 1",
-      "plannedAt": "2026-12-31T15:20:00+01:00",
-      "expectedAt": "2026-12-31T15:21:00+01:00",
-      "delayMinutes": 1,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "b70c4babc16b65c03a41af7564ff29aac4475a40cf2e400593b1d33a00e56ac2",
       "operatorTripKey": "j27-kvv-21004-R-E.426",
@@ -192,9 +156,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2026-12-31T16:57:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2026-12-31T16:57:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -484,6 +448,42 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "0cbcbb0d7f6851a17190bec263f5d9a22c3f8b4b69b0cfc2be54e5b582cc93ef",
+      "operatorTripKey": "j27-kvv-17031-R-E.37",
+      "line": "ALT31",
+      "direction": "Hagsfeld Bahnhof",
+      "platform": "Bstg. A",
+      "plannedAt": "2026-12-31T19:38:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "2c20b2455bf4b1d989be2726e011f2bd3ad23d5ac35ed19185d633056286289f",
+      "operatorTripKey": "j27-kvv-21004-H-E.1344",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2026-12-31T19:40:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "d6e146d6c0b14614715695fc10ef16b3f193a5e12a2f421c789cf111b03c44b1",
+      "operatorTripKey": "j27-kvv-21004-R-E.277",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2026-12-31T19:57:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2026-12-31T14:17:48.092146+00:00",
-  "retrievedAt": "2026-12-31T14:17:48.092146+00:00",
+  "updated_at": "2026-12-31T14:26:01.284026+00:00",
+  "retrievedAt": "2026-12-31T14:26:01.284026+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

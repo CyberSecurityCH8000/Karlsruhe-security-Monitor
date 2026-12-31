@@ -984,3 +984,8 @@ Drei VRN-Tafeln vorübergehend unavailable mit HTTP 200 / Invalid VRN schema; be
 ## Ergänzung 31.12.2026 · 07 Uhr
 
 Sites-Quellzugriff mit bereitgestelltem CA-Bündel bei aktiver TLS-Prüfung erneut erfolgreich. Vier gegenüber altem Sites-Stand geänderte Verkehrshinweise im öffentlichen KVV-Bestand bereits enthalten; keine Dubletten. Alle sechs Baustellenquellen tatsächlich abruf-/XML-/JSON-geprüft; NRW-Quellenzeit22.12. ausdrücklich älter, kein Katalog-Neuaufbau/öffentliche Aktualisierung daraus behauptet. Rohbestand muss für Neuaufbau gesichert werden. Kernpfade und KVV-Rückkehrtest erfolgreich, Browser-/Geräte-/Offline-/Karten-/Push- und Migrationsabnahme offen. Alle37Bewertungen unverändert. [Prüfprotokoll](master-run-20261231-0700.md).
+
+
+## Ergänzung 31.12.2026 · 09 Uhr – EFA-Inhalt
+
+Tatsächliche eingebettete EFA-BW-Originalantwort HTTP200 mit Stand09:02MEZ und einer FahrtR457,13:00→13:05; ausdrücklicher Probebetrieb. Keine vollständige Stuttgart-Hbf-Prognoseabdeckung oder erfolgreiche mobile Einbettung daraus abgeleitet. Kernpfade/CI/Pages/KVV-Rückkehrtest erfolgreich, alle37Bewertungen und bekannte Migrations-/Gerätegrenzen unverändert. [Prüfprotokoll](master-run-20261231-0900.md).

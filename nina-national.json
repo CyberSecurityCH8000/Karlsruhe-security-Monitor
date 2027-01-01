@@ -249,7 +249,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:50.390473+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.159807+00:00",
       "channels": [
         "lhp"
       ]
@@ -619,7 +619,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:50.397418+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.158833+00:00",
       "channels": [
         "lhp"
       ]
@@ -813,7 +813,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:50.390747+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.159360+00:00",
       "channels": [
         "lhp"
       ]
@@ -1111,7 +1111,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:50.426175+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.165566+00:00",
       "channels": [
         "lhp"
       ]
@@ -1361,7 +1361,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:50.432618+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.165166+00:00",
       "channels": [
         "lhp"
       ]
@@ -1675,7 +1675,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:50.408841+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.160352+00:00",
       "channels": [
         "lhp"
       ]
@@ -1917,7 +1917,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.091580+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.724105+00:00",
       "channels": [
         "lhp"
       ]
@@ -2131,7 +2131,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.089373+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.730306+00:00",
       "channels": [
         "lhp"
       ]
@@ -2413,7 +2413,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.104153+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.723103+00:00",
       "channels": [
         "lhp"
       ]
@@ -2675,7 +2675,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.111169+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.723565+00:00",
       "channels": [
         "lhp"
       ]
@@ -3053,7 +3053,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.120053+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.737094+00:00",
       "channels": [
         "lhp"
       ]
@@ -3387,7 +3387,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.120994+00:00",
+      "retrievedAt": "2027-01-01T14:26:02.741270+00:00",
       "channels": [
         "lhp"
       ]
@@ -3729,7 +3729,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.757392+00:00",
+      "retrievedAt": "2027-01-01T14:26:03.289958+00:00",
       "channels": [
         "lhp"
       ]
@@ -4435,9 +4435,79 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.760493+00:00",
+      "retrievedAt": "2027-01-01T14:26:03.289428+00:00",
       "channels": [
         "lhp"
+      ]
+    },
+    {
+      "id": "mow.DE-BW-BL-W128-20270101-000",
+      "title": "Stromausfall - Stadt Balingen, Ortsteile Heselwangen, Streichen, Zillhausen",
+      "description": "Der Strom ist aktuell ausgefallen. . Auch Telefon/ Mobilfunk und Internet funktionieren nur noch eingeschränkt.  Im Notfall sind die Feuerwehrhäuser der Ortsteile besetzt  (Warnung durch das Landratsamt Zollernalbkreis im Auftrag der Stadt/Gemeinde Balingen.)",
+      "instruction": "Reduzieren Sie Ihren Stromverbrauch über Akkus und Batterien auf das Nötigste. Wählen Sie nur in Notfällen den Notruf 110 (Polizei) und 112 (Feuerwehr). Die Störung wird so schnell wie möglich behoben.",
+      "sourceTime": "2027-01-01T15:15:07+01:00",
+      "startsAt": null,
+      "endsAt": null,
+      "msgType": "Alert",
+      "severity": "Minor",
+      "certainty": "Observed",
+      "area": [
+        "Stadt Balingen, Ortsteile Heselwangen, Streichen, Zillhausen"
+      ],
+      "source": "https://warnung.bund.de/api31/warnings/mow.DE-BW-BL-W128-20270101-000.json",
+      "url": "https://warnung.bund.de/api31/warnings/mow.DE-BW-BL-W128-20270101-000.json",
+      "geometry": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    8.8657,
+                    48.2675
+                  ],
+                  [
+                    8.8729,
+                    48.2777
+                  ],
+                  [
+                    8.9273,
+                    48.2781
+                  ],
+                  [
+                    8.9438,
+                    48.2551
+                  ],
+                  [
+                    8.9164,
+                    48.249
+                  ],
+                  [
+                    8.8657,
+                    48.2675
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "warnId": "mow.DE-BW-BL-W128-20270101-000",
+              "strokeColor": "#FB8C00",
+              "strokeOpacity": 1.0,
+              "strokeWeight": 1,
+              "fillColor": "#FB8C00",
+              "fillOpacity": 0.5,
+              "zIndex": 20
+            },
+            "id": "0"
+          }
+        ]
+      },
+      "retrievedAt": "2027-01-01T14:26:03.307367+00:00",
+      "channels": [
+        "mowas"
       ]
     },
     {
@@ -4645,7 +4715,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.897666+00:00",
+      "retrievedAt": "2027-01-01T14:26:03.402229+00:00",
       "channels": [
         "mowas"
       ]
@@ -4963,7 +5033,7 @@
           }
         ]
       },
-      "retrievedAt": "2027-01-01T14:10:51.911559+00:00",
+      "retrievedAt": "2027-01-01T14:26:03.394731+00:00",
       "channels": [
         "mowas"
       ]
@@ -177245,27 +177315,27 @@
     "mowas": {
       "url": "https://warnung.bund.de/api31/mowas/mapData.json",
       "count": 3,
-      "retrievedAt": "2027-01-01T14:10:49.382225+00:00"
+      "retrievedAt": "2027-01-01T14:26:01.329993+00:00"
     },
     "katwarn": {
       "url": "https://warnung.bund.de/api31/katwarn/mapData.json",
       "count": 0,
-      "retrievedAt": "2027-01-01T14:10:49.382225+00:00"
+      "retrievedAt": "2027-01-01T14:26:01.329993+00:00"
     },
     "biwapp": {
       "url": "https://warnung.bund.de/api31/biwapp/mapData.json",
       "count": 0,
-      "retrievedAt": "2027-01-01T14:10:49.382225+00:00"
+      "retrievedAt": "2027-01-01T14:26:01.329993+00:00"
     },
     "police": {
       "url": "https://warnung.bund.de/api31/police/mapData.json",
       "count": 0,
-      "retrievedAt": "2027-01-01T14:10:49.382225+00:00"
+      "retrievedAt": "2027-01-01T14:26:01.329993+00:00"
     },
     "lhp": {
       "url": "https://warnung.bund.de/api31/lhp/mapData.json",
       "count": 14,
-      "retrievedAt": "2027-01-01T14:10:49.382225+00:00"
+      "retrievedAt": "2027-01-01T14:26:01.329993+00:00"
     }
   },
   "sourceTime": null,
@@ -177273,7 +177343,7 @@
   "license": "Keine pauschale freie Lizenz für alle Herausgeber behauptet; amtliche Originale und deren Hinweise beachten.",
   "attribution": "Warnung.bund.de / BBK und jeweilige herausgebende Behörden",
   "errors": [],
-  "updated_at": "2027-01-01T14:10:52.245120+00:00",
-  "retrievedAt": "2027-01-01T14:10:52.245120+00:00",
+  "updated_at": "2027-01-01T14:26:03.680589+00:00",
+  "retrievedAt": "2027-01-01T14:26:03.680589+00:00",
   "source": "https://warnung.bund.de/api31/mowas/mapData.json"
 }

@@ -2,33 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2027-01-01T09:55:44+01:00",
+  "sourceTime": "2027-01-01T10:10:58+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "b2c877904ad8855674fc1ed2bb4e2c51e6a5566895f21b3ead5653c81fca585d",
-      "operatorTripKey": "j27-kvv-17031-R-E.8",
-      "line": "ALT31",
-      "direction": "Hagsfeld Bahnhof",
-      "platform": "Bstg. A",
-      "plannedAt": "2027-01-01T09:58:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
-      "positionType": "none"
-    },
-    {
-      "id": "8c81ab48f27d29765bc68bbee1816fee5e58e9cd18d4f4f5c98e0b02b0742ca5",
-      "operatorTripKey": "j27-kvv-21004-R-E.85",
-      "line": "4",
-      "direction": "Waldstadt",
-      "platform": "Gleis 2",
-      "plannedAt": "2027-01-01T10:07:00+01:00",
-      "expectedAt": "2027-01-01T10:08:00+01:00",
-      "delayMinutes": 1,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "d7a9bc16396bb914e83ec61fb45d4a421d90f2ebe5a0d68bd4b3b46e8aadb04c",
       "operatorTripKey": "j27-kvv-17031-R-E.9",
@@ -144,9 +120,9 @@
       "direction": "Waldstadt",
       "platform": "Gleis 2",
       "plannedAt": "2027-01-01T11:37:00+01:00",
-      "expectedAt": null,
-      "delayMinutes": null,
-      "status": "scheduled-only",
+      "expectedAt": "2027-01-01T11:37:00+01:00",
+      "delayMinutes": 0,
+      "status": "prediction",
       "positionType": "none"
     },
     {
@@ -484,6 +460,30 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "f4990cbb1cd361a64b8420a99cfd8222a7d40cbee35505b63254816113a2cf9a",
+      "operatorTripKey": "j27-kvv-21004-H-E.1260",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2027-01-01T14:40:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
+    },
+    {
+      "id": "a5e9ed4dd5e9bedc8a34c807db39b3f35dea74875a486a6e5748a7d1eaabcc31",
+      "operatorTripKey": "j27-kvv-21004-R-E.187",
+      "line": "4",
+      "direction": "Waldstadt",
+      "platform": "Gleis 2",
+      "plannedAt": "2027-01-01T14:57:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2027-01-01T08:55:45.218148+00:00",
-  "retrievedAt": "2027-01-01T08:55:45.218148+00:00",
+  "updated_at": "2027-01-01T09:10:59.508355+00:00",
+  "retrievedAt": "2027-01-01T09:10:59.508355+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

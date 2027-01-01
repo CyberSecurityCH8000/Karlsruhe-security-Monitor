@@ -109,15 +109,20 @@ except Exception as exc:
     except Exception as fallback_exc:
         sources["polizei"]="error";print("Police newsroom fallback unavailable:",repr(fallback_exc))
 try:
-    parser=KVVParser()
-    parser.feed(get("https://www.kvv.de/fahrplan/verkehrsmeldungen.html").decode("utf-8","replace"))
-    titles=list(dict.fromkeys(x for x in parser.headings if len(x)>12 and x.lower() not in ("aktuelle verkehrsmeldungen","verkehrsmeldungen","ergebnisse filtern","filter","suchergebnisse","alle meldungen")))
-    if not titles:raise ValueError("No KVV headings found")
-    for title in titles[:30]:
-        items.append({"category":"verkehr","title":title[:260],"url":"https://www.kvv.de/fahrplan/verkehrsmeldungen.html","published":None})
+    # Reuse the validated official detail collector instead of heading-only cards.
+    # It preserves original URLs, explicit publication clocks and failure state.
+    from kvv import refresh as refresh_kvv
+    if not refresh_kvv(get):
+        raise ValueError("KVV detail refresh incomplete; preserve previous reports")
+    notices=json.loads(pathlib.Path("kvv-notices.json").read_text(encoding="utf-8"))
+    for notice in notices["items"]:
+        items.append({"category":"verkehr","title":notice["title"],
+                      "url":notice["url"],"published":notice.get("publicationAt"),
+                      "text":notice.get("text"),"lines":notice.get("lines",[]),
+                      "validityText":notice.get("validityText"),"links":notice.get("links",[])})
     sources["verkehr"]="ok"
 except Exception as exc:
-    sources["verkehr"]="error";print("KVV page unavailable:",repr(exc))
+    sources["verkehr"]="error";print("KVV details unavailable:",repr(exc))
 from report_snapshot import build_snapshot
 previous_path=pathlib.Path("public-reports.json")
 previous={}
@@ -130,5 +135,4 @@ tmp.write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),enco
 tmp.replace(previous_path)
 print("Published",len(snapshot["items"]),"reports; source status",snapshot["sources"])
 
-from kvv import refresh as refresh_kvv
-if not refresh_kvv(get):raise SystemExit("KVV detail refresh failed; previous snapshot preserved")
+if sources.get("verkehr") != "ok":raise SystemExit("KVV detail refresh failed; previous snapshot preserved")

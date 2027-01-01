@@ -989,3 +989,8 @@ Sites-Quellzugriff mit bereitgestelltem CA-Bündel bei aktiver TLS-Prüfung erne
 ## Ergänzung 31.12.2026 · 09 Uhr – EFA-Inhalt
 
 Tatsächliche eingebettete EFA-BW-Originalantwort HTTP200 mit Stand09:02MEZ und einer FahrtR457,13:00→13:05; ausdrücklicher Probebetrieb. Keine vollständige Stuttgart-Hbf-Prognoseabdeckung oder erfolgreiche mobile Einbettung daraus abgeleitet. Kernpfade/CI/Pages/KVV-Rückkehrtest erfolgreich, alle37Bewertungen und bekannte Migrations-/Gerätegrenzen unverändert. [Prüfprotokoll](master-run-20261231-0900.md).
+
+
+## Ergänzung 01.01.2027 · KVV-Berichtsübernahme
+
+Code fbab91bb24faa4a5759acecdeea03729ca97461b ersetzt die bisherige Überschriftenübernahme in scripts/update_public_reports.py durch den vorhandenen validierten KVV-Detail-Collector. Öffentliche public-reports.json mit 37 Meldungen, Original-URLs, Texten, Linien und vorhandenen Veröffentlichungszeiten nach Pages 53097599810 tatsächlich bestätigt; KVV S5/S51 02:39 und S4 02:41 MEZ. Fehlende Originalzeiten bleiben unbekannt. 22 KVV-Tests, drei Snapshot-Archivschutztests und tatsächlicher Produktionsblock mit Live-Snapshot sowie Fehlerfall bestanden; Daten-CI 53097463058 erfolgreich. KVV-Rückkehrtest erneut am 01.01. im 10-Uhr-Lauf bestanden, kein Android-E2E daraus abgeleitet. Nachweise: [07-Uhr-Protokoll](master-run-20270101-0700.md). Browsersteuerung am 01.01. erneut Page.enable timeout; Karten-/Geräte-/Offline-/Push- und Migrationsabnahme offen. Sämtliche 37 Bewertungen und Gesamtquote unverändert. Neueste laufende Pages-Auslieferung der stündlichen Daten ist gesondert nachzuprüfen; dieser Nachtrag ist keine Gesamtfreigabe.

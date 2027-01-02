@@ -7,7 +7,12 @@ import json
 import math
 from pathlib import Path
 import tempfile
+import urllib.error
 import urllib.request
+try:
+    from fetch_retry import retry_transient
+except ImportError:  # imported as scripts.<module>
+    from scripts.fetch_retry import retry_transient
 
 URL = 'https://api.mobidata-bw.de/datasets/traffic/roadworks/roadworks_geojson.json'
 LICENSE = 'Datenlizenz Deutschland – Namensnennung 2.0'
@@ -62,10 +67,14 @@ def normalize(raw, retrieved_at):
             'featureCount': len(ids), 'data': raw}
 
 def refresh(output, opener=urllib.request.urlopen):
-    with opener(URL, timeout=30) as response:
-        if response.status != 200 or response.geturl().split('?')[0] != URL:
-            raise ValueError('Unexpected HTTP response or redirect')
-        body = response.read(MAX_BYTES + 1)
+    def fetch_once():
+        with opener(URL, timeout=30) as response:
+            if response.status != 200:
+                raise urllib.error.HTTPError(URL, response.status, 'Unexpected HTTP status', {}, None)
+            if response.geturl().split('?')[0] != URL:
+                raise ValueError('Unexpected HTTP redirect')
+            return response.read(MAX_BYTES + 1)
+    body = retry_transient(fetch_once, label='BW construction fetch')
     if len(body) > MAX_BYTES:
         raise ValueError('Oversized BW response')
     result = normalize(json.loads(body), dt.datetime.now(dt.timezone.utc).isoformat())

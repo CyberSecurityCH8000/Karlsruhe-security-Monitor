@@ -3,17 +3,24 @@ import json, pathlib, re, urllib.request, html
 from urllib.parse import urljoin, urlparse
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
+try:
+    from fetch_retry import retry_transient
+except ImportError:  # imported as scripts.<module>
+    from scripts.fetch_retry import retry_transient
 
 FETCH_CACHE={}
 NOW=dt.datetime.now(dt.timezone.utc)
 def get(url,*,refresh=False):
     if not refresh and url in FETCH_CACHE:return FETCH_CACHE[url]
-    req=urllib.request.Request(url,headers={"User-Agent":"KarlsruheSecurityMonitor/1.0 (+public-information-dashboard)","Accept":"text/html,application/rss+xml,application/xml", "Accept-Language":"de-DE,de;q=0.9", "Cache-Control":"no-cache"})
-    with urllib.request.urlopen(req,timeout=18) as res:
-        raw=res.read(16000001)
+    def fetch_once():
+        req=urllib.request.Request(url,headers={"User-Agent":"KarlsruheSecurityMonitor/1.0 (+public-information-dashboard)","Accept":"text/html,application/rss+xml,application/xml", "Accept-Language":"de-DE,de;q=0.9", "Cache-Control":"no-cache"})
+        with urllib.request.urlopen(req,timeout=18) as res:
+            raw=res.read(16000001)
         if len(raw)>16000000:raise ValueError("Source exceeds bounded size")
-        FETCH_CACHE[url]=raw
         return raw
+    raw=retry_transient(fetch_once,label='Public reports fetch')
+    FETCH_CACHE[url]=raw
+    return raw
 
 get.fresh=lambda url:get(url,refresh=True)
 

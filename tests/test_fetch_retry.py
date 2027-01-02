@@ -1,4 +1,4 @@
-import pathlib, ssl, sys, unittest, urllib.error
+import http.client, pathlib, ssl, sys, unittest, urllib.error
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
 from fetch_retry import retry_transient
 
@@ -15,6 +15,7 @@ class FetchRetryTests(unittest.TestCase):
 
     def test_transient_failures_recover_within_three_attempts(self):
         for error in (TimeoutError(), ConnectionResetError(),
+                      http.client.IncompleteRead(b'partial'),
                       urllib.error.URLError(ConnectionResetError()),
                       urllib.error.HTTPError('https://example.invalid', 503, 'x', {}, None)):
             with self.subTest(error=type(error).__name__):

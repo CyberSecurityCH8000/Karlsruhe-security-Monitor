@@ -144,7 +144,7 @@ def write_snapshot(raw, destination, retrieved_at):
     return result
 
 
-def refresh(destination):
+def refresh(destination, sleeper=None):
     import urllib.request
     destination = pathlib.Path(destination)
     # Existing hourly job may run more often; avoid repeated large downloads.
@@ -168,8 +168,17 @@ def refresh(destination):
         with urllib.request.urlopen(SOURCE, timeout=30) as response:
             if response.status != 200:
                 raise urllib.error.HTTPError(SOURCE, response.status, 'Munich WFS HTTP failure', {}, None)
-            return response.read(15_000_001)
-    raw = retry_transient(fetch_once, label='Munich WFS fetch')
+            raw = response.read(15_000_001)
+        # Validate inside the retry: a truncated or garbled WFS body is a
+        # transient transport artefact, not a content decision. A source
+        # that keeps failing validation still raises after the last attempt,
+        # so the alarm behaviour is unchanged.
+        validate(raw)
+        return raw
+    retry_kwargs = {'sleeper': sleeper} if sleeper is not None else {}
+    raw = retry_transient(fetch_once, attempts=5, delays=(2, 5, 10, 20),
+                          label='Munich WFS fetch', retry_on=(ValueError,),
+                          **retry_kwargs)
     retrieved_at = dt.datetime.now(dt.timezone.utc)
     return write_snapshot(raw, destination, retrieved_at)
 

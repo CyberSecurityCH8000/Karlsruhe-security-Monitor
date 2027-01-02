@@ -95,6 +95,35 @@ class MunichValidation(unittest.TestCase):
                 with self.assertRaises(OSError): refresh(path)
             self.assertEqual(path.read_bytes(), before)
 
+    def test_refresh_retries_invalid_wfs_body_then_succeeds(self):
+        bodies = [b'<html>Unavailable</html>', json.dumps(self.data).encode()]
+        class Response:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, limit): return bodies.pop(0)
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / 'snapshot.gz'
+            with patch('urllib.request.urlopen', side_effect=lambda *a, **k: Response()):
+                result = refresh(path, sleeper=lambda _: None)
+            self.assertEqual(result['count'], 1)
+            self.assertEqual(bodies, [])
+
+    def test_refresh_persistent_invalid_wfs_body_still_raises_and_preserves(self):
+        class Response:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, limit): return b'<html>Unavailable</html>'
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / 'snapshot.gz'
+            save_snapshot(json.dumps(self.data).encode(), path,
+                          dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2))
+            before = path.read_bytes()
+            with patch('urllib.request.urlopen', side_effect=lambda *a, **k: Response()):
+                with self.assertRaises(ValueError): refresh(path, sleeper=lambda _: None)
+            self.assertEqual(path.read_bytes(), before)
+
     def test_html_error(self):
         with self.assertRaises(ValueError): validate(b'<html>Unavailable</html>')
 

@@ -2,21 +2,9 @@
   "schemaVersion": 1,
   "stopId": "7000408",
   "stopName": "Waldstadt Zentrum",
-  "sourceTime": "2027-01-02T03:40:58+01:00",
+  "sourceTime": "2027-01-02T03:55:43+01:00",
   "sourceTimeBasis": "EFA data-server-now; Ortszeit Europe/Berlin",
   "items": [
-    {
-      "id": "31a8242616712361b05f7ceb5d523bc279fb1fcbea83d45e55f7146ca11f9ef1",
-      "operatorTripKey": "j27-kvv-21001-H-N.115",
-      "line": "NL1",
-      "direction": "Heide",
-      "platform": "Gleis 1",
-      "plannedAt": "2027-01-02T03:52:00+01:00",
-      "expectedAt": "2027-01-02T03:52:00+01:00",
-      "delayMinutes": 0,
-      "status": "prediction",
-      "positionType": "none"
-    },
     {
       "id": "37d3179208f8a0b8ac313ac714aa28d80a18d00f0ccd560d31248a2b1be3d229",
       "operatorTripKey": "j27-kvv-21001-R-N.107",
@@ -484,6 +472,18 @@
       "delayMinutes": null,
       "status": "scheduled-only",
       "positionType": "none"
+    },
+    {
+      "id": "0a358b9d77ade9bcca193f920b92b11fa9fb66bf73f4874e7854eaf02d52b9df",
+      "operatorTripKey": "j27-kvv-21004-H-E.1179",
+      "line": "4",
+      "direction": "Oberreut",
+      "platform": "Gleis 1",
+      "plannedAt": "2027-01-02T10:09:00+01:00",
+      "expectedAt": null,
+      "delayMinutes": null,
+      "status": "scheduled-only",
+      "positionType": "none"
     }
   ],
   "excludedOtherStops": 0,
@@ -496,7 +496,7 @@
     "Verspätungsminuten aus angezeigter Soll-/Prognosezeit berechnet; Datenfeld data-delay wird nicht verwendet.",
     "Keine Anbindung an ältere GTFS-Routingkennungen; keine neuen Fahrwege. Ursache und Alternativen einzelner Ausfälle fehlen gegebenenfalls."
   ],
-  "updated_at": "2027-01-02T02:40:59.170211+00:00",
-  "retrievedAt": "2027-01-02T02:40:59.170211+00:00",
+  "updated_at": "2027-01-02T02:55:44.400604+00:00",
+  "retrievedAt": "2027-01-02T02:55:44.400604+00:00",
   "source": "https://projekte.kvv-efa.de/sl3-alone/XSLT_DM_REQUEST?coordOutputFormat=WGS84%5Bdd.ddddd%5D&includeCompleteStopSeq=1&itdLPxx_directRequest=1&language=de&mergeDep=1&mode=direct&nameInfo_dm=7000408&requestID=0&sessionID=0&std3_commonMacro=dm&std3_contractorMacro=&std3_suggestMacro=std3_suggest&type_dm=any&useRealtime=1"
 }

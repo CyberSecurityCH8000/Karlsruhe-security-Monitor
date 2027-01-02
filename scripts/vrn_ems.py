@@ -9,6 +9,10 @@ from urllib.parse import urlparse
 import urllib.request
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
+try:
+    from fetch_retry import retry_transient
+except ImportError:  # imported as scripts.<module>
+    from scripts.fetch_retry import retry_transient
 
 URL = 'https://mandanten.vrn.de/std3/XML_ADDINFO_REQUEST'
 LIMIT = 16_000_000
@@ -78,9 +82,11 @@ def parse(raw, retrieved_at):
 
 def refresh(path=Path('traffic/vrn-ems.json')):
     try:
-        request = urllib.request.Request(URL, headers={'User-Agent':'KarlsruheSecurityMonitor/1.1 (+public-information-dashboard)'})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            raw = response.read(LIMIT+1)
+        def fetch_once():
+            request = urllib.request.Request(URL, headers={'User-Agent':'KarlsruheSecurityMonitor/1.1 (+public-information-dashboard)'})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read(LIMIT+1)
+        raw = retry_transient(fetch_once, label='VRN EMS fetch')
         data = parse(raw, dt.datetime.now(dt.timezone.utc).isoformat())
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix('.tmp'); tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))

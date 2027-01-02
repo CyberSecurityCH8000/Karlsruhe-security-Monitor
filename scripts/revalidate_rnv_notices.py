@@ -15,6 +15,10 @@ import urllib.request
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
+try:
+    from fetch_retry import retry_transient
+except ImportError:  # imported as scripts.<module>
+    from scripts.fetch_retry import retry_transient
 
 INDEX = 'https://www.rnv-online.de/fahrtinfo/verkehrsmeldungen/'
 UTC = dt.timezone.utc
@@ -67,13 +71,15 @@ def allowed(url):
 def fetch(url):
     if not allowed(url):
         raise ValueError('Unapproved source URL')
-    with urllib.request.urlopen(url, timeout=20) as response:
-        if not allowed(response.geturl()):
-            raise ValueError('Unapproved source redirect')
-        raw = response.read(2000001)
+    def fetch_once():
+        with urllib.request.urlopen(url, timeout=20) as response:
+            if not allowed(response.geturl()):
+                raise ValueError('Unapproved source redirect')
+            raw = response.read(2000001)
         if len(raw) > 2000000:
             raise ValueError('Oversized source')
         return raw.decode('utf-8')
+    return retry_transient(fetch_once, label='rnv source fetch')
 
 
 class SourceLinks(HTMLParser):

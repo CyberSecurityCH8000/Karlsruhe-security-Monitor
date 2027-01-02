@@ -50,7 +50,8 @@ class KVVTests(unittest.TestCase):
   import ast,urllib.request
   source=ast.parse((Path(__file__).resolve().parents[1]/'scripts/update_public_reports.py').read_text())
   nodes=[n for n in source.body if isinstance(n,ast.FunctionDef)and n.name=='get']
-  scope={'FETCH_CACHE':{},'urllib':__import__('urllib')};exec(compile(ast.Module(body=nodes,type_ignores=[]),'production-get','exec'),scope)
+  from fetch_retry import retry_transient
+  scope={'FETCH_CACHE':{},'urllib':__import__('urllib'),'retry_transient':retry_transient};exec(compile(ast.Module(body=nodes,type_ignores=[]),'production-get','exec'),scope)
   responses=[]
   for raw in [b'old',b'fresh']:
    response=Mock();response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False);response.read.return_value=raw;responses.append(response)

@@ -14,6 +14,10 @@ import hashlib
 import os
 import pathlib
 import tempfile
+try:
+    from fetch_retry import retry_transient
+except ImportError:  # imported as scripts.<module>
+    from scripts.fetch_retry import retry_transient
 
 
 SOURCE = ('https://geoportal.muenchen.de/geoserver/mor_wfs/ows?service=WFS&'
@@ -159,11 +163,14 @@ def refresh(destination):
                 return old
         except (ValueError, KeyError, TypeError, AssertionError, OSError):
             pass  # Corrupt/unverifiable cache never suppresses a real fetch.
-    with urllib.request.urlopen(SOURCE, timeout=30) as response:
-        if response.status != 200:
-            raise ValueError('Munich WFS HTTP failure')
-        raw = response.read(15_000_001)
-        retrieved_at = dt.datetime.now(dt.timezone.utc)
+    import urllib.error
+    def fetch_once():
+        with urllib.request.urlopen(SOURCE, timeout=30) as response:
+            if response.status != 200:
+                raise urllib.error.HTTPError(SOURCE, response.status, 'Munich WFS HTTP failure', {}, None)
+            return response.read(15_000_001)
+    raw = retry_transient(fetch_once, label='Munich WFS fetch')
+    retrieved_at = dt.datetime.now(dt.timezone.utc)
     return write_snapshot(raw, destination, retrieved_at)
 
 

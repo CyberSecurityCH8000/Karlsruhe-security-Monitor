@@ -6,7 +6,12 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import urllib.error
 import urllib.request
+try:
+    from fetch_retry import retry_transient
+except ImportError:  # imported as scripts.<module>
+    from scripts.fetch_retry import retry_transient
 from refresh_bw_construction import validate_geometry
 
 URL='https://ogc-api.geobasis-bb.de/datasets/baustelleninfo/collections/baustelleninfo/items?bulk=true&f=json'
@@ -51,9 +56,12 @@ def normalize(raw,retrieved_at):
             'data':raw}
 
 def refresh(output,opener=urllib.request.urlopen):
-    with opener(URL,timeout=30) as response:
-        if response.status!=200 or response.geturl()!=URL: raise ValueError('Unexpected HTTP response or redirect')
-        body=response.read(MAX_BYTES+1)
+    def fetch_once():
+        with opener(URL,timeout=30) as response:
+            if response.status!=200: raise urllib.error.HTTPError(URL,response.status,'Unexpected HTTP status',{},None)
+            if response.geturl()!=URL: raise ValueError('Unexpected HTTP redirect')
+            return response.read(MAX_BYTES+1)
+    body=retry_transient(fetch_once,label='BB construction fetch')
     if len(body)>MAX_BYTES: raise ValueError('Oversized BB response')
     result=normalize(json.loads(body),dt.datetime.now(dt.timezone.utc).isoformat())
     result['responseSha256']=hashlib.sha256(body).hexdigest()

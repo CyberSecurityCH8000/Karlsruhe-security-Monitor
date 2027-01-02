@@ -65,6 +65,48 @@ def publication_time(body):
   return next(iter(candidates)) if len(candidates)==1 else None
  except ValueError:return None
 
+def clean_title(title):
+ # The AVG index prefixes every label with a generic detail marker.
+ return re.sub(r'^\s*Detail\s*:\s*','',title or '').strip()
+def _berlin(day,month,year,clock):
+ try:
+  local=dt.datetime(year,month,day,int(clock[:2]),int(clock[3:5]))
+ except ValueError:return None
+ zone=ZoneInfo('Europe/Berlin');candidates=set()
+ for fold in (0,1):
+  value=local.replace(tzinfo=zone,fold=fold)
+  if value.astimezone(dt.timezone.utc).astimezone(zone).replace(tzinfo=None)==local:candidates.add(value)
+ return next(iter(candidates)) if len(candidates)==1 else None
+def validity_window(text):
+ # Structured start/end only from an explicit operator Zeitraum wording with
+ # full dates. The list window is never used here, and a missing year or an
+ # ambiguous clock yields no window instead of a guess.
+ if not text:return None,None
+ night=re.match(r'N(?:acht|ächte)\s+(?:(\d{2})\.(\d{2})\./(\d{2})\.(\d{2})|(\d{2})/(\d{2})\.(\d{2})|(\d{2})\./(\d{2})\.(\d{2}))\.(\d{4})\s*\(\s*(?:jeweils\s*)?(\d{2}:\d{2})\s*Uhr\s+bis\s+(\d{2}:\d{2})\s*Uhr\s*\)',text)
+ if night:
+  g=night.groups();year,start_clock,end_clock=g[10],g[11],g[12]
+  if g[0]:first=(int(g[0]),int(g[1]));second=(int(g[2]),int(g[3]))
+  elif g[4]:first=(int(g[4]),int(g[6]));second=(int(g[5]),int(g[6]))
+  else:first=(int(g[7]),int(g[9]));second=(int(g[8]),int(g[9]))
+  start=_berlin(first[0],first[1],int(year),start_clock)
+  end=_berlin(second[0],second[1],int(year),end_clock)
+  if start and end and start<end and (end-start).days<=7:return start.isoformat(),end.isoformat()
+  return None,None
+ span=re.match(r'(?:Von|Vom)\s+(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{2}:\d{2})\s*Uhr)?\s+bis\s+(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{2}:\d{2})\s*Uhr)?\s*$',text)
+ if span:
+  d1,m1,y1,c1,d2,m2,y2,c2=span.groups()
+  start=_berlin(int(d1),int(m1),int(y1),c1 or '00:00');end=_berlin(int(d2),int(m2),int(y2),c2 or '23:59')
+  if start and end and start<=end and (end-start).days<=731:return start.isoformat(),end.isoformat()
+ return None,None
+def category(title):
+ # Transparent keyword grouping from the operator title only; the original
+ # text stays authoritative and is always shown in full.
+ value=(title or '').lower()
+ if re.search(r'störung|unfall|feuerwehreinsatz|notarzteinsatz|polizeieinsatz|stellwerk|witterungsbedingt|betriebsbedingter ausfall',value):return 'Störung'
+ if re.search(r'bauarbeit|baumaßnahm|baustelle|fernwärmeausbau|gleisbau|oberleitung.*bau',value):return 'Baustelle'
+ if re.search(r'messe|weihnachtsmarkt|veranstaltung|stadtfest',value):return 'Veranstaltung'
+ if re.search(r'fahrplan|ersatzverkehr|umleitung|sperrung|entfall|haltestelle|aufgehoben|verlegt|einschränkung',value):return 'Fahrplanänderung'
+ return 'Sonstige Meldung'
 def notice_metadata(title,body):
  # The headline names affected lines; alternatives elsewhere are not silently added.
  match=GROUP.search(title)or GROUP.search(body)
@@ -73,9 +115,12 @@ def notice_metadata(title,body):
  window=re.search(r'\bVon \d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\s+Uhr bis \d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\s+Uhr',body)
  if not window:window=re.search(r'\bVom \d{2}\.\d{2}\.\d{4}\s+bis\s+(?:\d{2}\.\d{2}\.\d{4}|auf weiteres)',body)
  period=re.search(r'\bZeitraum\s*:\s*(.+?)(?=\s+(?:Entfall Stadtbahn|Ersatzverkehr|Grund\s*:|Ausnahmen(?:/Sonstiges)?\s*:|Sonstiges\s*:)|$)',body,re.I)
+ validity=period.group(1).strip()if period and len(period.group(1))<=700 else'Betriebszeitraum im vollständigen Originaltext; Listenfenster ist keine gesicherte Betriebszeitgrenze'
+ start,end=validity_window(validity)
  return {'publicationAt':publication_time(body),'lines':lines,'lineProvenance':'Betroffene Linien laut Betreiberüberschrift'if GROUP.search(title)else'Betroffene Linien laut ausdrücklicher Linienangabe im Originaltext'if match else'Keine sichere Linienangabe',
   'listWindowText':window.group(0)if window else None,
-  'validityText':period.group(1).strip()if period and len(period.group(1))<=700 else'Betriebszeitraum im vollständigen Originaltext; Listenfenster ist keine gesicherte Betriebszeitgrenze'}
+  'validityText':validity,'validityStart':start,'validityEnd':end,
+  'validityBasis':'Start und Ende aus der ausdrücklichen Zeitraum-Angabe des Betreibers übernommen'if start else'Kein eindeutig datierter Zeitraum im Original; keine Start- oder Endzeit abgeleitet'}
 
 def confirmed_resolution(item):
  title=item.get('title','');body=item.get('text','')
@@ -126,8 +171,8 @@ def collect(fetch,previous=None):
     lines=explicit_h2_lines(p)
     if lines:meta={**meta,'lines':lines,'lineProvenance':'Betroffene Linien laut eindeutiger amtlicher H2-Liste'}
    headings=list(dict.fromkeys(x for x in p.headings if 5<=len(x)<=260))
-   title=headings[0] if len(headings)==1 else title
-   return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','text':body,**meta,
+   title=clean_title(headings[0] if len(headings)==1 else title)
+   return {'id':url,'title':title or 'Offizielle Verkehrsmeldung','category':category(title),'categoryBasis':'Einordnung nach Stichworten der Betreiberüberschrift; Originaltext maßgeblich','text':body,**meta,
     'local':bool(re.search(r'waldstadt|hirtenweg|killesfeld',body,re.I)or {'4','31'}&set(lines)),
     'sourceTime':None,'retrievedAt':stamp,'url':url,'links':links,'positionType':'none'}
   except Exception as e:

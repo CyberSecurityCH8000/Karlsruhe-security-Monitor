@@ -388,15 +388,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "103360000",
-      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
-      "region": "Kreis Uelzen",
-      "level": 2,
-      "start": 1798833600000,
-      "end": 1798876800000,
-      "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen zwischen 1 cm und 2 cm auf. Verbreitet wird es glatt."
-    },
-    {
       "district": "106534000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Marburg-Biedenkopf",
@@ -422,6 +413,15 @@
       "start": 1798822800000,
       "end": 1798880400000,
       "description": "Es tritt oberhalb 400 m leichter Frost um -2 °C auf."
+    },
+    {
+      "district": "103360000",
+      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+      "region": "Kreis Uelzen",
+      "level": 2,
+      "start": 1798833600000,
+      "end": 1798876800000,
+      "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen zwischen 1 cm und 2 cm auf. Verbreitet wird es glatt."
     },
     {
       "district": "109177000",
@@ -577,15 +577,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "103103000",
-      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
-      "region": "Stadt Wolfsburg",
-      "level": 2,
-      "start": 1798833600000,
-      "end": 1798876800000,
-      "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen zwischen 1 cm und 2 cm auf. Verbreitet wird es glatt."
-    },
-    {
       "district": "105766000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Lippe",
@@ -602,6 +593,15 @@
       "start": 1798808400000,
       "end": 1798876800000,
       "description": "Es tritt im Warnzeitraum oberhalb 400 m leichter Schneefall mit Mengen bis 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
+    },
+    {
+      "district": "103103000",
+      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+      "region": "Stadt Wolfsburg",
+      "level": 2,
+      "start": 1798833600000,
+      "end": 1798876800000,
+      "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen zwischen 1 cm und 2 cm auf. Verbreitet wird es glatt."
     },
     {
       "district": "109475000",
@@ -1625,18 +1625,18 @@
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Haßberge",
       "level": 3,
-      "start": 1798867560000,
+      "start": 1798833600000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
     },
     {
       "district": "109674000",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Haßberge",
       "level": 3,
-      "start": 1798833600000,
+      "start": 1798867560000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
     },
     {
       "district": "109674000",
@@ -1837,6 +1837,33 @@
       "description": "Strichweise Gewitterböen von 7 Beaufort aus Nordwest."
     },
     {
+      "district": "105974000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Soest",
+      "level": 2,
+      "start": 1798844400000,
+      "end": 1798876800000,
+      "description": "Es besteht oberhalb 200 m Glättegefahr."
+    },
+    {
+      "district": "105974000",
+      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+      "region": "Kreis Soest",
+      "level": 2,
+      "start": 1798808400000,
+      "end": 1798876800000,
+      "description": "Es tritt im Warnzeitraum oberhalb 400 m leichter Schneefall mit Mengen bis 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
+    },
+    {
+      "district": "105974000",
+      "title": "Amtliche WARNUNG vor FROST",
+      "region": "Kreis Soest",
+      "level": 2,
+      "start": 1798822800000,
+      "end": 1798880400000,
+      "description": "Es tritt oberhalb 400 m leichter Frost um -2 °C auf."
+    },
+    {
       "district": "109673000",
       "title": "Amtliche UNWETTERWARNUNG vor STARKER SCHNEEVERWEHUNG",
       "region": "Kreis Rhön-Grabfeld",
@@ -1880,33 +1907,6 @@
       "start": 1798819200000,
       "end": 1798876800000,
       "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen bis 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "105974000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Soest",
-      "level": 2,
-      "start": 1798844400000,
-      "end": 1798876800000,
-      "description": "Es besteht oberhalb 200 m Glättegefahr."
-    },
-    {
-      "district": "105974000",
-      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
-      "region": "Kreis Soest",
-      "level": 2,
-      "start": 1798808400000,
-      "end": 1798876800000,
-      "description": "Es tritt im Warnzeitraum oberhalb 400 m leichter Schneefall mit Mengen bis 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "105974000",
-      "title": "Amtliche WARNUNG vor FROST",
-      "region": "Kreis Soest",
-      "level": 2,
-      "start": 1798822800000,
-      "end": 1798880400000,
-      "description": "Es tritt oberhalb 400 m leichter Frost um -2 °C auf."
     },
     {
       "district": "115003000",
@@ -2228,18 +2228,18 @@
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Neustadt a.d. Waldnaab",
       "level": 3,
-      "start": 1798867560000,
+      "start": 1798833600000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
     },
     {
       "district": "109374000",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Neustadt a.d. Waldnaab",
       "level": 3,
-      "start": 1798833600000,
+      "start": 1798867560000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
     },
     {
       "district": "109374000",
@@ -2471,18 +2471,18 @@
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bamberg",
       "level": 3,
-      "start": 1798867560000,
+      "start": 1798833600000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
     },
     {
       "district": "909471999",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bamberg",
       "level": 3,
-      "start": 1798833600000,
+      "start": 1798867560000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
     },
     {
       "district": "909471999",
@@ -2638,6 +2638,24 @@
       "description": "Es besteht Glättegefahr."
     },
     {
+      "district": "116051000",
+      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+      "region": "Stadt Erfurt",
+      "level": 2,
+      "start": 1798812000000,
+      "end": 1798876800000,
+      "description": "Es tritt im Warnzeitraum oberhalb 400 m leichter Schneefall mit Mengen bis 5 cm auf. Verbreitet wird es glatt."
+    },
+    {
+      "district": "116051000",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Stadt Erfurt",
+      "level": 2,
+      "start": 1798866000000,
+      "end": 1798887600000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
+    },
+    {
       "district": "909472999",
       "title": "Amtliche WARNUNG vor SCHNEEVERWEHUNG",
       "region": "Kreis und Stadt Bayreuth",
@@ -2660,18 +2678,18 @@
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bayreuth",
       "level": 3,
-      "start": 1798867560000,
+      "start": 1798833600000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
     },
     {
       "district": "909472999",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bayreuth",
       "level": 3,
-      "start": 1798833600000,
+      "start": 1798867560000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
     },
     {
       "district": "909472999",
@@ -2690,24 +2708,6 @@
       "start": 1798819200000,
       "end": 1798876800000,
       "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen bis 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt."
-    },
-    {
-      "district": "116051000",
-      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
-      "region": "Stadt Erfurt",
-      "level": 2,
-      "start": 1798812000000,
-      "end": 1798876800000,
-      "description": "Es tritt im Warnzeitraum oberhalb 400 m leichter Schneefall mit Mengen bis 5 cm auf. Verbreitet wird es glatt."
-    },
-    {
-      "district": "116051000",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Stadt Erfurt",
-      "level": 2,
-      "start": 1798866000000,
-      "end": 1798887600000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
       "district": "907340999",
@@ -2953,6 +2953,15 @@
       "description": "Es tritt im Warnzeitraum oberhalb 800 m leichter Schneefall mit Mengen zwischen 3 cm und 8 cm auf. Verbreitet wird es glatt."
     },
     {
+      "district": "105124000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Stadt Wuppertal",
+      "level": 2,
+      "start": 1798844400000,
+      "end": 1798876800000,
+      "description": "Es besteht oberhalb 200 m Glättegefahr."
+    },
+    {
       "district": "115091000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Wittenberg",
@@ -2969,15 +2978,6 @@
       "start": 1798866000000,
       "end": 1798898400000,
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
-      "district": "105124000",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Stadt Wuppertal",
-      "level": 2,
-      "start": 1798844400000,
-      "end": 1798876800000,
-      "description": "Es besteht oberhalb 200 m Glättegefahr."
     },
     {
       "district": "908236999",
@@ -3619,15 +3619,6 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "908125999",
-      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
-      "region": "Kreis und Stadt Heilbronn",
-      "level": 2,
-      "start": 1798867860000,
-      "end": 1798876800000,
-      "description": "Es tritt im Warnzeitraum oberhalb 400 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. Verbreitet wird es glatt."
-    },
-    {
       "district": "103241000",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Region Hannover",
@@ -3644,6 +3635,15 @@
       "start": 1798833600000,
       "end": 1798876800000,
       "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen zwischen 1 cm und 2 cm auf. Verbreitet wird es glatt."
+    },
+    {
+      "district": "908125999",
+      "title": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+      "region": "Kreis und Stadt Heilbronn",
+      "level": 2,
+      "start": 1798867860000,
+      "end": 1798876800000,
+      "description": "Es tritt im Warnzeitraum oberhalb 400 m leichter Schneefall mit Mengen zwischen 1 cm und 5 cm auf. Verbreitet wird es glatt."
     },
     {
       "district": "109573000",
@@ -4753,20 +4753,20 @@
       "description": "Es besteht Glättegefahr."
     },
     {
-      "district": "903461001",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Wesermarsch - Binnenland",
-      "level": 2,
-      "start": 1798833600000,
-      "end": 1798876800000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
       "district": "913075004",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Vorpommern-Greifswald - Küste Süd",
       "level": 2,
       "start": 1798844400000,
+      "end": 1798876800000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "903461001",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Wesermarsch - Binnenland",
+      "level": 2,
+      "start": 1798833600000,
       "end": 1798876800000,
       "description": "Es besteht Glättegefahr."
     },
@@ -5090,18 +5090,18 @@
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Tirschenreuth",
       "level": 3,
-      "start": 1798867560000,
+      "start": 1798833600000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
     },
     {
       "district": "109377000",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis Tirschenreuth",
       "level": 3,
-      "start": 1798833600000,
+      "start": 1798867560000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
     },
     {
       "district": "109377000",
@@ -5450,18 +5450,18 @@
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bayreuth",
       "level": 3,
-      "start": 1798867560000,
+      "start": 1798833600000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
     },
     {
       "district": "109472000",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bayreuth",
       "level": 3,
-      "start": 1798833600000,
+      "start": 1798867560000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
     },
     {
       "district": "109472000",
@@ -5693,18 +5693,18 @@
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bamberg",
       "level": 3,
-      "start": 1798867560000,
+      "start": 1798833600000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
     },
     {
       "district": "109471000",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Bamberg",
       "level": 3,
-      "start": 1798833600000,
+      "start": 1798867560000,
       "end": 1798873200000,
-      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 70 km/h (20 m/s, 38 kn, Bft 8) und 80 km/h (22 m/s, 44 kn, Bft 9) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit schweren Sturmböen bis 90 km/h (25 m/s, 48 kn, Bft 10) gerechnet werden."
+      "description": "Es treten Sturmböen mit Geschwindigkeiten zwischen 60 km/h (17 m/s, 33 kn, Bft 7) und 70 km/h (20 m/s, 38 kn, Bft 8) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 80 km/h (22 m/s, 44 kn, Bft 9) gerechnet werden."
     },
     {
       "district": "109471000",
@@ -5959,6 +5959,15 @@
       "description": "Es besteht Glättegefahr."
     },
     {
+      "district": "901055002",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Ostholstein - Küste",
+      "level": 2,
+      "start": 1798833600000,
+      "end": 1798876800000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
       "district": "909678999",
       "title": "Amtliche WARNUNG vor STURMBÖEN",
       "region": "Kreis und Stadt Schweinfurt",
@@ -5973,15 +5982,6 @@
       "region": "Kreis und Stadt Schweinfurt",
       "level": 2,
       "start": 1798844400000,
-      "end": 1798876800000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "901055002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Ostholstein - Küste",
-      "level": 2,
-      "start": 1798833600000,
       "end": 1798876800000,
       "description": "Es besteht Glättegefahr."
     },
@@ -6643,6 +6643,15 @@
       "description": "Es tritt oberhalb 400 m leichter Frost um -2 °C auf."
     },
     {
+      "district": "108335000",
+      "title": "Amtliche WARNUNG vor GLÄTTE",
+      "region": "Kreis Konstanz",
+      "level": 2,
+      "start": 1798808400000,
+      "end": 1798876800000,
+      "description": "Es besteht Glättegefahr."
+    },
+    {
       "district": "913072001",
       "title": "Amtliche WARNUNG vor GLÄTTE",
       "region": "Kreis Rostock - Binnenland Nord",
@@ -6661,13 +6670,22 @@
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus nördlicher, später aus nordwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
-      "district": "108335000",
+      "district": "913072002",
       "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Konstanz",
+      "region": "Kreis Rostock - Küste",
       "level": 2,
-      "start": 1798808400000,
+      "start": 1798844400000,
       "end": 1798876800000,
       "description": "Es besteht Glättegefahr."
+    },
+    {
+      "district": "913072002",
+      "title": "Amtliche WARNUNG vor WINDBÖEN",
+      "region": "Kreis Rostock - Küste",
+      "level": 2,
+      "start": 1798880400000,
+      "end": 1798898400000,
+      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus nördlicher, später aus nordwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
       "district": "112072000",
@@ -6686,24 +6704,6 @@
       "start": 1798866000000,
       "end": 1798898400000,
       "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
-    },
-    {
-      "district": "913072002",
-      "title": "Amtliche WARNUNG vor GLÄTTE",
-      "region": "Kreis Rostock - Küste",
-      "level": 2,
-      "start": 1798844400000,
-      "end": 1798876800000,
-      "description": "Es besteht Glättegefahr."
-    },
-    {
-      "district": "913072002",
-      "title": "Amtliche WARNUNG vor WINDBÖEN",
-      "region": "Kreis Rostock - Küste",
-      "level": 2,
-      "start": 1798880400000,
-      "end": 1798898400000,
-      "description": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus nördlicher, später aus nordwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden."
     },
     {
       "district": "913072003",
@@ -7093,9 +7093,9 @@
       "description": "Es tritt im Warnzeitraum leichter Schneefall mit Mengen zwischen 1 cm und 2 cm auf. Verbreitet wird es glatt."
     }
   ],
-  "sourceTime": 1798869675000,
+  "sourceTime": 1798870944000,
   "scope": "Deutschland; DWD-Warnregionen, keine exakten Warnpolygone",
-  "updated_at": "2027-01-02T06:11:09.557765+00:00",
-  "retrievedAt": "2027-01-02T06:11:09.557765+00:00",
+  "updated_at": "2027-01-02T06:25:43.920754+00:00",
+  "retrievedAt": "2027-01-02T06:25:43.920754+00:00",
   "source": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
 }

@@ -36,3 +36,13 @@ class TestAdditionalSources(unittest.TestCase):
   for value in (True,-1,3000,float('nan')):
    with self.assertRaises(ValueError):water(json.dumps({'timestamp':now.isoformat(),'value':value}).encode())
   with self.assertRaises(ValueError):water(json.dumps({'timestamp':(now-dt.timedelta(hours=3)).isoformat(),'value':425}).encode())
+ def test_description_is_source_text_without_active_markup(self):
+  raw=self.rss().decode().replace('</item>','<description><![CDATA[<p>Update &amp; Schutz.</p><script>hidden()</script><style>hidden</style><p>Nur Quelle.</p>]]></description></item>')
+  item=cert(raw.encode())['items'][0]
+  self.assertEqual(item['summary'],'Update & Schutz. Nur Quelle.')
+  self.assertNotIn('summary',cert(self.rss())['items'][0])
+ def test_description_bound_and_nested_markup(self):
+  for value,expected in [('<p>Amtlicher <b>Hinweis</b>.</p>','Amtlicher Hinweis.'),('x'*3000,'x'*2000)]:
+   raw=self.rss().decode().replace('</item>',f'<description>{value}</description></item>')
+   self.assertEqual(cert(raw.encode())['items'][0]['summary'],expected)
+

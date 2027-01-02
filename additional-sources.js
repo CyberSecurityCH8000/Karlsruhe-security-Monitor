@@ -42,7 +42,12 @@ for(const d of defs){
      const ids=new Set();for(const f of data.feeds){const def=f&&Object.hasOwn(certFeeds,f.id)?certFeeds[f.id]:null;if(!def||ids.has(f.id)||f.url!==def.url||!Number.isInteger(f.items)||f.items<1||f.items>(f.id==='wid'?100:30)||!Number.isFinite(instant(f.sourceTime))||instant(f.sourceTime)>source||!Number.isFinite(instant(f.retrievedAt))||instant(f.retrievedAt)>stamp||instant(f.sourceTime)>instant(f.retrievedAt))throw Error('Ungültiger Teilfeed');ids.add(f.id);fragment.append(node('p',def.name+' · letzte Meldungszeit '+time(f.sourceTime)+' · geprüft '+time(f.retrievedAt)+' · '+f.items+' übernommene Einträge'))}
      fragment.append(node('p','Drei amtliche Teilfeeds, keine vollständige BSI-/Herstellerabdeckung. Bei einem Teilabruf-Fehler bleibt der letzte gültige Gesamtstand erhalten.'));
     }else fragment.append(node('p','Historischer WID-Teilstand; keine bestätigte Prüfung aller drei Feeds.'));
-    for(const i of data.items){if(typeof i.title!=='string'||!official(i.url)||!Number.isFinite(instant(i.published))||instant(i.published)>source||(multi&&!Object.hasOwn(certFeeds,i.feedId)))throw Error('Ungültiger Hinweis');const p=node('p');p.append(link(i.url,i.title),node('small',' · '+time(i.published)+(multi?' · '+certFeeds[i.feedId].name:'')));fragment.append(p)}
+    for(const i of data.items){
+     if(typeof i.title!=='string'||!official(i.url)||!Number.isFinite(instant(i.published))||instant(i.published)>source||(multi&&!Object.hasOwn(certFeeds,i.feedId))||
+        (i.summary!==undefined&&(typeof i.summary!=='string'||i.summary.length>2000)))throw Error('Ungültiger Hinweis');
+     const p=node('p');p.append(link(i.url,i.title),node('small',' · '+time(i.published)+(multi?' · '+certFeeds[i.feedId].name:'')));fragment.append(p);
+     if(i.summary)fragment.append(node('p',i.summary));
+    }
    }
    body.replaceChildren(fragment);last=stamp;lastData=data;problem='';displayStatus(lastStatus);
   }catch{problem=' · Aktualisierung nicht verfügbar; letzter gültiger Stand bleibt erhalten.';displayStatus(lastStatus)}
@@ -52,3 +57,4 @@ for(const d of defs){
  reload.onclick=refresh;refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);
 }
 })();
+

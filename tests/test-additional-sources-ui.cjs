@@ -28,5 +28,9 @@ const defs=[['wid','https://wid.cert-bund.de/content/public/securityAdvisory/rss
 function multi(){const d=cert();d.feeds=defs.map(([id,url])=>({id,url,sourceTime:stamp(),retrievedAt:stamp(),items:1}));d.items=defs.map(([feedId],i)=>({...d.items[0],feedId,title:'Verified '+feedId,url:d.items[0].url+'&id='+i}));return d}
 replies['cert-bund.json']=multi();await reload(c);a.match(text(c),/BürgerCERT/);a.match(text(c),/BSI BITS/);a.match(text(c),/keine vollständige BSI/);const good=body.children[0];
 for(const corrupt of [d=>d.feeds=null,d=>d.feeds.pop(),d=>d.feeds[0].url='https://example.org/rss',d=>d.feeds[1].id='wid',d=>d.feeds[1].items=31,d=>d.feeds[2].retrievedAt='2099-01-01T00:00:00Z',d=>d.items[0].feedId='unknown',d=>d.feeds[0].sourceTime='2026-12-04T13:00:00']){const d=multi();corrupt(d);replies['cert-bund.json']=d;await reload(c);a.equal(body.children[0],good,'bad subfeed keeps whole last good card');a.match(text(c),/bleibt erhalten/)}
+const described=multi();described.items[0].summary='Amtliche Beschreibung mit <b>Text</b>.';replies['cert-bund.json']=described;await reload(c);a.match(text(c),/Amtliche Beschreibung mit <b>Text<\/b>\./);
+const describedBody=body.children[0];
+for(const summary of [null,42,'x'.repeat(2001)]){const d=multi();d.items[0].summary=summary;replies['cert-bund.json']=d;await reload(c);a.equal(body.children[0],describedBody,'invalid description retains the last valid whole snapshot')}
 console.log('PASS actual CERT/Maxau panel: timezone/future/schema/link rejection; atomic last-good retention; advancing age and persistent offline/errors; recovery and request races; both views and offline allowlist. Simulated network/DOM, no device E2E.');
 })().catch(e=>{console.error(e);process.exit(1)});
+

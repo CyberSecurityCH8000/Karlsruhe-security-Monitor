@@ -1,7 +1,7 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication_time,detail_page,explicit_h2_lines,parse
+from kvv import collect,refresh,notice_metadata,confirmed_resolution,publication_time,detail_page,explicit_h2_lines,parse,validity_window,category,clean_title
 from urllib.error import HTTPError
 from unittest.mock import Mock
 class KVVTests(unittest.TestCase):
@@ -168,3 +168,16 @@ class KVVTests(unittest.TestCase):
   self.assertEqual(publication_time('10.07.2026, 16:28 Uhr Linie S2'),'2026-07-10T16:28:00+02:00')
   for text in ['Von 10.12.2026 16:28 Uhr bis 10.12.2026 23:59 Uhr','Vom 13.12.2026 bis 28.02.2027','25.10.2026, 02:30 Uhr','29.03.2026, 02:30 Uhr','31.02.2026, 16:28 Uhr']:
    with self.subTest(text=text):self.assertIsNone(publication_time(text))
+
+ def test_validity_window_only_from_explicit_dated_zeitraum(self):
+  self.assertEqual(validity_window('Nacht 11.01./12.01.2027 (21:50 Uhr bis 04:50 Uhr)'),('2027-01-11T21:50:00+01:00','2027-01-12T04:50:00+01:00'))
+  self.assertEqual(validity_window('Nächte 11/12.01.2027 (jeweils 22:00 Uhr bis 05:00 Uhr)')[0],'2027-01-11T22:00:00+01:00')
+  for text in ['Nächte 13./14.01. (22:00 Uhr bis 05:00 Uhr)','Nacht 09./10.12.2026, 22–04 Uhr','Montag 11.05. bis vsl. Sommerferien 2027','Betriebszeitraum im vollständigen Originaltext']:
+   with self.subTest(text=text):self.assertEqual(validity_window(text),(None,None))
+  meta=notice_metadata('Linie S4','Zeitraum: Nacht 11.01./12.01.2027 (21:50 Uhr bis 04:50 Uhr) Grund: Bauarbeiten')
+  self.assertEqual(meta['validityStart'],'2027-01-11T21:50:00+01:00');self.assertIn('Zeitraum-Angabe',meta['validityBasis'])
+ def test_category_and_detail_prefix(self):
+  self.assertEqual(clean_title('Detail : Linie S4: Störung'),'Linie S4: Störung')
+  cases={'Karlsruhe: Bauarbeiten zwischen Weinbrennerplatz und Mathystraße':'Baustelle','Stadtgebiet Karlsruhe: S12 Umleitung aufgrund von Baumaßnahmen':'Baustelle','Linie S5: Stellwerkstörung':'Störung','Ettlingen: Regelung bei Einsatz von Zugverbänden':'Sonstige Meldung','Karlsruhe: Messe-Express verkehrt zur Messe':'Veranstaltung','Daxlanden: Ersatzverkehr mit Bussen':'Fahrplanänderung'}
+  for title,wanted in cases.items():
+   with self.subTest(title=title):self.assertEqual(category(title),wanted)
